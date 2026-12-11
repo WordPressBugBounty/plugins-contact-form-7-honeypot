@@ -6,7 +6,7 @@ import CF7AppsQuickAccess from '../components/CF7AppsQuickAccess';
 
 const RightBar = () => {
 	return (
-		<aside className="cf7apps-right-bar" aria-label={ __( 'Dashboard sidebar', 'cf7apps' ) }>
+		<aside className="cf7apps-right-bar" aria-label={ __( 'Dashboard sidebar', 'contact-form-7-honeypot' ) }>
 			<div className="cf7apps-dashboard-sidebar">
 				<CF7AppsOverview />
 				<CF7AppsDomainAuthentication />

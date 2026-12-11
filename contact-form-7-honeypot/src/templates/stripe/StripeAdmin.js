@@ -109,10 +109,10 @@ const StripeAdmin = ( { appSettings } ) => {
 				environment_mode: environmentMode,
 				default_currency: defaultCurrency,
 			} );
-			toast.success( __( "Great! Settings Saved Successfully", "cf7apps" ) );
+			toast.success( __( "Great! Settings Saved Successfully", "contact-form-7-honeypot" ) );
 			hydrateFromApi();
 		} else {
-			toast.error( __( "Error! Something Went Wrong", "cf7apps" ) );
+			toast.error( __( "Error! Something Went Wrong", "contact-form-7-honeypot" ) );
 		}
 	};
 
@@ -121,14 +121,14 @@ const StripeAdmin = ( { appSettings } ) => {
 			return;
 		}
 		if ( ! proBase ) {
-			toast.error( __( "CF7 Apps Pro is not active.", "cf7apps" ) );
+			toast.error( __( "CF7 Apps Pro is not active.", "contact-form-7-honeypot" ) );
 			return;
 		}
 		const url = `${ proBase }stripe/connect-url?mode=${ encodeURIComponent( environmentMode ) }`;
 		const res = await fetch( url, { headers: { "X-WP-Nonce": CF7Apps.nonce } } );
 		const json = await res.json().catch( () => ( {} ) );
 		if ( ! res.ok || ! json.url ) {
-			toast.error( json.message || __( "Could not start Stripe connection.", "cf7apps" ) );
+			toast.error( json.message || __( "Could not start Stripe connection.", "contact-form-7-honeypot" ) );
 			return;
 		}
 		window.location.href = json.url;
@@ -150,12 +150,12 @@ const StripeAdmin = ( { appSettings } ) => {
 		setIsSaving( false );
 		if ( res.ok ) {
 			const successMessage = mode === "test"
-				? __( "Test Mode disconnected from Stripe.", "cf7apps" )
-				: __( "Disconnected from Stripe.", "cf7apps" );
+				? __( "Test Mode disconnected from Stripe.", "contact-form-7-honeypot" )
+				: __( "Disconnected from Stripe.", "contact-form-7-honeypot" );
 			toast.success( successMessage );
 			hydrateFromApi();
 		} else {
-			toast.error( __( "Could not disconnect.", "cf7apps" ) );
+			toast.error( __( "Could not disconnect.", "contact-form-7-honeypot" ) );
 		}
 	};
 
@@ -189,7 +189,7 @@ const StripeAdmin = ( { appSettings } ) => {
 	useEffect( () => {
 		const st = getOAuthReturnStatus( "cf7apps_stripe" );
 		if ( st === "connected" ) {
-			toast.success( __( "Stripe account connected.", "cf7apps" ) );
+			toast.success( __( "Stripe account connected.", "contact-form-7-honeypot" ) );
 			clearOAuthReturnStatus( "cf7apps_stripe" );
 			hydrateFromApi().then( ( snapshot ) => {
 				if ( snapshot ) {
@@ -197,7 +197,7 @@ const StripeAdmin = ( { appSettings } ) => {
 				}
 			} );
 		} else if ( st === "error" ) {
-			toast.error( __( "Connection failed. Please try again.", "cf7apps" ) );
+			toast.error( __( "Connection failed. Please try again.", "contact-form-7-honeypot" ) );
 			clearOAuthReturnStatus( "cf7apps_stripe" );
 		}
 	}, [ hydrateFromApi, showNoticeAfterAuth ] );
@@ -208,7 +208,7 @@ const StripeAdmin = ( { appSettings } ) => {
 				<PaymentGatewayEnvironmentNotices
 					showTestNotice={ showTestNotice }
 					showLiveNotice={ showLiveNotice }
-					gatewayLabel={ __( "Stripe", "cf7apps" ) }
+					gatewayLabel={ __( "Stripe", "contact-form-7-honeypot" ) }
 					onSwitchToLiveMode={ () => applyModeSelection( "live", setEnvironmentMode ) }
 					onSwitchToTestMode={ () => applyModeSelection( "test", setEnvironmentMode ) }
 				/>
@@ -216,15 +216,15 @@ const StripeAdmin = ( { appSettings } ) => {
 				<div className="cf7apps-stripe-admin__fields">
 					<div className="cf7apps-stripe-admin__field">
 						<CF7AppsFormToggle
-							label={ __( "Enable Stripe Integration", "cf7apps" ) }
-							help={ __( "Accept payments in Contact Form 7 using Stripe", "cf7apps" ) }
+							label={ __( "Enable Stripe Integration", "contact-form-7-honeypot" ) }
+							help={ __( "Accept payments in Contact Form 7 using Stripe", "contact-form-7-honeypot" ) }
 							isSelected={ isEnabled }
 							onChange={ setIsEnabled }
 						/>
 					</div>
 
 					<div className="cf7apps-stripe-admin__field">
-						<div className="cf7apps-stripe-admin__label">{ __( "Environment Mode", "cf7apps" ) }</div>
+						<div className="cf7apps-stripe-admin__label">{ __( "Environment Mode", "contact-form-7-honeypot" ) }</div>
 						<div className="cf7apps-stripe-admin__radios">
 							<label className="cf7apps-stripe-admin__radio-row">
 								<input
@@ -234,10 +234,10 @@ const StripeAdmin = ( { appSettings } ) => {
 									onChange={ () => applyModeSelection( "live", setEnvironmentMode ) }
 								/>
 								<span className="cf7apps-stripe-admin__radio-label">
-									<strong>{ __( "Live Mode", "cf7apps" ) }</strong>
+									<strong>{ __( "Live Mode", "contact-form-7-honeypot" ) }</strong>
 									{ " " }
 									<span className="cf7apps-stripe-admin__radio-label-note">
-										{ __( "(Process real transactions against your Stripe account)", "cf7apps" ) }
+										{ __( "(Process real transactions against your Stripe account)", "contact-form-7-honeypot" ) }
 									</span>
 								</span>
 							</label>
@@ -249,10 +249,10 @@ const StripeAdmin = ( { appSettings } ) => {
 									onChange={ () => applyModeSelection( "test", setEnvironmentMode ) }
 								/>
 								<span className="cf7apps-stripe-admin__radio-label">
-									<strong>{ __( "Test Mode", "cf7apps" ) }</strong>
+									<strong>{ __( "Test Mode", "contact-form-7-honeypot" ) }</strong>
 									{ " " }
 									<span className="cf7apps-stripe-admin__radio-label-note">
-										{ __( "(Payments are simulated and won't affect your Stripe account or customers.)", "cf7apps" ) }
+										{ __( "(Payments are simulated and won't affect your Stripe account or customers.)", "contact-form-7-honeypot" ) }
 									</span>
 								</span>
 							</label>
@@ -262,7 +262,7 @@ const StripeAdmin = ( { appSettings } ) => {
 					<div className="cf7apps-stripe-admin__field cf7apps-stripe-admin__field--currency">
 						<CF7AppsSelectField
 							key={ `stripe-currency-${ defaultCurrency }` }
-							label={ __( "Default Currency", "cf7apps" ) }
+							label={ __( "Default Currency", "contact-form-7-honeypot" ) }
 							name="default_currency"
 							options={ currencyOptions }
 							selected={ defaultCurrency }
@@ -273,7 +273,7 @@ const StripeAdmin = ( { appSettings } ) => {
 					</div>
 
 					<div className="cf7apps-stripe-admin__field">
-						<div className="cf7apps-stripe-admin__label">{ __( "Stripe Connection", "cf7apps" ) }</div>
+						<div className="cf7apps-stripe-admin__label">{ __( "Stripe Connection", "contact-form-7-honeypot" ) }</div>
 						<div className="cf7apps-stripe-admin__connect-row">
 							{ showConnectButton && (
 								<button
@@ -294,7 +294,7 @@ const StripeAdmin = ( { appSettings } ) => {
 											/>
 										) : null }
 										<span className="cf7apps-stripe-admin__connect-text">
-											{ __( "Connect to Stripe", "cf7apps" ) }
+											{ __( "Connect to Stripe", "contact-form-7-honeypot" ) }
 										</span>
 									</span>
 								</button>
@@ -309,7 +309,7 @@ const StripeAdmin = ( { appSettings } ) => {
 						</div>
 						{ showConnectButton && ! canConnect && (
 							<p className="cf7apps-stripe-admin__connect-help">
-								{ __( "Save your settings before connecting your payment account.", "cf7apps" ) }
+								{ __( "Save your settings before connecting your payment account.", "contact-form-7-honeypot" ) }
 							</p>
 						) }
 						<p className="cf7apps-stripe-admin__dashboard-link-wrap">
@@ -320,10 +320,10 @@ const StripeAdmin = ( { appSettings } ) => {
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{ __( "Visit Stripe Dashboard", "cf7apps" ) }
+								{ __( "Visit Stripe Dashboard", "contact-form-7-honeypot" ) }
 							</a>
 							<span className="cf7apps-stripe-admin__dashboard-link-note">
-								{ __( "to manage your account settings", "cf7apps" ) }
+								{ __( "to manage your account settings", "contact-form-7-honeypot" ) }
 							</span>
 						</p>
 					</div>
@@ -331,7 +331,7 @@ const StripeAdmin = ( { appSettings } ) => {
 
 				<div className="cf7apps-stripe-admin__actions cf7apps-form-settings-save">
 					<Button className="cf7apps-btn tertiary-primary" onClick={ onSave } isBusy={ isSaving }>
-						{ __( "Save Settings", "cf7apps" ) }
+						{ __( "Save Settings", "contact-form-7-honeypot" ) }
 					</Button>
 				</div>
 			</div>

@@ -8,25 +8,25 @@ import { isPaymentApp } from "../utils/appCardTheme";
 import { useNavigate, useParams } from "react-router";
 
 const FILTER_TABS = [
-	{ id: "all", label: __("All", "cf7apps"), icon: null },
+	{ id: "all", label: __("All", "contact-form-7-honeypot"), icon: null },
 	{
 		id: "general",
-		label: __("General", "cf7apps"),
+		label: __("General", "contact-form-7-honeypot"),
 		icon: "filter-general.svg",
 	},
 	{
 		id: "spam-protection",
-		label: __("Spam Protection", "cf7apps"),
+		label: __("Spam Protection", "contact-form-7-honeypot"),
 		icon: "filter-spam.svg",
 	},
 	{
 		id: "integrations",
-		label: __("Integrations", "cf7apps"),
+		label: __("Integrations", "contact-form-7-honeypot"),
 		icon: "filter-integrations.svg",
 	},
 	{
 		id: "payments",
-		label: __("Payment", "cf7apps"),
+		label: __("Payment", "contact-form-7-honeypot"),
 		icon: "filter-payments.svg",
 	},
 ];
@@ -55,13 +55,13 @@ const getAcfInstallNoticeHtml = () =>
 	sprintf(
 		__(
 			"Advanced Custom Fields (ACF) is required for this integration. Install and activate the ACF plugin to continue. %s",
-			"cf7apps"
+			"contact-form-7-honeypot"
 		),
 		'<a class="cf7apps-acf-notice-link" href="' +
 			(window.location.origin +
 				"/wp-admin/plugin-install.php?s=advanced-custom-fields&tab=search&type=term") +
 			'">' +
-			__("Install ACF Plugin", "cf7apps") +
+			__("Install ACF Plugin", "contact-form-7-honeypot") +
 			"</a>"
 	);
 
@@ -277,13 +277,13 @@ const Apps = () => {
 					<h2 className="cf7apps-dashboard__hero-title">
 						{__(
 							"Unleash the full potential of Contact Form 7!",
-							"cf7apps"
+							"contact-form-7-honeypot"
 						)}
 					</h2>
 					<p className="cf7apps-dashboard__hero-subtitle">
 						{__(
 							"Simplify, customize, and enhance your form building experience.",
-							"cf7apps"
+							"contact-form-7-honeypot"
 						)}
 					</p>
 				</div>
@@ -300,7 +300,7 @@ const Apps = () => {
 				<div className="cf7apps-dashboard__toolbar">
 					<label className="cf7apps-dashboard__search">
 						<span className="screen-reader-text">
-							{__("Search apps", "cf7apps")}
+							{__("Search apps", "contact-form-7-honeypot")}
 						</span>
 						{assetsBase && (
 							<img
@@ -315,7 +315,7 @@ const Apps = () => {
 						<input
 							type="text"
 							className="cf7apps-dashboard__search-input"
-							placeholder={__("Search", "cf7apps")}
+							placeholder={__("Search", "contact-form-7-honeypot")}
 							value={searchQuery}
 							onChange={handleSearchChange}
 							autoComplete="off"
@@ -325,7 +325,7 @@ const Apps = () => {
 					<nav
 						className="cf7apps-dashboard__filters"
 						role="tablist"
-						aria-label={__("Filter apps", "cf7apps")}
+						aria-label={__("Filter apps", "contact-form-7-honeypot")}
 					>
 						{visibleFilterTabs.map((tab) => {
 							const isActive = activeFilter === tab.id;
@@ -378,7 +378,7 @@ const Apps = () => {
 						))
 					) : (
 						<p className={emptyClassName}>
-							{__("No apps match your search or filter.", "cf7apps")}
+							{__("No apps match your search or filter.", "contact-form-7-honeypot")}
 						</p>
 					)}
 				</div>

@@ -88,6 +88,8 @@ function honeypot4cf7_build_refill_payload( $items ) {
 			'field_name'  => $token['field_name'],
 			'time_token'  => $token['time_token'],
 		);
+
+		$refill[ $name ]['client_id'] = $token['client_id'];
 	}
 
 	if ( ! empty( $refill ) ) {

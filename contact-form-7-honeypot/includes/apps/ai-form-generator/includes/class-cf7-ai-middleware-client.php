@@ -223,7 +223,7 @@ class CF7Apps_Cf7Ai_Client {
 		if ( '' === trim( $secret ) ) {
 			return new WP_Error(
 				'cf7apps_ai_license_or_secret_required',
-				__( 'The middleware requires a license key, and this site could not obtain one (empty provision secret after filters). Set CF7APPS_AI_MIDDLEWARE_LICENSE_KEY or fix CF7APPS_AI_PROVISION_SECRET.', 'cf7apps' )
+				__( 'The middleware requires a license key, and this site could not obtain one (empty provision secret after filters). Set CF7APPS_AI_MIDDLEWARE_LICENSE_KEY or fix CF7APPS_AI_PROVISION_SECRET.', 'contact-form-7-honeypot' )
 			);
 		}
 
@@ -231,7 +231,7 @@ class CF7Apps_Cf7Ai_Client {
 		if ( '' === $config['base_url'] ) {
 			return new WP_Error(
 				'cf7apps_ai_no_base',
-				__( 'AI middleware base URL is not set. Define CF7APPS_AI_MIDDLEWARE_BASE_URL in wp-config.php.', 'cf7apps' )
+				__( 'AI middleware base URL is not set. Define CF7APPS_AI_MIDDLEWARE_BASE_URL in wp-config.php.', 'contact-form-7-honeypot' )
 			);
 		}
 
@@ -271,7 +271,7 @@ class CF7Apps_Cf7Ai_Client {
 				'cf7apps_ai_provision_http',
 				sprintf(
 					/* translators: %s error message */
-					__( 'Could not provision license: %s', 'cf7apps' ),
+					__( 'Could not provision license: %s', 'contact-form-7-honeypot' ),
 					$response->get_error_message()
 				)
 			);
@@ -288,7 +288,7 @@ class CF7Apps_Cf7Ai_Client {
 			return true;
 		}
 
-		$msg = self::api_msg( $json, __( 'License provisioning failed.', 'cf7apps' ) );
+		$msg = self::api_msg( $json, __( 'License provisioning failed.', 'contact-form-7-honeypot' ) );
 
 		return new WP_Error( 'cf7apps_ai_provision_api', $msg, array( 'status' => $code, 'raw' => $raw ) );
 	}
@@ -359,7 +359,7 @@ class CF7Apps_Cf7Ai_Client {
 		if ( '' === $config['base_url'] ) {
 			return new WP_Error(
 				'cf7apps_ai_no_base',
-				__( 'AI middleware base URL is not set. Define CF7APPS_AI_MIDDLEWARE_BASE_URL in wp-config.php.', 'cf7apps' )
+				__( 'AI middleware base URL is not set. Define CF7APPS_AI_MIDDLEWARE_BASE_URL in wp-config.php.', 'contact-form-7-honeypot' )
 			);
 		}
 
@@ -372,7 +372,7 @@ class CF7Apps_Cf7Ai_Client {
 		if ( '' === trim( $config['license_key'] ) ) {
 			return new WP_Error(
 				'cf7apps_ai_no_license',
-				__( 'No license key is available for the middleware. Check provision-free response or set CF7APPS_AI_MIDDLEWARE_LICENSE_KEY.', 'cf7apps' )
+				__( 'No license key is available for the middleware. Check provision-free response or set CF7APPS_AI_MIDDLEWARE_LICENSE_KEY.', 'contact-form-7-honeypot' )
 			);
 		}
 
@@ -406,7 +406,7 @@ class CF7Apps_Cf7Ai_Client {
 				'cf7apps_ai_http',
 				sprintf(
 					/* translators: %s error message */
-					__( 'Could not reach AI server: %s', 'cf7apps' ),
+					__( 'Could not reach AI server: %s', 'contact-form-7-honeypot' ),
 					$response->get_error_message()
 				)
 			);
@@ -418,19 +418,19 @@ class CF7Apps_Cf7Ai_Client {
 		if ( ! is_array( $json ) ) {
 			return new WP_Error(
 				'cf7apps_ai_bad_response',
-				__( 'AI server returned an invalid response.', 'cf7apps' )
+				__( 'AI server returned an invalid response.', 'contact-form-7-honeypot' )
 			);
 		}
 
 		if ( $code >= 400 || ( isset( $json['status'] ) && 'failed' === $json['status'] ) ) {
-			$msg      = $json['message'] ?? $json['error'] ?? __( 'AI request failed.', 'cf7apps' );
+			$msg      = $json['message'] ?? $json['error'] ?? __( 'AI request failed.', 'contact-form-7-honeypot' );
 			$err_code = ( 402 === (int) $code ) ? 'no_middleware_credits' : 'cf7apps_ai_api';
 			$credits  = self::credits_from_json( $json );
 			$mw_msg   = is_string( $msg ) ? $msg : null;
 
 			return new WP_Error(
 				$err_code,
-				is_string( $msg ) ? $msg : __( 'AI request failed.', 'cf7apps' ),
+				is_string( $msg ) ? $msg : __( 'AI request failed.', 'contact-form-7-honeypot' ),
 				array(
 					'status'              => $code,
 					'credits_remaining'   => ( 402 === (int) $code )
@@ -449,7 +449,7 @@ class CF7Apps_Cf7Ai_Client {
 		if ( '' === trim( $tags ) ) {
 			return new WP_Error(
 				'cf7apps_ai_empty',
-				__( 'AI returned no form code. Try a clearer description or check middleware logs.', 'cf7apps' )
+				__( 'AI returned no form code. Try a clearer description or check middleware logs.', 'contact-form-7-honeypot' )
 			);
 		}
 
@@ -483,7 +483,7 @@ class CF7Apps_Cf7Ai_Client {
 		if ( '' === ( $config['base_url'] ?? '' ) ) {
 			return new WP_Error(
 				'cf7apps_ai_no_base',
-				__( 'AI middleware base URL is not set. Define CF7APPS_AI_MIDDLEWARE_BASE_URL in wp-config.php.', 'cf7apps' )
+				__( 'AI middleware base URL is not set. Define CF7APPS_AI_MIDDLEWARE_BASE_URL in wp-config.php.', 'contact-form-7-honeypot' )
 			);
 		}
 
@@ -498,7 +498,7 @@ class CF7Apps_Cf7Ai_Client {
 		if ( '' === trim( (string) ( $config['license_key'] ?? '' ) ) ) {
 			return new WP_Error(
 				'cf7apps_ai_no_license',
-				__( 'AI middleware license key is missing.', 'cf7apps' )
+				__( 'AI middleware license key is missing.', 'contact-form-7-honeypot' )
 			);
 		}
 
@@ -518,7 +518,7 @@ class CF7Apps_Cf7Ai_Client {
 				'cf7apps_ai_http',
 				sprintf(
 					/* translators: %s error message */
-					__( 'Could not reach AI server: %s', 'cf7apps' ),
+					__( 'Could not reach AI server: %s', 'contact-form-7-honeypot' ),
 					$response->get_error_message()
 				)
 			);
@@ -529,7 +529,7 @@ class CF7Apps_Cf7Ai_Client {
 		if ( ! is_array( $json ) ) {
 			return new WP_Error(
 				'cf7apps_ai_bad_response',
-				__( 'AI server returned an invalid response.', 'cf7apps' )
+				__( 'AI server returned an invalid response.', 'contact-form-7-honeypot' )
 			);
 		}
 
@@ -549,10 +549,10 @@ class CF7Apps_Cf7Ai_Client {
 		}
 
 		if ( $code >= 400 ) {
-			$msg = $json['message'] ?? $json['error'] ?? __( 'Could not load AI credits.', 'cf7apps' );
+			$msg = $json['message'] ?? $json['error'] ?? __( 'Could not load AI credits.', 'contact-form-7-honeypot' );
 			return new WP_Error(
 				( 402 === $code ) ? 'no_middleware_credits' : 'cf7apps_ai_api',
-				is_string( $msg ) ? $msg : __( 'Could not load AI credits.', 'cf7apps' ),
+				is_string( $msg ) ? $msg : __( 'Could not load AI credits.', 'contact-form-7-honeypot' ),
 				array(
 					'status'               => $code,
 					'credits_remaining'    => ( 402 === $code ) ? 0 : ( $credits['remaining'] ?? null ),

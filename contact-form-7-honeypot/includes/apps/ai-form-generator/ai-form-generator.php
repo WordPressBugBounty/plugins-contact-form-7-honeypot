@@ -43,8 +43,8 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 		public function __construct() {
 			$this->id                 = 'cf7-ai-form-generator';
 			$this->priority           = 12;
-			$this->title              = __( 'AI Form Generator', 'cf7apps' );
-			$this->description        = __( 'Generate Contact Form 7 field tags from a short description or templates, powered by AI.', 'cf7apps' );
+			$this->title              = __( 'AI Form Generator', 'contact-form-7-honeypot' );
+			$this->description        = __( 'Generate Contact Form 7 field tags from a short description or templates, powered by AI.', 'contact-form-7-honeypot' );
 			$this->icon               = plugin_dir_url( __FILE__ ) . 'assets/images/ai-sparkle.svg';
 			$this->has_admin_settings = true;
 			$this->is_pro             = false;
@@ -378,7 +378,7 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 		/** Settings schema for CF7Apps React admin. */
 		public function admin_settings() {
 			$doc_href = $this->documentation_url;
-			$doc_link = '<a href="' . esc_url( $doc_href ) . '" target="_blank" rel="noopener noreferrer"><u>' . esc_html__( 'AI Form Generator', 'cf7apps' ) . '</u></a>';
+			$doc_link = '<a href="' . esc_url( $doc_href ) . '" target="_blank" rel="noopener noreferrer"><u>' . esc_html__( 'AI Form Generator', 'contact-form-7-honeypot' ) . '</u></a>';
 
 			return array(
 				'general' => array(
@@ -388,19 +388,19 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 							'class' => 'info',
 							'text'  => sprintf(
 								/* translators: %s: documentation link HTML */
-								__( 'Stuck? Check our Documentation on %s', 'cf7apps' ),
+								__( 'Stuck? Check our Documentation on %s', 'contact-form-7-honeypot' ),
 								$doc_link
 							),
 						),
 						'is_enabled' => array(
-							'title'   => __( 'Enable AI Form Generator', 'cf7apps' ),
+							'title'   => __( 'Enable AI Form Generator', 'contact-form-7-honeypot' ),
 							'type'    => 'checkbox',
 							'default' => false,
-							'help'    => __( 'Enable AI-powered form suggestions for Contact Form 7, allowing users to quickly generate complex form templates with ease.', 'cf7apps' ),
+							'help'    => __( 'Enable AI-powered form suggestions for Contact Form 7, allowing users to quickly generate complex form templates with ease.', 'contact-form-7-honeypot' ),
 						),
 						'save_settings' => array(
 							'type'  => 'save_button',
-							'text'  => __( 'Save Settings', 'cf7apps' ),
+							'text'  => __( 'Save Settings', 'contact-form-7-honeypot' ),
 							'class' => 'button-primary',
 						),
 					),
@@ -430,24 +430,24 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 		private static function get_template_definitions() {
 			return array(
 				'job_application'     => array(
-					'title'       => __( 'Job Application Form', 'cf7apps' ),
-					'description' => __( 'For my company\'s career page', 'cf7apps' ),
-					'prompt'      => __( 'Create a job application form for my company\'s career page.', 'cf7apps' ),
+					'title'       => __( 'Job Application Form', 'contact-form-7-honeypot' ),
+					'description' => __( 'For my company\'s career page', 'contact-form-7-honeypot' ),
+					'prompt'      => __( 'Create a job application form for my company\'s career page.', 'contact-form-7-honeypot' ),
 				),
 				'appointment_booking' => array(
-					'title'       => __( 'Appointment Booking Form', 'cf7apps' ),
-					'description' => __( 'For my clinic or healthcare service', 'cf7apps' ),
-					'prompt'      => __( 'Create an appointment booking form for my clinic or healthcare service.', 'cf7apps' ),
+					'title'       => __( 'Appointment Booking Form', 'contact-form-7-honeypot' ),
+					'description' => __( 'For my clinic or healthcare service', 'contact-form-7-honeypot' ),
+					'prompt'      => __( 'Create an appointment booking form for my clinic or healthcare service.', 'contact-form-7-honeypot' ),
 				),
 				'feedback_rating'     => array(
-					'title'       => __( 'Feedback & Rating Form', 'cf7apps' ),
-					'description' => __( 'For customers after a purchase', 'cf7apps' ),
-					'prompt'      => __( 'Create a customer feedback and rating form for after a purchase.', 'cf7apps' ),
+					'title'       => __( 'Feedback & Rating Form', 'contact-form-7-honeypot' ),
+					'description' => __( 'For customers after a purchase', 'contact-form-7-honeypot' ),
+					'prompt'      => __( 'Create a customer feedback and rating form for after a purchase.', 'contact-form-7-honeypot' ),
 				),
 				'real_estate_inquiry' => array(
-					'title'       => __( 'Contact & Inquiry Form', 'cf7apps' ),
-					'description' => __( 'For real estate property listings', 'cf7apps' ),
-					'prompt'      => __( 'Create a contact and inquiry form for real estate property listings.', 'cf7apps' ),
+					'title'       => __( 'Contact & Inquiry Form', 'contact-form-7-honeypot' ),
+					'description' => __( 'For real estate property listings', 'contact-form-7-honeypot' ),
+					'prompt'      => __( 'Create a contact and inquiry form for real estate property listings.', 'contact-form-7-honeypot' ),
 				),
 			);
 		}
@@ -521,27 +521,27 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 					'upgradeUrl' => 'https://cf7apps.com/pricing/',
 					'usage'      => $usage,
 					'i18n'       => array(
-						'button'            => __( 'Generate Form with AI', 'cf7apps' ),
-						'modalTitle'        => __( 'Generate Form with AI', 'cf7apps' ),
-						'promptLabel'       => __( 'Describe the form you want to create', 'cf7apps' ),
-						'promptPlaceholder' => __( 'e.g., Create a customer feedback form with rating scale, comments section, and contact information fields...', 'cf7apps' ),
-						'generate'          => __( 'Generate Form with AI', 'cf7apps' ),
-						'generating'        => __( 'Generating...', 'cf7apps' ),
-						'outputTitle'       => __( 'Generated form code', 'cf7apps' ),
-						'copy'              => __( 'Copy', 'cf7apps' ),
-						'insert'            => __( 'Insert', 'cf7apps' ),
-						'refresh'           => __( 'Reset', 'cf7apps' ),
-						'validationError'   => __( 'This field is required.', 'cf7apps' ),
-						'copied'            => __( 'Copied to clipboard.', 'cf7apps' ),
-						'copyFailed'        => __( 'Could not copy.', 'cf7apps' ),
-						'close'             => __( 'Close', 'cf7apps' ),
+						'button'            => __( 'Generate Form with AI', 'contact-form-7-honeypot' ),
+						'modalTitle'        => __( 'Generate Form with AI', 'contact-form-7-honeypot' ),
+						'promptLabel'       => __( 'Describe the form you want to create', 'contact-form-7-honeypot' ),
+						'promptPlaceholder' => __( 'e.g., Create a customer feedback form with rating scale, comments section, and contact information fields...', 'contact-form-7-honeypot' ),
+						'generate'          => __( 'Generate Form with AI', 'contact-form-7-honeypot' ),
+						'generating'        => __( 'Generating...', 'contact-form-7-honeypot' ),
+						'outputTitle'       => __( 'Generated form code', 'contact-form-7-honeypot' ),
+						'copy'              => __( 'Copy', 'contact-form-7-honeypot' ),
+						'insert'            => __( 'Insert', 'contact-form-7-honeypot' ),
+						'refresh'           => __( 'Reset', 'contact-form-7-honeypot' ),
+						'validationError'   => __( 'This field is required.', 'contact-form-7-honeypot' ),
+						'copied'            => __( 'Copied to clipboard.', 'contact-form-7-honeypot' ),
+						'copyFailed'        => __( 'Could not copy.', 'contact-form-7-honeypot' ),
+						'close'             => __( 'Close', 'contact-form-7-honeypot' ),
 						/* translators: 1: remaining count from middleware, 2: total limit from middleware */
-						'creditsRemaining'      => __( 'You have %1$d of %2$d AI form generations remaining.', 'cf7apps' ),
+						'creditsRemaining'      => __( 'You have %1$d of %2$d AI form generations remaining.', 'contact-form-7-honeypot' ),
 						/* translators: %d: remaining count from middleware */
-						'creditsRemainingOnly'  => __( 'You have %d AI form generations remaining.', 'cf7apps' ),
+						'creditsRemainingOnly'  => __( 'You have %d AI form generations remaining.', 'contact-form-7-honeypot' ),
 						/* translators: %s: localized reset date */
-						'creditsResetOn'        => __( 'Your limit will reset on %s.', 'cf7apps' ),
-						'upgrade'               => __( 'Upgrade', 'cf7apps' ),
+						'creditsResetOn'        => __( 'Your limit will reset on %s.', 'contact-form-7-honeypot' ),
+						'upgrade'               => __( 'Upgrade', 'contact-form-7-honeypot' ),
 					),
 					'templates' => $templates_for_js,
 				)
@@ -557,7 +557,7 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 			if ( ! current_user_can( 'wpcf7_edit_contact_forms' ) ) {
 				wp_send_json_error(
 					array(
-						'message' => __( 'Permission denied.', 'cf7apps' ),
+						'message' => __( 'Permission denied.', 'contact-form-7-honeypot' ),
 					),
 					403
 				);
@@ -566,7 +566,7 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 			if ( ! self::is_integration_enabled() ) {
 				wp_send_json_error(
 					array(
-						'message' => __( 'AI Form Generator is disabled.', 'cf7apps' ),
+						'message' => __( 'AI Form Generator is disabled.', 'contact-form-7-honeypot' ),
 					),
 					400
 				);
@@ -586,7 +586,7 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 			if ( ! current_user_can( 'wpcf7_edit_contact_forms' ) ) {
 				wp_send_json_error(
 					array(
-						'message' => __( 'Permission denied.', 'cf7apps' ),
+						'message' => __( 'Permission denied.', 'contact-form-7-honeypot' ),
 					),
 					403
 				);
@@ -595,7 +595,7 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 			if ( ! self::is_integration_enabled() ) {
 				wp_send_json_error(
 					array(
-						'message' => __( 'AI Form Generator is disabled.', 'cf7apps' ),
+						'message' => __( 'AI Form Generator is disabled.', 'contact-form-7-honeypot' ),
 					),
 					400
 				);
@@ -604,7 +604,7 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 			if ( ! CF7Apps_Cf7Ai_Client::mw_base_ok() ) {
 				wp_send_json_error(
 					array(
-						'message' => __( 'AI middleware base URL is not set. Define CF7APPS_AI_MIDDLEWARE_BASE_URL in wp-config.php.', 'cf7apps' ),
+						'message' => __( 'AI middleware base URL is not set. Define CF7APPS_AI_MIDDLEWARE_BASE_URL in wp-config.php.', 'contact-form-7-honeypot' ),
 					),
 					400
 				);
@@ -626,7 +626,7 @@ if ( ! class_exists( 'CF7Apps_AI_Form_Generator' ) && class_exists( 'CF7Apps_App
 			if ( '' === trim( $combined ) ) {
 				wp_send_json_error(
 					array(
-						'message' => __( 'Please enter form details or select a template to continue.', 'cf7apps' ),
+						'message' => __( 'Please enter form details or select a template to continue.', 'contact-form-7-honeypot' ),
 					),
 					400
 				);

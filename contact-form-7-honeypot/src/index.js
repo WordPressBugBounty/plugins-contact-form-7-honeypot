@@ -1,7 +1,9 @@
 import { createRoot, StrictMode, useEffect, useState } from '@wordpress/element';
 import domReady from '@wordpress/dom-ready';
 import { HashRouter } from 'react-router';
-import '../src/index.css';
+import 'react-date-range/dist/styles.css';
+import 'react-date-range/dist/theme/default.css';
+import './index.css';
 import CF7AppsHeader from './components/CF7AppsHeader';
 import Body from './layout/Body';
 import RightBar from './layout/RightBar';
@@ -14,6 +16,7 @@ import CF7AppsToastNotification from './components/CF7AppsToastNotification';
 
 registerCf7appsReactToastifyGlobal();
 import { CF7AppsNavProvider } from './context/CF7AppsNavContext';
+import { highlightCf7EntriesSubmenu } from './utils/highlightCf7EntriesSubmenu';
 
 const CF7AppsDashboardShell = () => {
     return (
@@ -58,12 +61,12 @@ const CF7AppsView = () => {
         const response = await migrate();
         
         if(response) {
-            toast.success( __( 'Great! Migration completed successfully, Enjoy CF7 Apps 🥳.', 'cf7apps' ) );
+            toast.success( __( 'Great! Migration completed successfully, Enjoy CF7 Apps 🥳.', 'contact-form-7-honeypot' ) );
             
             setMigrated( true );
         }
         else {
-            toast.error( __( 'Oops! Migration failed, please try again.', 'cf7apps' ) );
+            toast.error( __( 'Oops! Migration failed, please try again.', 'contact-form-7-honeypot' ) );
 
             setMigrated( false );
         }
@@ -81,10 +84,10 @@ const CF7AppsView = () => {
                             <div className="cf7apps-migration-modal">
                                 <div className="cf7apps-modal-content">
                                     <img src={`${CF7Apps.assetsURL}/images/logo.png`} width="180px" alt="CF7 Apps Logo" />
-                                    <h2>{ __( 'Attention: Introducing CF7 Apps 🎉', 'cf7apps' ) }</h2>
-                                    <p>{ __( 'For enhanced security and additional features, we have developed CF7 Apps. You can now move your Honeypot settings to the new Honeypot App inside CF7 Apps.', 'cf7apps' ) }</p>
-                                    <p>{ __( 'You can still use both, but we recommend switching now.', 'cf7apps' ) }</p>
-                                    <Button onClick={updateDatabase} isBusy={isMigrating} className="cf7apps-btn tertiary-primary">{ __( 'Yes, Migrate to CF7 Apps', 'cf7apps' ) }</Button>
+                                    <h2>{ __( 'Attention: Introducing CF7 Apps 🎉', 'contact-form-7-honeypot' ) }</h2>
+                                    <p>{ __( 'For enhanced security and additional features, we have developed CF7 Apps. You can now move your Honeypot settings to the new Honeypot App inside CF7 Apps.', 'contact-form-7-honeypot' ) }</p>
+                                    <p>{ __( 'You can still use both, but we recommend switching now.', 'contact-form-7-honeypot' ) }</p>
+                                    <Button onClick={updateDatabase} isBusy={isMigrating} className="cf7apps-btn tertiary-primary">{ __( 'Yes, Migrate to CF7 Apps', 'contact-form-7-honeypot' ) }</Button>
                                 </div>
                             </div>
                         </div>
@@ -104,6 +107,24 @@ domReady(() => {
     if (!rootElement) {
         console.error("Root element with id 'root' not found.");
         return;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const adminPageSlug =
+        typeof CF7Apps !== 'undefined' && CF7Apps.adminPageSlug
+            ? CF7Apps.adminPageSlug
+            : 'cf7apps';
+    const tab = urlParams.get('tab') || '';
+
+    if (
+        urlParams.get('page') === adminPageSlug &&
+        tab.startsWith('entries')
+    ) {
+        const entriesHash = '#/settings/cf7-entries/2';
+        if (window.location.hash !== entriesHash) {
+            window.location.hash = entriesHash;
+        }
+        highlightCf7EntriesSubmenu();
     }
 
     const root = createRoot(rootElement);

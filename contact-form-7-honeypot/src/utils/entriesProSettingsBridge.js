@@ -286,7 +286,7 @@ export async function saveRegisteredEntriesProSettings( snapshot = null ) {
 		}
 		store.lastSaveError =
 			( restResult && restResult.message ) ||
-			__( 'Failed to save Entries Pro settings.', 'cf7apps' );
+			__( 'Failed to save Entries Pro settings.', 'contact-form-7-honeypot' );
 		return false;
 	}
 

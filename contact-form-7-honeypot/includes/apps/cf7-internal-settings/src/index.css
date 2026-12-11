@@ -939,8 +939,9 @@ select.cf7apps-form-input {
 }
 
 .cf7apps-toast-notification {
-    top: 55px;
-    right: 20px;
+    top: 55px !important;
+    right: 20px !important;
+    z-index: 1000100 !important;
 }
 
 .cf7apps-toast-notification .Toastify__toast {
@@ -2231,6 +2232,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings {
@@ -2238,6 +2241,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings.cf7apps-form-settings-view ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings.cf7apps-form-settings-view ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings.cf7apps-form-settings-view ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings.cf7apps-form-settings-view  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings.cf7apps-form-settings-view ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings.cf7apps-form-settings-view {
@@ -2287,6 +2292,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header {
     display: flex;
@@ -2299,6 +2306,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__top ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__top ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__top ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__top  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__top ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__top {
     display: flex;
@@ -2376,6 +2385,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__brand ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__brand ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__brand ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__brand  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__brand {
     display: flex;
@@ -2388,6 +2399,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__icon ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__icon ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__icon ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__icon  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__icon {
     flex-shrink: 0;
@@ -2399,6 +2412,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__copy ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__copy ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__copy ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__copy  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__copy {
     display: flex;
@@ -2411,6 +2426,8 @@ select.cf7apps-form-input {
 
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__subtitle ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__subtitle ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__subtitle ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__subtitle ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__subtitle {
     margin: 4px 0 0;
@@ -2421,6 +2438,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__title ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__title ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__title ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__title  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__title {
     margin: 0;
@@ -2431,6 +2450,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__desc ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__desc ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__desc ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__desc  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__desc ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__desc {
     margin: 0;
@@ -2441,15 +2462,21 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__desc-text ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__desc-text ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__desc-text ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__desc-text  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__desc-text ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__desc-text {
     line-height: normal;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__doc-link,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__doc-link ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__doc-link,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__doc-link,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__doc-link ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__doc-link,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__doc-link:visited ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__doc-link:visited ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__doc-link:visited ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__doc-link:visited  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__doc-link ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__doc-link:visited {
     color: var(--cf7apps-settings-accent, #208aae);
@@ -2459,9 +2486,13 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__doc-link:hover,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__doc-link:hover ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__doc-link:hover,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__doc-link:hover,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__doc-link ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__doc-link:hover,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__doc-link:focus-visible ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__doc-link:focus-visible ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__doc-link:focus-visible ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__doc-link:focus-visible  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__doc-link ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__doc-link:focus-visible {
     color: var(--cf7apps-settings-accent, #1a7595);
@@ -2469,6 +2500,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__back-pill ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-pill ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-pill ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__back-pill  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__back-pill ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__back-pill {
     display: inline-flex;
@@ -2492,9 +2525,13 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__back-pill:hover,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-pill:hover ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-pill:hover,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__back-pill:hover,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__back-pill ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__back-pill:hover,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__back-pill:focus-visible ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-pill:focus-visible ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-pill:focus-visible ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__back-pill:focus-visible  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__back-pill ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__back-pill:focus-visible {
     background: #e4e4e6;
@@ -2503,6 +2540,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__back-icon ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-icon ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-icon ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__back-icon  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__back-icon ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__back-icon {
     display: block;
@@ -2512,12 +2551,16 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__back-label ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-label ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-label ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__back-label  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__back-label ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__back-label {
     line-height: normal;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-header__divider ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-header__divider ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-header__divider ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-header__divider  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-app-settings-header__divider ,#cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-header__divider {
     width: 100%;
@@ -2526,12 +2569,16 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-setting-section ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-setting-section ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-setting-section ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-setting-section  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-setting-section {
     max-width: 500px;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form {
     display: flex;
@@ -2541,6 +2588,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form .MuiTabPanel-root ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form .MuiTabPanel-root ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form .MuiTabPanel-root ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form .MuiTabPanel-root  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form .MuiTabPanel-root {
     display: flex;
@@ -2553,30 +2602,46 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-form-group,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-group ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-form-group,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-form-group,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-form-group,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-app-radio-field,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-app-radio-field ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-app-radio-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-app-radio-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-app-radio-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-app-select-group,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-app-select-group ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-app-select-group,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-app-select-group,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-app-select-group,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-form-settings-save ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-settings-save ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-form-settings-save ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-form-settings-save  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-form-settings-save {
     margin: 0 !important;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form input.cf7apps-form-input,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form input.cf7apps-form-input ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form input.cf7apps-form-input,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form input.cf7apps-form-input,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form input.cf7apps-form-input,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form select.cf7apps-form-input ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form select.cf7apps-form-input ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form select.cf7apps-form-input ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form select.cf7apps-form-input  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form select.cf7apps-form-input {
     margin-top: 0 !important;
@@ -2584,9 +2649,12 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form input.cf7apps-app-select-field,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form input.cf7apps-app-select-field ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form input.cf7apps-app-select-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form input.cf7apps-app-select-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form input.cf7apps-app-select-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-app-select-group input.cf7apps-form-input ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-app-select-group input.cf7apps-form-input ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-app-select-group input.cf7apps-form-input  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-app-select-group input.cf7apps-form-input {
     width: 100% !important;
@@ -2606,6 +2674,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder {
     color: #8a8a8a;
@@ -2613,15 +2683,21 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-toggle-field,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-toggle-field ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-toggle-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-toggle-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-toggle-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-toggle-block ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-toggle-block ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-toggle-block ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-toggle-block  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-toggle-block {
     margin: 0;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-toggle-block ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-toggle-block ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-toggle-block ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-toggle-block  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-toggle-block {
     display: flex;
@@ -2631,6 +2707,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-toggle-block__row ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-toggle-block__row ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__row ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-toggle-block__row  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-toggle-block__row {
     display: flex;
@@ -2641,6 +2719,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-toggle-block__label ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-toggle-block__label ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__label ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-toggle-block__label  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-toggle-block__label {
     font-size: 16px;
@@ -2650,6 +2730,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-toggle-block__help ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-toggle-block__help ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__help ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-toggle-block__help  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-toggle-block__help {
     margin: 0;
@@ -2660,6 +2742,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-settings-switch ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-settings-switch ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-settings-switch ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-settings-switch  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-settings-switch {
     position: relative;
@@ -2673,6 +2757,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-settings-switch:disabled ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-settings-switch:disabled ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-settings-switch:disabled ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-settings-switch:disabled  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-settings-switch:disabled {
     opacity: 0.4;
@@ -2680,6 +2766,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-settings-switch__track ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-settings-switch__track ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-settings-switch__track ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-settings-switch__track  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-settings-switch__track {
     position: absolute;
@@ -2690,12 +2778,16 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track {
     background: #208aae;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-settings-switch__knob ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-settings-switch__knob ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-settings-switch__knob ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-settings-switch__knob  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-settings-switch__knob {
     position: absolute;
@@ -2710,18 +2802,24 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob {
     transform: translateX(17.6px);
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field {
     margin: 0;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__inner ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__inner ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__inner ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__inner  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__inner {
     display: flex;
@@ -2731,6 +2829,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__title ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__title ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__title ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__title  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__title {
     margin: 0;
@@ -2741,6 +2841,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__options ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__options ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__options ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__options  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__options {
     display: flex;
@@ -2753,6 +2855,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__subfield  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield {
     flex: 0 0 100%;
@@ -2760,6 +2864,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__option label ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option label ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__option label  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__option label {
     display: inline-flex;
@@ -2775,6 +2881,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__option label::before ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option label::before ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__option label::before  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__option label::before {
     content: "";
@@ -2791,6 +2899,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before {
     border: 4px solid #208aae;
@@ -2798,6 +2908,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__option input[type="radio"] ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option input[type="radio"] ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__option input[type="radio"]  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__option input[type="radio"] {
     position: absolute;
@@ -2823,12 +2935,16 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible {
     outline: none;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before {
     outline: 2px solid rgba(32, 138, 174, 0.35);
@@ -2836,6 +2952,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-select-group ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-select-group ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-select-group ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-select-group  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-select-group {
     margin: 0;
@@ -2843,15 +2961,21 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-select-group > div ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-select-group > div ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-select-group > div ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-select-group > div  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-select-group > div {
     width: 100%;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings select.cf7apps-app-select-field,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings select.cf7apps-app-select-field,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings select.cf7apps-app-select-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings select.cf7apps-app-select-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings select.cf7apps-app-select-field,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-select-group select.cf7apps-form-input ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-select-group select.cf7apps-form-input ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-select-group select.cf7apps-form-input ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-select-group select.cf7apps-form-input  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-select-group select.cf7apps-form-input {
     width: 100% !important;
@@ -2878,6 +3002,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input)  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) {
     position: relative;
@@ -2886,6 +3012,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-select-group select.cf7apps-form-input + svg  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-select-group select.cf7apps-form-input + svg,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-form-group.cf7apps-settings div:has(> select.cf7apps-form-input) > svg,
@@ -2894,6 +3022,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg {
     position: absolute;
@@ -2904,9 +3034,13 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield p,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield p,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__subfield p,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield p,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-select-group p ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-select-group p ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-select-group p ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-select-group p  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-select-group p {
     margin: 0 !important;
@@ -2917,6 +3051,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-show-more-text ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-show-more-text ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-show-more-text ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-show-more-text  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-show-more-text ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-show-more-text ,
@@ -2934,6 +3070,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
@@ -2941,15 +3079,21 @@ select.cf7apps-form-input {
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-payment-field .cf7apps-show-more-text,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-form-settings .cf7apps-payment-field .cf7apps-show-more-text,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text {
     margin-left: 4px;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-pro-toggle-teaser  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser {
     display: flex;
@@ -2959,6 +3103,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__row ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__row ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__row ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__row  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__row {
     display: flex;
@@ -2969,6 +3115,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__label-wrap ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__label-wrap ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__label-wrap ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__label-wrap  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__label-wrap {
     display: inline-flex;
@@ -2978,6 +3126,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__label ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__label ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__label ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__label  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__label {
     font-size: 16px;
@@ -2987,6 +3137,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__badge ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__badge ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__badge ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__badge  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__badge {
     display: inline-flex;
@@ -3004,6 +3156,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-setting-section .MuiTabPanel-root  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-setting-section .MuiTabPanel-root {
     padding-top: 0 !important;
@@ -3011,18 +3165,24 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group {
     margin: 0 !important;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div {
     width: 100%;
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-toggle-block__help p ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-toggle-block__help ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__help p ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-toggle-block__help p  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-toggle-block__help p {
     margin: 0;
@@ -3033,6 +3193,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__help ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__help ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__help ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__help  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__help {
     margin: 0;
@@ -3043,6 +3205,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-app-settings-save-wrap ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-save-wrap ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-app-settings-save-wrap ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-app-settings-save-wrap  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-app-settings-save-wrap {
     display: flex;
@@ -3052,6 +3216,8 @@ select.cf7apps-form-input {
 }
 
 #cf7apps-root.cf7apps-internal-settings .cf7apps-redirection-settings .cf7apps-form-settings-save ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-settings-save ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-settings-save ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-entries-settings .cf7apps-form-settings-save  ,
 #cf7apps-root.cf7apps-internal-settings .cf7apps-webhook-settings .cf7apps-form-settings-save {
     margin: 0;
@@ -4028,5 +4194,756 @@ select.cf7apps-form-input {
     #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-settings .cf7apps-form-settings-body,
     #cf7apps-root.cf7apps-internal-settings .cf7apps-payment-form-settings .MuiTabPanel-root {
         max-width: 100%;
+    }
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings {
+    --cf7apps-settings-accent: #208aae;
+    --cf7apps-settings-accent-soft: #eefbff;
+    --cf7apps-settings-accent-surface: #edfbfc;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings.cf7apps-form-settings-view ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings.cf7apps-form-settings-view {
+    gap: 20px;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track {
+    background: #208aae;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings.cf7apps-form-settings-view {
+    align-items: flex-start;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-form-settings-body ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-msf-admin ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-setting-section ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form ,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-multistep-form-settings .cf7apps-app-settings-form .MuiTabPanel-root {
+    max-width: 500px;
+    width: 100%;
+    align-self: flex-start;
+    box-sizing: border-box;
+}
+
+.cf7apps-msf-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.cf7apps-msf-admin__collapsible {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.cf7apps-msf-admin__collapsible-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #f2f2f2;
+    box-shadow: 0 0.5px 0.75px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    text-align: left;
+}
+
+.cf7apps-msf-admin__collapsible-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+    color: #2c3338;
+}
+
+.cf7apps-msf-admin__collapsible-chevron {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M2.5 1.5L7.5 5L2.5 8.5' stroke='%232c3338' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    transition: transform 0.2s ease;
+}
+
+.cf7apps-msf-admin__collapsible-chevron.is-open {
+    transform: rotate(90deg);
+}
+
+.cf7apps-msf-admin__collapsible-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.cf7apps-msf-admin__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.cf7apps-msf-admin .cf7apps-app-field-group,
+.cf7apps-msf-admin .cf7apps-app-select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.cf7apps-msf-admin .cf7apps-app-field-label {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    color: #0d2149;
+}
+
+.cf7apps-msf-admin .cf7apps-app-select-field,
+.cf7apps-msf-admin input.cf7apps-form-input {
+    width: 100%;
+    min-height: 38px;
+    padding: 10px;
+    border: 0.6px solid #8a8a8a;
+    border-radius: 6px;
+    background: #fff;
+    color: #303030;
+    font-size: 12px;
+    line-height: normal;
+    box-sizing: border-box;
+}
+
+.cf7apps-msf-admin__help {
+    margin: 0;
+    color: #717171;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.cf7apps-msf-admin__template {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.cf7apps-msf-admin__template-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.cf7apps-msf-admin__template-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cf7apps-msf-admin__template-radio-ui {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border: 0.583px solid #a7aaad;
+    border-radius: 50%;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.cf7apps-msf-admin__template-option:has(.cf7apps-msf-admin__template-radio:checked) .cf7apps-msf-admin__template-radio-ui {
+    border-color: #208aae;
+    background: radial-gradient(circle at center, #208aae 0 35%, #fff 36%);
+}
+
+.cf7apps-msf-admin__template-copy {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0;
+    font-size: 13px;
+    line-height: normal;
+    color: #0d2149;
+}
+
+.cf7apps-msf-admin__template-label {
+    font-weight: 600;
+}
+
+.cf7apps-msf-admin__template-description {
+    font-weight: 500;
+}
+
+.cf7apps-msf-admin-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    background: #edfbfc;
+    border-radius: 10px;
+    padding: 22px 42px;
+    box-sizing: border-box;
+}
+
+.cf7apps-msf-admin-preview__list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 415px;
+}
+
+.cf7apps-msf-admin-preview__list--numbers {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cf7apps-msf-admin-preview__list--titles {
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.cf7apps-msf-admin-preview__item {
+    text-align: center;
+    position: relative;
+}
+
+.cf7apps-msf-admin-preview__list--numbers .cf7apps-msf-admin-preview__item {
+    flex: 1 1 0;
+}
+
+.cf7apps-msf-admin-preview__list--numbers .cf7apps-msf-admin-preview__item::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: calc(-50% + 17px);
+    right: calc(50% + 28px);
+    height: 4.5px;
+    background: var(--preview-line-inactive, #ffffff);
+}
+
+.cf7apps-msf-admin-preview__list--numbers .cf7apps-msf-admin-preview__item:first-child::before {
+    display: none;
+}
+
+.cf7apps-msf-admin-preview__list--numbers .cf7apps-msf-admin-preview__item.is-line-active::before {
+    background: var(--preview-line-active, #0d2149);
+}
+
+.cf7apps-msf-admin-preview__list--titles .cf7apps-msf-admin-preview__item:not(.cf7apps-msf-admin-preview__item--connector) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.cf7apps-msf-admin-preview__item--connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 0 36px;
+    min-width: 28px;
+    max-width: 72px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.cf7apps-msf-admin-preview__circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--preview-step-inactive, #ffffff);
+    color: var(--preview-label-color, #0d2149);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+}
+
+.cf7apps-msf-admin-preview__item.is-step-active .cf7apps-msf-admin-preview__circle {
+    background: var(--preview-step-active, #0d2149);
+    color: #ffffff;
+}
+
+.cf7apps-msf-admin-preview__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 6px 12px;
+    border: 2px solid var(--preview-step-active, #0d2149);
+    border-radius: 8px;
+    background: var(--preview-step-inactive, #ffffff);
+    color: var(--preview-label-color, #0d2149);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.cf7apps-msf-admin-preview__item.is-step-active .cf7apps-msf-admin-preview__pill {
+    background: var(--preview-step-active, #0d2149);
+    border-color: var(--preview-step-active, #0d2149);
+    color: #ffffff;
+}
+
+.cf7apps-msf-admin-preview__connector {
+    display: block;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 8px;
+    height: 3px;
+    margin: 0 10px;
+    border-radius: 2px;
+    background: var(--preview-line-inactive, #ffffff);
+    box-sizing: border-box;
+}
+
+.cf7apps-msf-admin-preview__connector.is-line-active {
+    background: var(--preview-line-active, #0d2149);
+}
+
+.cf7apps-msf-admin__color-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cf7apps-msf-admin__color-label {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    color: #0d2149;
+}
+
+.cf7apps-msf-admin__color-input-wrap {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 0.6px solid #8a8a8a;
+    border-radius: 6px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.cf7apps-msf-admin__color-input {
+    width: 100%;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.cf7apps-msf-admin__save {
+    margin: 0;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings {
+    --cf7apps-settings-accent: #208aae;
+    --cf7apps-settings-accent-soft: #eefbff;
+    --cf7apps-settings-accent-surface: #edfbfc;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings.cf7apps-form-settings-view {
+    gap: 20px;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track {
+    background: #208aae;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-settings-body,
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-cf-admin {
+    max-width: 500px;
+    width: 100%;
+}
+
+.cf7apps-cf-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+
+.cf7apps-cf-admin__save-notice,
+.cf7apps-msf-admin__save-notice {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #a61b1b;
+    border-left-width: 3px;
+    border-radius: 4px;
+    background: #fff7f7;
+    color: #a61b1b;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.cf7apps-cf-admin__save-notice--error,
+.cf7apps-msf-admin__save-notice--error {
+    border-color: #a61b1b;
+    background: #fff7f7;
+    color: #a61b1b;
+}
+
+.cf7apps-cf-admin__save-notice--success,
+.cf7apps-msf-admin__save-notice--success {
+    border-color: #3e6654;
+    background: #e7fff4;
+    color: #3e6654;
+}
+
+.cf7apps-cf-admin__toggle-row {
+    width: 100%;
+}
+
+.cf7apps-cf-admin__toggle-row .cf7apps-form-toggle-block {
+    gap: 0;
+    width: 100%;
+}
+
+.cf7apps-cf-admin__toggle-row .cf7apps-form-toggle-block__row {
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.cf7apps-cf-admin__toggle-row .cf7apps-form-toggle-block__label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0d2149;
+}
+
+.cf7apps-cf-admin__empty {
+    margin: 0;
+    font-size: 14px;
+    color: #646970;
+}
+
+.cf7apps-cf-admin__rule-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #f4f4f4;
+}
+
+.cf7apps-cf-admin__rule-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cf7apps-cf-admin__rule-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    color: #0d2149;
+}
+
+.cf7apps-cf-admin__usage {
+    margin: -8px 0 0;
+    font-size: 13px;
+    color: #646970;
+}
+
+.cf7apps-cf-admin__rule-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) 160px;
+    gap: 10px;
+    align-items: start;
+    width: 100%;
+}
+
+.cf7apps-cf-admin__rule-fields .cf7apps-app-field-group,
+.cf7apps-cf-admin__rule-fields .cf7apps-app-select-group {
+    margin: 0;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+}
+
+.cf7apps-cf-admin__rule-fields .cf7apps-app-field-group > div,
+.cf7apps-cf-admin__rule-fields .cf7apps-app-select-group > div {
+    width: 100%;
+}
+
+.cf7apps-cf-admin__rule-fields .cf7apps-app-field-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0d2149;
+}
+
+.cf7apps-cf-admin__rule-fields .cf7apps-app-select-field,
+.cf7apps-cf-admin__rule-fields input.cf7apps-form-input {
+    min-height: 36px;
+    padding: 10px;
+    font-size: 12px;
+    border: 0.6px solid #8a8a8a;
+    border-radius: 6px;
+    box-shadow: 0 0.5px 0.75px rgba(0, 0, 0, 0.15);
+}
+
+.cf7apps-cf-admin__logic {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cf7apps-cf-admin__logic-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0d2149;
+}
+
+.cf7apps-cf-admin__logic-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 40px;
+    align-items: center;
+}
+
+.cf7apps-cf-admin__logic-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.cf7apps-cf-admin__logic-radio {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.cf7apps-cf-admin__logic-radio-ui {
+    width: 14px;
+    height: 14px;
+    border: 0.583px solid #a7aaad;
+    border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.cf7apps-cf-admin__logic-option:has(.cf7apps-cf-admin__logic-radio:checked) .cf7apps-cf-admin__logic-radio-ui {
+    border-color: #208aae;
+    background: radial-gradient(circle, #208aae 0 40%, #fff 41% 100%);
+}
+
+.cf7apps-cf-admin__logic-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #717171;
+}
+
+.cf7apps-cf-admin__conditions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cf7apps-cf-admin__condition-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr) 36px;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+}
+
+.cf7apps-cf-admin__condition-row--no-value {
+    grid-template-columns: 200px minmax(0, 1fr) 36px;
+}
+
+#cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-cf-admin .cf7apps-form-group {
+    margin: 0 !important;
+}
+
+.cf7apps-cf-admin__condition-row .cf7apps-select-wrap,
+.cf7apps-cf-admin__rule-fields .cf7apps-select-wrap {
+    display: block;
+    width: 100%;
+}
+
+.cf7apps-cf-admin__condition-row .cf7apps-app-select-group,
+.cf7apps-cf-admin__condition-row .cf7apps-app-field-group {
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+}
+
+.cf7apps-cf-admin__condition-row .cf7apps-app-field-group > div,
+.cf7apps-cf-admin__condition-row .cf7apps-app-select-group > div {
+    width: 100%;
+}
+
+.cf7apps-cf-admin__condition-row .cf7apps-app-field-group p,
+.cf7apps-cf-admin__condition-row .cf7apps-app-select-group p {
+    display: none;
+}
+
+.cf7apps-cf-admin__condition-row .cf7apps-app-select-field,
+.cf7apps-cf-admin__condition-row input.cf7apps-form-input {
+    min-height: 36px;
+    padding: 10px;
+    font-size: 12px;
+    border: 0.6px solid #8a8a8a;
+    border-radius: 6px;
+    box-shadow: 0 0.5px 0.75px rgba(0, 0, 0, 0.15);
+}
+
+.cf7apps-cf-admin__icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 0.5px 0.75px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    flex-shrink: 0;
+    justify-self: end;
+}
+
+.cf7apps-cf-admin__icon-btn--rule {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.cf7apps-cf-admin__icon-btn--condition.is-muted,
+.cf7apps-cf-admin__icon-btn--condition:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.cf7apps-cf-admin__add-condition {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: flex-start;
+    min-height: 36px;
+    padding: 8px 16px;
+    border: 1px solid #208aae;
+    border-radius: 6px;
+    background: #fff;
+    color: #208aae;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: normal;
+    cursor: pointer;
+}
+
+.cf7apps-cf-admin__add-condition:hover {
+    background: #eefbff;
+}
+
+.cf7apps-cf-admin__add-rule {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 37px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #208aae;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    cursor: pointer;
+}
+
+.cf7apps-cf-admin__add-rule:hover {
+    filter: brightness(0.95);
+}
+
+.cf7apps-cf-admin__save {
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+    align-self: flex-start;
+}
+
+.cf7apps-cf-admin__save .cf7apps-btn.tertiary-primary,
+.cf7apps-cf-admin__save .cf7apps-form-settings-save-btn {
+    font-size: 16px !important;
+}
+
+.cf7apps-cf-admin__save .cf7apps-form-settings-save-btn__icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.cf7apps-cf-admin__icon-btn img {
+    display: block;
+}
+
+@media (max-width: 782px) {
+    #cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-form-settings-body,
+    #cf7apps-root.cf7apps-internal-settings .cf7apps-conditional-fields-settings .cf7apps-cf-admin {
+        max-width: 100%;
+    }
+
+    .cf7apps-cf-admin__rule-fields,
+    .cf7apps-cf-admin__condition-row,
+    .cf7apps-cf-admin__condition-row--no-value {
+        grid-template-columns: 1fr;
+    }
+
+    .cf7apps-cf-admin__logic-options {
+        gap: 16px;
+    }
+
+    .cf7apps-cf-admin__icon-btn {
+        justify-self: start;
     }
 }

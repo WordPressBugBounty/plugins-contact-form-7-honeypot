@@ -101,10 +101,10 @@ const PayPalAdmin = ( { appSettings } ) => {
 				environment_mode: environmentMode,
 				default_currency: defaultCurrency,
 			} );
-			toast.success( __( "Great! Settings Saved Successfully", "cf7apps" ) );
+			toast.success( __( "Great! Settings Saved Successfully", "contact-form-7-honeypot" ) );
 			hydrateFromApi();
 		} else {
-			toast.error( __( "Error! Something Went Wrong", "cf7apps" ) );
+			toast.error( __( "Error! Something Went Wrong", "contact-form-7-honeypot" ) );
 		}
 	};
 
@@ -113,14 +113,14 @@ const PayPalAdmin = ( { appSettings } ) => {
 			return;
 		}
 		if ( ! proBase ) {
-			toast.error( __( "CF7 Apps Pro is not active.", "cf7apps" ) );
+			toast.error( __( "CF7 Apps Pro is not active.", "contact-form-7-honeypot" ) );
 			return;
 		}
 		const url = `${ proBase }paypal/connect-url?mode=${ encodeURIComponent( environmentMode ) }`;
 		const res = await fetch( url, { headers: { "X-WP-Nonce": CF7Apps.nonce } } );
 		const json = await res.json().catch( () => ( {} ) );
 		if ( ! res.ok || ! json.url ) {
-			toast.error( json.message || __( "Could not start PayPal connection.", "cf7apps" ) );
+			toast.error( json.message || __( "Could not start PayPal connection.", "contact-form-7-honeypot" ) );
 			return;
 		}
 		window.location.href = json.url;
@@ -141,10 +141,10 @@ const PayPalAdmin = ( { appSettings } ) => {
 		} );
 		setIsSaving( false );
 		if ( res.ok ) {
-			toast.success( __( "Disconnected from PayPal.", "cf7apps" ) );
+			toast.success( __( "Disconnected from PayPal.", "contact-form-7-honeypot" ) );
 			hydrateFromApi();
 		} else {
-			toast.error( __( "Could not disconnect.", "cf7apps" ) );
+			toast.error( __( "Could not disconnect.", "contact-form-7-honeypot" ) );
 		}
 	};
 
@@ -178,7 +178,7 @@ const PayPalAdmin = ( { appSettings } ) => {
 	useEffect( () => {
 		const st = getOAuthReturnStatus( "cf7apps_paypal" );
 		if ( st === "connected" ) {
-			toast.success( __( "PayPal account connected.", "cf7apps" ) );
+			toast.success( __( "PayPal account connected.", "contact-form-7-honeypot" ) );
 			clearOAuthReturnStatus( "cf7apps_paypal" );
 			hydrateFromApi().then( ( snapshot ) => {
 				if ( snapshot ) {
@@ -186,7 +186,7 @@ const PayPalAdmin = ( { appSettings } ) => {
 				}
 			} );
 		} else if ( st === "error" ) {
-			toast.error( __( "Connection failed. Please try again.", "cf7apps" ) );
+			toast.error( __( "Connection failed. Please try again.", "contact-form-7-honeypot" ) );
 			clearOAuthReturnStatus( "cf7apps_paypal" );
 		}
 	}, [ hydrateFromApi, showNoticeAfterAuth ] );
@@ -199,7 +199,7 @@ const PayPalAdmin = ( { appSettings } ) => {
 				<PaymentGatewayEnvironmentNotices
 					showTestNotice={ showTestNotice }
 					showLiveNotice={ showLiveNotice }
-					gatewayLabel={ __( "PayPal", "cf7apps" ) }
+					gatewayLabel={ __( "PayPal", "contact-form-7-honeypot" ) }
 					onSwitchToLiveMode={ () => applyModeSelection( "live", setEnvironmentMode ) }
 					onSwitchToTestMode={ () => applyModeSelection( "test", setEnvironmentMode ) }
 				/>
@@ -207,15 +207,15 @@ const PayPalAdmin = ( { appSettings } ) => {
 				<div className="cf7apps-stripe-admin__fields">
 					<div className="cf7apps-stripe-admin__field">
 						<CF7AppsFormToggle
-							label={ __( "Enable PayPal Integration", "cf7apps" ) }
-							help={ __( "Accept payments in Contact Form 7 using PayPal", "cf7apps" ) }
+							label={ __( "Enable PayPal Integration", "contact-form-7-honeypot" ) }
+							help={ __( "Accept payments in Contact Form 7 using PayPal", "contact-form-7-honeypot" ) }
 							isSelected={ isEnabled }
 							onChange={ setIsEnabled }
 						/>
 					</div>
 
 					<div className="cf7apps-stripe-admin__field">
-						<div className="cf7apps-stripe-admin__label">{ __( "Environment Mode", "cf7apps" ) }</div>
+						<div className="cf7apps-stripe-admin__label">{ __( "Environment Mode", "contact-form-7-honeypot" ) }</div>
 						<div className="cf7apps-stripe-admin__radios">
 							<label className="cf7apps-stripe-admin__radio-row">
 								<input
@@ -225,10 +225,10 @@ const PayPalAdmin = ( { appSettings } ) => {
 									onChange={ () => applyModeSelection( "live", setEnvironmentMode ) }
 								/>
 								<span className="cf7apps-stripe-admin__radio-label">
-									<strong>{ __( "Live Mode", "cf7apps" ) }</strong>
+									<strong>{ __( "Live Mode", "contact-form-7-honeypot" ) }</strong>
 									{ " " }
 									<span className="cf7apps-stripe-admin__radio-label-note">
-										{ __( "(Process real transactions against your PayPal account)", "cf7apps" ) }
+										{ __( "(Process real transactions against your PayPal account)", "contact-form-7-honeypot" ) }
 									</span>
 								</span>
 							</label>
@@ -240,10 +240,10 @@ const PayPalAdmin = ( { appSettings } ) => {
 									onChange={ () => applyModeSelection( "test", setEnvironmentMode ) }
 								/>
 								<span className="cf7apps-stripe-admin__radio-label">
-									<strong>{ __( "Test Mode", "cf7apps" ) }</strong>
+									<strong>{ __( "Test Mode", "contact-form-7-honeypot" ) }</strong>
 									{ " " }
 									<span className="cf7apps-stripe-admin__radio-label-note">
-										{ __( "(Simulate transactions for testing purposes)", "cf7apps" ) }
+										{ __( "(Simulate transactions for testing purposes)", "contact-form-7-honeypot" ) }
 									</span>
 								</span>
 							</label>
@@ -253,7 +253,7 @@ const PayPalAdmin = ( { appSettings } ) => {
 					<div className="cf7apps-stripe-admin__field cf7apps-stripe-admin__field--currency">
 						<CF7AppsSelectField
 							key={ `paypal-currency-${ defaultCurrency }` }
-							label={ __( "Default Currency", "cf7apps" ) }
+							label={ __( "Default Currency", "contact-form-7-honeypot" ) }
 							name="default_currency"
 							options={ currencyOptions }
 							selected={ defaultCurrency }
@@ -264,7 +264,7 @@ const PayPalAdmin = ( { appSettings } ) => {
 					</div>
 
 					<div className="cf7apps-stripe-admin__field">
-						<div className="cf7apps-stripe-admin__label">{ __( "PayPal Connection", "cf7apps" ) }</div>
+						<div className="cf7apps-stripe-admin__label">{ __( "PayPal Connection", "contact-form-7-honeypot" ) }</div>
 						<div className="cf7apps-stripe-admin__connect-row">
 							{ showConnectButton && (
 								<button
@@ -285,7 +285,7 @@ const PayPalAdmin = ( { appSettings } ) => {
 											/>
 										) : null }
 										<span className="cf7apps-stripe-admin__connect-text">
-											{ __( "Connect to PayPal", "cf7apps" ) }
+											{ __( "Connect to PayPal", "contact-form-7-honeypot" ) }
 										</span>
 									</span>
 								</button>
@@ -300,7 +300,7 @@ const PayPalAdmin = ( { appSettings } ) => {
 						</div>
 						{ showConnectButton && ! canConnect && (
 							<p className="cf7apps-stripe-admin__connect-help">
-								{ __( "Save your settings before connecting your payment account.", "cf7apps" ) }
+								{ __( "Save your settings before connecting your payment account.", "contact-form-7-honeypot" ) }
 							</p>
 						) }
 						<p className="cf7apps-stripe-admin__dashboard-link-wrap">
@@ -311,10 +311,10 @@ const PayPalAdmin = ( { appSettings } ) => {
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{ __( "Visit PayPal Dashboard", "cf7apps" ) }
+								{ __( "Visit PayPal Dashboard", "contact-form-7-honeypot" ) }
 							</a>
 							<span className="cf7apps-stripe-admin__dashboard-link-note">
-								{ __( "to manage your account settings", "cf7apps" ) }
+								{ __( "to manage your account settings", "contact-form-7-honeypot" ) }
 							</span>
 						</p>
 					</div>
@@ -322,7 +322,7 @@ const PayPalAdmin = ( { appSettings } ) => {
 
 				<div className="cf7apps-stripe-admin__actions cf7apps-form-settings-save">
 					<Button className="cf7apps-btn tertiary-primary" onClick={ onSave } isBusy={ isSaving }>
-						{ __( "Save Settings", "cf7apps" ) }
+						{ __( "Save Settings", "contact-form-7-honeypot" ) }
 					</Button>
 				</div>
 			</div>

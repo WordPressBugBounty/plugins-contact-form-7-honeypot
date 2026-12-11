@@ -14,7 +14,7 @@ const Cf7WebhookProSettings = ( { appSettings, formData = {}, setFormData } ) =>
 		return (
 			<div className="cf7apps-webhook-pro-settings">
 				<CF7AppsProToggleTeaser
-					label={ __( 'Selective Webhook Data', 'cf7apps' ) }
+					label={ __( 'Selective Webhook Data', 'contact-form-7-honeypot' ) }
 					collapsible
 				/>
 			</div>
@@ -44,7 +44,7 @@ const Cf7WebhookProSettings = ( { appSettings, formData = {}, setFormData } ) =>
 					aria-expanded={ open }
 				>
 					<label>
-						<span>{ __( 'Selective Webhook Data', 'cf7apps' ) }</span>
+						<span>{ __( 'Selective Webhook Data', 'contact-form-7-honeypot' ) }</span>
 					</label>
 					<span
 						className={ `cf7apps-collapsible-chevron${ open ? ' is-open' : '' }` }
@@ -68,7 +68,7 @@ const Cf7WebhookProSettings = ( { appSettings, formData = {}, setFormData } ) =>
 						<p className="cf7apps-help-text cf7apps-webhook-selective__note">
 							{ __(
 								'No fields selected. All form data will be included from the payload.',
-								'cf7apps'
+								'contact-form-7-honeypot'
 							) }
 						</p>
 					</div>

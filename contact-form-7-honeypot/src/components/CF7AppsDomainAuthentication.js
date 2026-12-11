@@ -40,7 +40,7 @@ const CF7AppsDomainAuthentication = () => {
 					toast.error(
 						__(
 							'Could not refresh domain authentication. Showing previous results.',
-							'cf7apps'
+							'contact-form-7-honeypot'
 						)
 					);
 					return prev;
@@ -65,10 +65,10 @@ const CF7AppsDomainAuthentication = () => {
 		setPostSmtpPlugin(
 			smtpPlugin || {
 				slug: POST_SMTP_SLUG,
-				title: __( 'Post SMTP', 'cf7apps' ),
+				title: __( 'Post SMTP', 'contact-form-7-honeypot' ),
 				status: 'not_installed',
 				can_install: true,
-				button_label: __( 'Install & Activate', 'cf7apps' ),
+				button_label: __( 'Install & Activate', 'contact-form-7-honeypot' ),
 			}
 		);
 
@@ -102,7 +102,7 @@ const CF7AppsDomainAuthentication = () => {
 		if ( ! result || result.error ) {
 			toast.error(
 				result?.error ||
-					__( 'Could not install or activate Post SMTP. Please try again.', 'cf7apps' )
+					__( 'Could not install or activate Post SMTP. Please try again.', 'contact-form-7-honeypot' )
 			);
 			return;
 		}
@@ -113,8 +113,8 @@ const CF7AppsDomainAuthentication = () => {
 		setPostSmtpPlugin( updated || null );
 		toast.success(
 			postSmtpPlugin.status === 'installed'
-				? __( 'Post SMTP activated successfully.', 'cf7apps' )
-				: __( 'Post SMTP installed and activated successfully.', 'cf7apps' )
+				? __( 'Post SMTP activated successfully.', 'contact-form-7-honeypot' )
+				: __( 'Post SMTP installed and activated successfully.', 'contact-form-7-honeypot' )
 		);
 
 		if ( postSmtpPlugin.redirect_url ) {
@@ -129,12 +129,12 @@ const CF7AppsDomainAuthentication = () => {
 
 	const getStatusLabel = ( check ) => {
 		if ( 'smtp' === check.id && 'pass' === check.status ) {
-			return __( 'CONNECTED', 'cf7apps' );
+			return __( 'CONNECTED', 'contact-form-7-honeypot' );
 		}
 
 		return 'pass' === check.status
-			? __( 'PASS', 'cf7apps' )
-			: __( 'FAIL', 'cf7apps' );
+			? __( 'PASS', 'contact-form-7-honeypot' )
+			: __( 'FAIL', 'contact-form-7-honeypot' );
 	};
 
 	const showPostSmtpPromo =
@@ -143,11 +143,11 @@ const CF7AppsDomainAuthentication = () => {
 	return (
 		<section
 			className="cf7apps-sidebar-block cf7apps-domain-auth"
-			aria-label={ __( 'Domain Authentication', 'cf7apps' ) }
+			aria-label={ __( 'Domain Authentication', 'contact-form-7-honeypot' ) }
 		>
 			<div className="cf7apps-domain-auth__header">
 				<h3 className="cf7apps-sidebar-block__title cf7apps-domain-auth__title">
-					{ __( 'Domain Authentication', 'cf7apps' ) }
+					{ __( 'Domain Authentication', 'contact-form-7-honeypot' ) }
 				</h3>
 				<button
 					type="button"
@@ -162,7 +162,7 @@ const CF7AppsDomainAuthentication = () => {
 						width={ 10 }
 						height={ 13 }
 					/>
-					<span>{ __( 'Re-check', 'cf7apps' ) }</span>
+					<span>{ __( 'Re-check', 'contact-form-7-honeypot' ) }</span>
 				</button>
 			</div>
 
@@ -190,7 +190,7 @@ const CF7AppsDomainAuthentication = () => {
 								<span>{ authData?.domain || '' }</span>
 							</div>
 							<p className="cf7apps-domain-auth__score-label">
-								{ __( 'Deliverability score', 'cf7apps' ) }{ ' ' }
+								{ __( 'Deliverability score', 'contact-form-7-honeypot' ) }{ ' ' }
 								<strong>{ authData?.deliverability_score ?? 0 }%</strong>
 							</p>
 						</div>

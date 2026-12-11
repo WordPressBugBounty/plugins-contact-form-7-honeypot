@@ -36,10 +36,10 @@ const CF7AppsOverview = () => {
 	return (
 		<section
 			className="cf7apps-sidebar-block cf7apps-overview"
-			aria-label={ __( 'Overview', 'cf7apps' ) }
+			aria-label={ __( 'Overview', 'contact-form-7-honeypot' ) }
 		>
 			<h3 className="cf7apps-sidebar-block__title cf7apps-overview__title">
-				{ __( 'Overview', 'cf7apps' ) }
+				{ __( 'Overview', 'contact-form-7-honeypot' ) }
 			</h3>
 			{ isLoading ? (
 				<div className="cf7apps-overview__cards">
@@ -60,7 +60,7 @@ const CF7AppsOverview = () => {
 								/>
 							</div>
 							<p className="cf7apps-overview-card__label">
-								{ __( 'Total Form Entries', 'cf7apps' ) }
+								{ __( 'Total Form Entries', 'contact-form-7-honeypot' ) }
 							</p>
 						</div>
 						<p className="cf7apps-overview-card__value">
@@ -79,7 +79,7 @@ const CF7AppsOverview = () => {
 								/>
 							</div>
 							<p className="cf7apps-overview-card__label">
-								{ __( 'Spam Detections', 'cf7apps' ) }
+								{ __( 'Spam Detections', 'contact-form-7-honeypot' ) }
 							</p>
 						</div>
 						<p className="cf7apps-overview-card__value">

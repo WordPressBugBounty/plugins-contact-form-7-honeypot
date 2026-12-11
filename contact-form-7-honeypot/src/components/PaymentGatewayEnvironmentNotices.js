@@ -48,9 +48,9 @@ const PaymentGatewayEnvironmentNotices = ( {
 						<div className="cf7apps-stripe-admin__test-notice-copy">
 							<TestModeNoticeIcon />
 							<p className="cf7apps-stripe-admin__test-notice-message">
-								<strong>{ __( "Test Mode is active", "cf7apps" ) }</strong>
+								<strong>{ __( "Test Mode is active", "contact-form-7-honeypot" ) }</strong>
 								{ " — " }
-								{ __( "Payments are currently simulated. Switch to Live Mode when you're ready to accept real payments.", "cf7apps" ) }
+								{ __( "Payments are currently simulated. Switch to Live Mode when you're ready to accept real payments.", "contact-form-7-honeypot" ) }
 							</p>
 						</div>
 						<button
@@ -58,7 +58,7 @@ const PaymentGatewayEnvironmentNotices = ( {
 							className="cf7apps-stripe-admin__test-notice-action"
 							onClick={ onSwitchToLiveMode }
 						>
-							{ __( "Switch to Live Mode", "cf7apps" ) }
+							{ __( "Switch to Live Mode", "contact-form-7-honeypot" ) }
 						</button>
 					</div>
 				</div>
@@ -71,17 +71,17 @@ const PaymentGatewayEnvironmentNotices = ( {
 							<TestModeNoticeIcon />
 							<div className="cf7apps-stripe-admin__live-notice-text">
 								<p className="cf7apps-stripe-admin__live-notice-title">
-									<strong>{ __( "Live Mode selected", "cf7apps" ) }</strong>
+									<strong>{ __( "Live Mode selected", "contact-form-7-honeypot" ) }</strong>
 								</p>
 								<p className="cf7apps-stripe-admin__live-notice-message">
 									{ sprintf(
 										/* translators: %s: payment gateway name (Stripe, PayPal, Square) */
-										__( "You are switching to Live Mode. Payments will now be processed through your live %s account.", "cf7apps" ),
+										__( "You are switching to Live Mode. Payments will now be processed through your live %s account.", "contact-form-7-honeypot" ),
 										gatewayLabel
 									) }
 								</p>
 								<p className="cf7apps-stripe-admin__live-notice-message">
-									{ __( "Your Test Mode connection is still saved and can be used anytime by switching back to Test Mode.", "cf7apps" ) }
+									{ __( "Your Test Mode connection is still saved and can be used anytime by switching back to Test Mode.", "contact-form-7-honeypot" ) }
 								</p>
 							</div>
 						</div>
@@ -90,7 +90,7 @@ const PaymentGatewayEnvironmentNotices = ( {
 							className="cf7apps-stripe-admin__live-notice-action"
 							onClick={ onSwitchToTestMode }
 						>
-							{ __( "Switch to Test Mode", "cf7apps" ) }
+							{ __( "Switch to Test Mode", "contact-form-7-honeypot" ) }
 						</button>
 					</div>
 				</div>

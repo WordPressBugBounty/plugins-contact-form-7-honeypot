@@ -54,7 +54,7 @@ const Cf7WebhookFieldSelector = ( {
 				<p className="cf7apps-help-text">
 					{ __(
 						'No form fields found. Create a Contact Form 7 form with fields to select them here.',
-						'cf7apps'
+						'contact-form-7-honeypot'
 					) }
 				</p>
 			</div>
@@ -66,12 +66,12 @@ const Cf7WebhookFieldSelector = ( {
 			{ showHeader && (
 				<div className="cf7apps-webhook-field-selector__heading">
 					<label className="cf7apps-webhook-field-selector__title">
-						{ __( 'Select Form Fields', 'cf7apps' ) }
+						{ __( 'Select Form Fields', 'contact-form-7-honeypot' ) }
 					</label>
 					<p className="cf7apps-help-text cf7apps-webhook-field-selector__help">
 						{ __(
 							'Choose which fields to include in the webhook payload.',
-							'cf7apps'
+							'contact-form-7-honeypot'
 						) }
 					</p>
 				</div>

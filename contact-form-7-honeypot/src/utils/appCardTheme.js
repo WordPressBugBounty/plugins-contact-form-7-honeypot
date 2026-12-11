@@ -5,13 +5,13 @@ const PAYMENT_APP_IDS = ['stripe', 'paypal', 'square'];
 /** Map parent theme keys to translatable labels (msgids must stay English). */
 const getParentThemeLabel = ( parentKey ) => {
 	const labels = {
-		general: __( 'General', 'cf7apps' ),
-		'spam-protection': __( 'Spam Protection', 'cf7apps' ),
-		integrations: __( 'Integrations', 'cf7apps' ),
-		integration: __( 'Integrations', 'cf7apps' ),
-		payments: __( 'Payment', 'cf7apps' ),
-		'payment-gate': __( 'Payment', 'cf7apps' ),
-		payment: __( 'Payment', 'cf7apps' ),
+		general: __( 'General', 'contact-form-7-honeypot' ),
+		'spam-protection': __( 'Spam Protection', 'contact-form-7-honeypot' ),
+		integrations: __( 'Integrations', 'contact-form-7-honeypot' ),
+		integration: __( 'Integrations', 'contact-form-7-honeypot' ),
+		payments: __( 'Payment', 'contact-form-7-honeypot' ),
+		'payment-gate': __( 'Payment', 'contact-form-7-honeypot' ),
+		payment: __( 'Payment', 'contact-form-7-honeypot' ),
 	};
 
 	return labels[ parentKey ] || labels.general;
@@ -108,6 +108,8 @@ const PARENT_THEMES = {
 
 const APP_BORDER_OVERRIDES = {
 	'cf7-redirection': '#208aae',
+	'multistep-form': '#208aae',
+	'conditional-fields': '#208aae',
 	'cf7-entries': '#4f6797',
 	'weekly-summary': '#4f6797',
 	honeypot: '#a27700',
@@ -122,6 +124,8 @@ const APP_BORDER_OVERRIDES = {
 
 const APP_BADGE_OVERRIDES = {
 	'cf7-redirection': '#edfbfc',
+	'multistep-form': '#edfbfc',
+	'conditional-fields': '#edfbfc',
 	hcaptcha: '#f0f7ec',
 	'acf-integration': '#edfbfc',
 	'cf7-ai-form-generator': '#e9f0ff',
@@ -136,7 +140,7 @@ const APP_TITLE_COLORS = {
 
 const APP_BETA_IDS = ['cf7-ai-form-generator'];
 
-const APP_NEW_IDS = ['weekly-summary'];
+const APP_NEW_IDS = ['multistep-form', 'conditional-fields'];
 
 /** Badge icon dimensions (px). */
 const APP_BADGE_ICON_STYLE = {
@@ -148,6 +152,8 @@ const APP_BADGE_ICON_STYLE = {
 
 const APP_BADGE_ICON_STYLE_BY_APP = {
 	'cf7-redirection': APP_BADGE_ICON_STYLE.general,
+	'multistep-form': APP_BADGE_ICON_STYLE.general,
+	'conditional-fields': APP_BADGE_ICON_STYLE.general,
 	'cf7-entries': APP_BADGE_ICON_STYLE.general,
 	'weekly-summary': APP_BADGE_ICON_STYLE.general,
 };
@@ -155,6 +161,8 @@ const APP_BADGE_ICON_STYLE_BY_APP = {
 /** Variant2 — full-card tint when toggle is on (per app/category). */
 const APP_ENABLED_BG = {
 	'cf7-redirection': '#edfbfc',
+	'multistep-form': '#edfbfc',
+	'conditional-fields': '#edfbfc',
 	'cf7-entries': '#e9f0ff',
 	'weekly-summary': '#e9f0ff',
 	honeypot: '#fff7e2',
@@ -169,6 +177,8 @@ const APP_ENABLED_BG = {
 
 const APP_DECORATIONS = {
 	'cf7-redirection': ['redirection.svg'],
+	'multistep-form': ['multistep-form.svg'],
+	'conditional-fields': ['conditional-fields.png'],
 	'cf7-entries': ['entries.svg'],
 	'weekly-summary': ['weekly-summary.png'],
 	honeypot: ['honeypot.svg'],
@@ -188,6 +198,12 @@ const APP_DECORATIONS = {
 const APP_DECOR_LAYOUT = {
 	'cf7-redirection': {
 		layers: [{ maxWidth: 102, maxHeight: 102, bottomCut: 10 }],
+	},
+	'multistep-form': {
+		layers: [{ width: 165, height: 131, bottomCut: 8, marginRight: -8 }],
+	},
+	'conditional-fields': {
+		layers: [{ maxWidth: 120, maxHeight: 120, bottomCut: 0, marginRight: -6 }],
 	},
 	'cf7-entries': {
 		layers: [{ maxWidth: 100, maxHeight: 100, bottomCut: 10 }],

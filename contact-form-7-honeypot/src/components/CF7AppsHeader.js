@@ -20,8 +20,8 @@ const CF7AppsHeader = ( { showNavToggle = true } ) => {
 
 	const assetsBase = CF7Apps && CF7Apps.assetsURL ? CF7Apps.assetsURL : "";
 	const toggleLabel = isPinnedExpanded
-		? __( "Collapse sidebar", "cf7apps" )
-		: __( "Expand sidebar", "cf7apps" );
+		? __( "Collapse sidebar", "contact-form-7-honeypot" )
+		: __( "Expand sidebar", "contact-form-7-honeypot" );
 
 	return (
 		<div className="cf7apps-header-wrap">
@@ -47,11 +47,11 @@ const CF7AppsHeader = ( { showNavToggle = true } ) => {
 									{ isPinnedExpanded ? <ChevronLeft /> : <MenuIcon /> }
 								</button>
 							) }
-							<Link to="/" className="cf7apps-header-logo" title={ __( "CF7 Apps", "cf7apps" ) }>
+							<Link to="/" className="cf7apps-header-logo" title={ __( "CF7 Apps", "contact-form-7-honeypot" ) }>
 								{ assetsBase ? (
 									<img
 										src={ `${ assetsBase }/images/logo.png` }
-										alt={ __( "CF7 Apps", "cf7apps" ) }
+										alt={ __( "CF7 Apps", "contact-form-7-honeypot" ) }
 										className="cf7apps-header-logo-img"
 										height={ 36 }
 										decoding="async"
@@ -63,11 +63,11 @@ const CF7AppsHeader = ( { showNavToggle = true } ) => {
 						</div>
 
 						<div className="cf7apps-header-right">
-							<Tooltip text={ __( "View documentation", "cf7apps" ) } position="bottom">
+							<Tooltip text={ __( "View documentation", "contact-form-7-honeypot" ) } position="bottom">
 								<button
 									type="button"
 									className="cf7apps-header-icon-button cf7apps-header-doc-button"
-									aria-label={ __( "View documentation", "cf7apps" ) }
+									aria-label={ __( "View documentation", "contact-form-7-honeypot" ) }
 									onClick={ () =>
 										window.open(
 											"https://cf7apps.com/docs/?utm_source=plugin&utm_medium=header&utm_campaign=documentation",
@@ -77,7 +77,7 @@ const CF7AppsHeader = ( { showNavToggle = true } ) => {
 								>
 									<img
 										src={ `${ assetsBase }/images/book.svg` }
-										alt={ __( "Documentation", "cf7apps" ) }
+										alt={ __( "Documentation", "contact-form-7-honeypot" ) }
 										className="cf7apps-header-icon-img cf7apps-header-doc-icon"
 										width={ 20 }
 										height={ 17 }
@@ -86,11 +86,11 @@ const CF7AppsHeader = ( { showNavToggle = true } ) => {
 								</button>
 							</Tooltip>
 
-							<Tooltip text={ __( "Share your idea with us", "cf7apps" ) } position="bottom">
+							<Tooltip text={ __( "Share your idea with us", "contact-form-7-honeypot" ) } position="bottom">
 								<button
 									type="button"
 									className="cf7apps-header-icon-button"
-									aria-label={ __( "Share your idea with us", "cf7apps" ) }
+									aria-label={ __( "Share your idea with us", "contact-form-7-honeypot" ) }
 									onClick={ () =>
 										window.open(
 											"https://cf7apps.com/submit-idea/?utm_source=plugin&utm_medium=header&utm_campaign=idea",
@@ -100,7 +100,7 @@ const CF7AppsHeader = ( { showNavToggle = true } ) => {
 								>
 									<img
 										src={ `${ assetsBase }/images/lamp-charge.png` }
-										alt={ __( "Share idea", "cf7apps" ) }
+										alt={ __( "Share idea", "contact-form-7-honeypot" ) }
 										className="cf7apps-header-icon-img"
 									/>
 								</button>

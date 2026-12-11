@@ -23,8 +23,8 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration_App' ) && class_exists( 'CF7Apps_A
 		public function __construct() {
 			$this->id                 = 'acf-integration';
 			$this->priority           = 10;
-			$this->title              = __( 'Advanced Custom Fields', 'cf7apps' );
-			$this->description        = __( 'Connect Advanced Custom Fields with Contact Form 7. Create CF7Apps field types in ACF and use them directly in your CF7 forms.', 'cf7apps' );
+			$this->title              = __( 'Advanced Custom Fields', 'contact-form-7-honeypot' );
+			$this->description        = __( 'Connect Advanced Custom Fields with Contact Form 7. Create CF7Apps field types in ACF and use them directly in your CF7 forms.', 'contact-form-7-honeypot' );
 			$this->icon               = plugin_dir_url( __FILE__ ) . 'assets/images/logo.png';
 			$this->has_admin_settings = true;
 			$this->is_pro             = false;
@@ -119,7 +119,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration_App' ) && class_exists( 'CF7Apps_A
 		 */
 		public function check_acf_dependency() {
 			// Only show on CF7 Apps admin pages
-			if ( ! isset( $_GET['page'] ) || 'cf7apps' !== $_GET['page'] ) {
+			if ( ! isset( $_GET['page'] ) || cf7apps_get_admin_page_slug() !== $_GET['page'] ) {
 				return;
 			}
 
@@ -127,8 +127,8 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration_App' ) && class_exists( 'CF7Apps_A
 				?>
 				<div class="notice notice-warning">
 					<p>
-						<strong><?php esc_html_e( 'CF7 Apps ACF Integration:', 'cf7apps' ); ?></strong>
-						<?php esc_html_e( 'This integration requires the Advanced Custom Fields plugin to be active.', 'cf7apps' ); ?>
+						<strong><?php esc_html_e( 'CF7 Apps ACF Integration:', 'contact-form-7-honeypot' ); ?></strong>
+						<?php esc_html_e( 'This integration requires the Advanced Custom Fields plugin to be active.', 'contact-form-7-honeypot' ); ?>
 					</p>
 				</div>
 				<?php
@@ -168,30 +168,30 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration_App' ) && class_exists( 'CF7Apps_A
 							'class' => 'warning',
 							'text'  => sprintf(
 								/* translators: %s: Install plugin link */
-								__( 'This integration requires the Advanced Custom Fields plugin to be active. %s', 'cf7apps' ),
-								'<a href="' . esc_url( admin_url( 'plugin-install.php?s=advanced-custom-fields&tab=search&type=term' ) ) . '" style="text-decoration: underline; font-weight: bold;">' . __( 'Install ACF Plugin', 'cf7apps' ) . '</a>'
+								__( 'This integration requires the Advanced Custom Fields plugin to be active. %s', 'contact-form-7-honeypot' ),
+								'<a href="' . esc_url( admin_url( 'plugin-install.php?s=advanced-custom-fields&tab=search&type=term' ) ) . '" style="text-decoration: underline; font-weight: bold;">' . __( 'Install ACF Plugin', 'contact-form-7-honeypot' ) . '</a>'
 							),
 						) : array(
 							'type'  => 'notice',
 							'class' => 'info',
 							'text'  => sprintf(
 								/* translators: %s: Documentation URL */
-								__( 'Stuck? Check our Documentation on %s', 'cf7apps' ),
-								'<a href="https://cf7apps.com/docs/integrations/advanced-custom-field/" target="_blank"><u>' . __( 'ACF Integration', 'cf7apps' ) . '</u></a>'
+								__( 'Stuck? Check our Documentation on %s', 'contact-form-7-honeypot' ),
+								'<a href="https://cf7apps.com/docs/integrations/advanced-custom-field/" target="_blank"><u>' . __( 'ACF Integration', 'contact-form-7-honeypot' ) . '</u></a>'
 							),
 						),
 
 						'is_enabled'  => array(
-							'title'   => __( 'Enable Advanced Custom Fields', 'cf7apps' ),
+							'title'   => __( 'Enable Advanced Custom Fields', 'contact-form-7-honeypot' ),
 							'type'    => 'checkbox',
 							'default' => false,
-							'help'    => __( 'When enabled, the ACF integration bridge is created between Contact Form 7 and Advanced Custom Fields.', 'cf7apps' ),
+							'help'    => __( 'When enabled, the ACF integration bridge is created between Contact Form 7 and Advanced Custom Fields.', 'contact-form-7-honeypot' ),
 							'disabled' => ! $is_acf_active,
 						),
 
 						'save_settings' => array(
 							'type'  => 'save_button',
-							'text'  => __( 'Save Settings', 'cf7apps' ),
+							'text'  => __( 'Save Settings', 'contact-form-7-honeypot' ),
 							'class' => 'button-primary',
 						),
 					),

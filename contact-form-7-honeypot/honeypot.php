@@ -2,16 +2,17 @@
 /**
  * Plugin Name: CF7 Apps
  * Plugin URI: https://cf7apps.com/
- * Description: Contact Form 7 Apps is a collection of useful modules and extensions for Contact Form 7.
+ * Description: CF7 Apps adds Contact Form 7 add-ons: webhook, multi-step forms, conditional fields, redirection, honeypot, hCaptcha, entries and more.
  * Author: CF7 Apps
  * Author URI: https://cf7apps.com/
- * Version: 3.9.0
+ * Version: 3.10.0
  * Requires at least: 6.7
  * Requires PHP: 7.4
- * Tested up to: 7.1.2
  * Text Domain: contact-form-7-honeypot
  * Domain Path: /languages/
  * Requires Plugins: contact-form-7
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -54,6 +55,97 @@ if ( ! function_exists( 'cf7apps_get_cf7_parent_menu_slug' ) ) {
 	}
 }
 
+if ( ! function_exists( 'cf7apps_get_admin_page_slug' ) ) {
+	/**
+	 * WordPress admin menu slug for the CF7 Apps dashboard (must match Freemius + JS routing).
+	 *
+	 * This is separate from the plugin text domain / wp.org slug (`contact-form-7-honeypot`).
+	 *
+	 * @since 3.10.0
+	 *
+	 * @return string
+	 */
+	function cf7apps_get_admin_page_slug() {
+		return 'cf7apps';
+	}
+}
+
+if ( ! function_exists( 'cf7apps_get_admin_page_url' ) ) {
+	/**
+	 * Build an admin URL for the CF7 Apps dashboard.
+	 *
+	 * @since 3.10.0
+	 *
+	 * @param array  $query_args Optional query arguments (e.g. tab).
+	 * @param string $hash       Optional hash route (with or without leading #).
+	 * @return string
+	 */
+	function cf7apps_get_admin_page_url( $query_args = array(), $hash = '' ) {
+		$args = array_merge(
+			array( 'page' => cf7apps_get_admin_page_slug() ),
+			$query_args
+		);
+		$url  = admin_url( add_query_arg( $args, 'admin.php' ) );
+
+		if ( '' !== $hash ) {
+			$url .= ( '#' === $hash[0] ) ? $hash : '#' . $hash;
+		}
+
+		return $url;
+	}
+}
+
+if ( ! function_exists( 'cf7apps_get_cf7_form_edit_url' ) ) {
+	/**
+	 * Admin URL to edit a Contact Form 7 form (works in REST where admin menu globals are unset).
+	 *
+	 * @since 3.10.0
+	 *
+	 * @param int $form_id Contact form post ID.
+	 * @return string
+	 */
+	function cf7apps_get_cf7_form_edit_url( $form_id ) {
+		return add_query_arg(
+			array(
+				'page'   => 'wpcf7',
+				'post'   => absint( $form_id ),
+				'action' => 'edit',
+			),
+			admin_url( 'admin.php' )
+		);
+	}
+}
+
+if ( ! function_exists( 'cf7apps_redirect_legacy_cf7_edit_url' ) ) {
+	/**
+	 * Redirect legacy post.php?page=wpcf7 edit links to the CF7 admin screen.
+	 *
+	 * @since 3.10.0
+	 */
+	function cf7apps_redirect_legacy_cf7_edit_url() {
+		global $pagenow;
+
+		if ( 'post.php' !== $pagenow ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( empty( $_GET['page'] ) || 'wpcf7' !== $_GET['page'] ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+		if ( ! $post_id ) {
+			return;
+		}
+
+		wp_safe_redirect( cf7apps_get_cf7_form_edit_url( $post_id ) );
+		exit;
+	}
+	add_action( 'admin_init', 'cf7apps_redirect_legacy_cf7_edit_url', 1 );
+}
+
 if ( ! function_exists( 'cf7apps_map_free_plugin_dependency_slug' ) ) {
 	/**
 	 * Map the wp.org CF7 Apps slug to the installed plugin folder.
@@ -91,62 +183,16 @@ if ( ! function_exists( 'cf7apps_map_free_plugin_dependency_slug' ) ) {
 	add_filter( 'wp_plugin_dependencies_slug', 'cf7apps_map_free_plugin_dependency_slug' );
 }
 
-/** 
- * Freemius initialization
- * 
- * @since 3.2.1
- */
-if ( ! function_exists( 'cf7h_fs' ) ) {
-    // Create a helper function for easy SDK access.
-    function cf7h_fs() {
-        global $cf7h_fs;
-
-        if ( ! isset( $cf7h_fs ) ) {
-            // Include Freemius SDK.
-            require_once dirname( __FILE__ ) . '/freemius/start.php';
-
-            $cf7h_fs = fs_dynamic_init( array(
-                'id'                  => '21471',
-                'slug'                => 'contact-form-7-honeypot',
-                'type'                => 'plugin',
-                'public_key'          => 'pk_ad07f3a314c2ac84f528f0a53268c',
-                'is_premium'          => false,
-                'has_addons'          => true,
-                'has_paid_plans'      => false,
-                'menu'                => array(
-                    'slug'           => 'cf7apps',
-                    'first-path'     => 'admin.php?page=cf7apps',
-                    'parent'         => array(
-                        // CF7 6.2+ uses wpcf7-dashboard; older builds use wpcf7.
-                        'slug' => cf7apps_get_cf7_parent_menu_slug(),
-                    ),
-                    'account'        => false,
-                    'contact'        => false,
-                    'support'        => false,
-                    'addons'         => false,
-                ),
-            ) );
-        }
-
-        return $cf7h_fs;
-    }
-
-    // Init Freemius.
-    cf7h_fs();
-    // Signal that SDK was initiated.
-    do_action( 'cf7h_fs_loaded' );
-}
-
-
-defined( 'ABSPATH' ) || exit;
-
-define( 'CF7APPS_VERSION', '3.9.0' );
+define( 'CF7APPS_VERSION', '3.10.0' );
 define( 'CF7APPS_PLUGIN', __FILE__ );
 define( 'CF7APPS_PLUGIN_BASENAME', plugin_basename( CF7APPS_PLUGIN ) );
 define( 'CF7APPS_PLUGIN_NAME', trim( dirname( CF7APPS_PLUGIN_BASENAME ), '/' ) );
 define( 'CF7APPS_PLUGIN_DIR', untrailingslashit( dirname( CF7APPS_PLUGIN ) ) );
 define( 'CF7APPS_PLUGIN_DIR_URL', untrailingslashit( plugin_dir_url( CF7APPS_PLUGIN ) ) );
 define( 'CF7APPS_DEP_PLUGIN', 'contact-form-7/wp-contact-form-7.php' );
+
+// Freemius SDK (vendor/freemius) — after constants, before main plugin boot.
+require_once CF7APPS_PLUGIN_DIR . '/includes/freemius.php';
 
 require_once CF7APPS_PLUGIN_DIR . '/includes/class-cf7apps.php';
 
@@ -183,10 +229,66 @@ endif;
 CF7Apps();
 
 /**
- * Load plugin translations.
+ * Plugin action links on Plugins → Installed Plugins (Get Pro + Settings).
  *
- * The plugin header uses `contact-form-7-honeypot`, while the React admin UI
- * uses the `cf7apps` text domain. Load the same MO file for both domains.
+ * @since 3.10.0
+ *
+ * @param string[] $links Existing action links.
+ * @return string[]
+ */
+function cf7apps_plugin_action_links( $links ) {
+	if ( function_exists( 'cf7apps_has_pro' ) && ! cf7apps_has_pro() ) {
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s" target="_blank" rel="noopener noreferrer" class="cf7apps-get-pro-link">%s</a>',
+				esc_url( cf7apps_get_plugins_get_pro_url() ),
+				esc_html__( 'Get CF7 Apps Pro', 'contact-form-7-honeypot' )
+			)
+		);
+	}
+
+	if ( function_exists( 'cf7apps_get_admin_page_url' ) ) {
+		$links[] = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( cf7apps_get_admin_page_url() ),
+			esc_html__( 'Settings', 'contact-form-7-honeypot' )
+		);
+	}
+
+	return $links;
+}
+add_filter( 'plugin_action_links_' . CF7APPS_PLUGIN_BASENAME, 'cf7apps_plugin_action_links' );
+add_filter( 'network_admin_plugin_action_links_' . CF7APPS_PLUGIN_BASENAME, 'cf7apps_plugin_action_links' );
+
+/**
+ * Highlight the Get Pro action link on the Plugins screen.
+ *
+ * @since 3.10.0
+ */
+function cf7apps_plugins_page_get_pro_link_styles() {
+	global $pagenow;
+
+	if ( 'plugins.php' !== $pagenow ) {
+		return;
+	}
+
+	if ( function_exists( 'cf7apps_has_pro' ) && cf7apps_has_pro() ) {
+		return;
+	}
+	?>
+	<style type="text/css">
+		.cf7apps-get-pro-link {
+			color: #00a32a !important;
+			font-weight: 700;
+		}
+	</style>
+	<?php
+}
+add_action( 'admin_head', 'cf7apps_plugins_page_get_pro_link_styles' );
+
+/**
+ * Load plugin translations.
  *
  * Prefer bundled plugin translations over stale copies in
  * wp-content/languages/plugins/ so newly added strings ship with the plugin.
@@ -207,9 +309,6 @@ function cf7apps_load_textdomain() {
 	// Reload bundled translations last so newer strings win over WP_LANG_DIR.
 	unload_textdomain( 'contact-form-7-honeypot' );
 	load_textdomain( 'contact-form-7-honeypot', $mofile );
-
-	unload_textdomain( 'cf7apps' );
-	load_textdomain( 'cf7apps', $mofile );
 }
 add_action( 'init', 'cf7apps_load_textdomain' );
 
@@ -224,7 +323,7 @@ add_action( 'init', 'cf7apps_load_textdomain' );
  * @return string
  */
 function cf7apps_prefer_bundled_translation_file( $file, $domain, $locale ) {
-	if ( 'contact-form-7-honeypot' !== $domain && 'cf7apps' !== $domain ) {
+	if ( 'contact-form-7-honeypot' !== $domain ) {
 		return $file;
 	}
 

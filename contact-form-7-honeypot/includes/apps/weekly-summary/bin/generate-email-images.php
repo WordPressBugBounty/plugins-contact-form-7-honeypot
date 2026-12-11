@@ -3,6 +3,8 @@
  * Generator for email-safe PNG assets (2x retina 80x80 rendered for 40x40 display).
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $base_dir = dirname( __DIR__ ) . '/assets/images/email';
 
 if ( ! extension_loaded( 'gd' ) ) {
@@ -95,12 +97,10 @@ function create_rounded_icon( $w, $h, $bg_r, $bg_g, $bg_b, $badge_r, $badge_g, $
 // Generate Page Icon (Cyan / Entries)
 $page_im = create_rounded_icon( 40, 40, 36, 171, 200, 32, 138, 174, false );
 imagepng( $page_im, $base_dir . '/page-icon.png' );
-imagedestroy( $page_im );
 
 // Generate Spam Icon (Red / Spam)
 $spam_im = create_rounded_icon( 40, 40, 232, 88, 88, 191, 46, 46, true );
 imagepng( $spam_im, $base_dir . '/spam-icon.png' );
-imagedestroy( $spam_im );
 
 // Generate logo (icon + wordmark) for email header.
 $logo_w = 520;
@@ -126,6 +126,10 @@ imagestring( $logo, 5, 18, 24, 'C', $logo_white );
 // Wordmark.
 imagestring( $logo, 5, 84, 28, 'CF7 Apps', $logo_navy );
 imagepng( $logo, $base_dir . '/cf7apps-logo.png' );
-imagedestroy( $logo );
 
-echo "Generated page-icon.png, spam-icon.png, and cf7apps-logo.png successfully in {$base_dir}\n";
+echo esc_html(
+	sprintf(
+		'Generated page-icon.png, spam-icon.png, and cf7apps-logo.png successfully in %s',
+		$base_dir
+	)
+) . "\n";

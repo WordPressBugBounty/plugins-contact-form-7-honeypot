@@ -60,7 +60,7 @@ const MenuBar = () => {
 			<nav
 				className={panelClassNames}
 				style={{ width: `${panelWidth}px` }}
-				aria-label={__("CF7 Apps navigation", "cf7apps")}
+				aria-label={__("CF7 Apps navigation", "contact-form-7-honeypot")}
 			>
 				<div className="cf7apps-nav-panel-body">
 					{isLoading ? (

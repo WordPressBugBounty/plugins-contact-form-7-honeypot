@@ -17,7 +17,7 @@ const CF7AppsMultiSelectField = ( {
 	disabled = false,
 	variant = 'app',
 	allValue = 'all',
-	placeholder = __( 'Select forms', 'cf7apps' ),
+	placeholder = __( 'Select forms', 'contact-form-7-honeypot' ),
 } ) => {
 	const isAppShell = variant === 'app';
 	const [ open, setOpen ] = useState( false );
@@ -140,7 +140,7 @@ const CF7AppsMultiSelectField = ( {
 	};
 
 	const selectedCountLabel = isAllSelected
-		? __( 'All forms selected', 'cf7apps' )
+		? __( 'All forms selected', 'contact-form-7-honeypot' )
 		: sprintfFormsSelected( selectedFormIds.length );
 
 	return (
@@ -178,7 +178,7 @@ const CF7AppsMultiSelectField = ( {
 					<div className="cf7apps-multi-select__chips">
 						{ isAllSelected ? (
 							<span className="cf7apps-multi-select__summary-text">
-								{ options[ allValue ] || __( 'All Forms', 'cf7apps' ) }
+								{ options[ allValue ] || __( 'All Forms', 'contact-form-7-honeypot' ) }
 							</span>
 						) : selectedFormIds.length ? (
 							selectedFormIds.map( ( value ) => (
@@ -190,7 +190,7 @@ const CF7AppsMultiSelectField = ( {
 										role="button"
 										tabIndex={ -1 }
 										className="cf7apps-multi-select__chip-remove"
-										aria-label={ __( 'Remove', 'cf7apps' ) }
+										aria-label={ __( 'Remove', 'contact-form-7-honeypot' ) }
 										onClick={ ( event ) => removeChip( event, value ) }
 										onKeyDown={ () => {} }
 									>
@@ -224,7 +224,7 @@ const CF7AppsMultiSelectField = ( {
 									type="search"
 									className="cf7apps-multi-select__search"
 									value={ query }
-									placeholder={ __( 'Search forms…', 'cf7apps' ) }
+									placeholder={ __( 'Search forms…', 'contact-form-7-honeypot' ) }
 									onChange={ ( event ) => setQuery( event.target.value ) }
 									onClick={ ( event ) => event.stopPropagation() }
 								/>
@@ -256,7 +256,7 @@ const CF7AppsMultiSelectField = ( {
 										aria-hidden="true"
 									/>
 									<span className="cf7apps-multi-select__option-label">
-										{ options[ allValue ] || __( 'All Forms', 'cf7apps' ) }
+										{ options[ allValue ] || __( 'All Forms', 'contact-form-7-honeypot' ) }
 									</span>
 								</button>
 							</li>
@@ -299,7 +299,7 @@ const CF7AppsMultiSelectField = ( {
 								} )
 							) : (
 								<li className="cf7apps-multi-select__empty">
-									{ __( 'No forms found.', 'cf7apps' ) }
+									{ __( 'No forms found.', 'contact-form-7-honeypot' ) }
 								</li>
 							) }
 						</ul>
@@ -314,10 +314,10 @@ const CF7AppsMultiSelectField = ( {
 
 function sprintfFormsSelected( count ) {
 	if ( count === 1 ) {
-		return __( '1 form selected', 'cf7apps' );
+		return __( '1 form selected', 'contact-form-7-honeypot' );
 	}
 
-	return `${ count } ${ __( 'forms selected', 'cf7apps' ) }`;
+	return `${ count } ${ __( 'forms selected', 'contact-form-7-honeypot' ) }`;
 }
 
 export default CF7AppsMultiSelectField;

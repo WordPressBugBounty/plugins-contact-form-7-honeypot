@@ -309,7 +309,7 @@ const CF7AppsMenuBar = () => {
 		<aside
 			className="cf7apps-form-settings-sidebar"
 			style={ { width: `${ shellWidth }px` } }
-			aria-label={ __( 'CF7 Apps form settings navigation', 'cf7apps' ) }
+			aria-label={ __( 'CF7 Apps form settings navigation', 'contact-form-7-honeypot' ) }
 		>
 			<div
 				className="cf7apps-form-nav-shell"
@@ -328,13 +328,13 @@ const CF7AppsMenuBar = () => {
 						aria-expanded={ isPinnedExpanded }
 						aria-label={
 							isPinnedExpanded
-								? __( 'Collapse sidebar', 'cf7apps' )
-								: __( 'Expand sidebar', 'cf7apps' )
+								? __( 'Collapse sidebar', 'contact-form-7-honeypot' )
+								: __( 'Expand sidebar', 'contact-form-7-honeypot' )
 						}
 					>
 						{ isPanelOpen && (
 							<span className="cf7apps-form-menu__panel-toggle-label">
-								{ __( 'CF7 Apps', 'cf7apps' ) }
+								{ __( 'CF7 Apps', 'contact-form-7-honeypot' ) }
 							</span>
 						) }
 						<PanelToggleIcon

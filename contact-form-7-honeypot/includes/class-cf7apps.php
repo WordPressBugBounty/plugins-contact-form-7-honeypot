@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 if( ! class_exists( 'CF7Apps' ) ):
 class CF7Apps {
     private static $instance;
@@ -86,11 +88,20 @@ class CF7Apps {
         ?>
         <div class="notice notice-error is-dismissible">
             <p>
-                <?php 
-                printf(
-                    __( '%s requires Contact Form 7 to be installed and activated. %s', 'cf7apps' ),
-                    '<strong>CF7 Apps</strong>',
-                    '<a href="' . esc_url( admin_url( 'plugin-install.php?s=contact+form+7&tab=search&type=term' ) ) . '">' . __( 'Install Contact Form 7', 'cf7apps' ) . '</a>'
+                <?php
+                echo wp_kses(
+                    sprintf(
+                        /* translators: 1: plugin name wrapped in strong tags, 2: link to install Contact Form 7 */
+                        __( '%1$s requires Contact Form 7 to be installed and activated. %2$s', 'contact-form-7-honeypot' ),
+                        '<strong>CF7 Apps</strong>',
+                        '<a href="' . esc_url( admin_url( 'plugin-install.php?s=contact+form+7&tab=search&type=term' ) ) . '">' . esc_html__( 'Install Contact Form 7', 'contact-form-7-honeypot' ) . '</a>'
+                    ),
+                    array(
+                        'strong' => array(),
+                        'a'      => array(
+                            'href' => true,
+                        ),
+                    )
                 );
                 ?>
             </p>
@@ -163,6 +174,24 @@ class CF7Apps {
     public function add_actions() {
         // Priority 20: after Contact Form 7 registers its parent menu (priority 9).
         add_action( 'admin_menu', array( $this, 'admin_menu' ), 20 );
+        add_action( 'admin_init', array( $this, 'redirect_legacy_admin_page_slug' ), 1 );
+    }
+
+    /**
+     * Redirect old dashboard URLs that used the wp.org plugin slug as `page=`.
+     *
+     * @since 3.10.0
+     */
+    public function redirect_legacy_admin_page_slug() {
+        if ( ! isset( $_GET['page'] ) || 'contact-form-7-honeypot' !== $_GET['page'] ) {
+            return;
+        }
+
+        $args         = wp_unslash( $_GET );
+        $args['page'] = cf7apps_get_admin_page_slug();
+
+        wp_safe_redirect( admin_url( add_query_arg( $args, 'admin.php' ) ) );
+        exit;
     }
 
     /**
@@ -175,9 +204,9 @@ class CF7Apps {
             cf7apps_get_cf7_parent_menu_slug(),
             'CF7 Apps',
             'CF7 Apps',
-            'manage_options', 
-            'cf7apps', 
-            array( $this, 'cf7_apps' ), 
+            'manage_options',
+            cf7apps_get_admin_page_slug(),
+            array( $this, 'cf7_apps' ),
             3
         );
 
@@ -210,7 +239,7 @@ class CF7Apps {
 
         wp_set_script_translations(
             'cf7apps-script',
-            'cf7apps',
+            'contact-form-7-honeypot',
             CF7APPS_PLUGIN_DIR . '/languages'
         );
 
@@ -224,7 +253,8 @@ class CF7Apps {
                     'restURL'       => rest_url(),
                     'nonce'         => wp_create_nonce( 'wp_rest' ),
                     'assetsURL'     => CF7APPS_PLUGIN_DIR_URL . '/assets',
-                    'appIndexURL'   => admin_url( 'admin.php?page=cf7apps' ),
+                    'appIndexURL'   => cf7apps_get_admin_page_url(),
+                    'adminPageSlug' => cf7apps_get_admin_page_slug(),
                     'pluginVersion' => CF7APPS_VERSION,
                 )
             )

@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Save App Settings
  * 
@@ -323,7 +325,7 @@ if ( ! function_exists( 'cf7apps_get_post_types_options' ) ) :
 
             if ( '' === $title ) {
                 /* translators: %d: post ID. */
-                $title = sprintf( __( '(no title) (ID: %d)', 'cf7apps' ), $post_id );
+                $title = sprintf( __( '(no title) (ID: %d)', 'contact-form-7-honeypot' ), $post_id );
             }
 
             $options[ $post_id ] = sprintf( '%s (ID: %d)', $title, $post_id );
@@ -398,9 +400,9 @@ if ( ! function_exists( 'cf7apps_get_payment_gateway_label' ) ) :
      */
     function cf7apps_get_payment_gateway_label( $gateway_id ) {
         $labels = array(
-            'stripe' => __( 'Stripe', 'cf7apps' ),
-            'paypal' => __( 'PayPal', 'cf7apps' ),
-            'square' => __( 'Square', 'cf7apps' ),
+            'stripe' => __( 'Stripe', 'contact-form-7-honeypot' ),
+            'paypal' => __( 'PayPal', 'contact-form-7-honeypot' ),
+            'square' => __( 'Square', 'contact-form-7-honeypot' ),
         );
 
         return isset( $labels[ $gateway_id ] ) ? $labels[ $gateway_id ] : $gateway_id;
@@ -479,7 +481,7 @@ if ( ! function_exists( 'cf7apps_save_internal_app_settings' ) ) :
      * @param string|int $form_id CF7 Form ID.
      * @param array      $app_settings App Settings.
      *
-     * @return bool
+     * @return bool|WP_Error True on success, false on failure, WP_Error on validation failure.
      */
     function cf7apps_save_internal_app_settings( $id, $form_id, $app_settings  ) {
         $form_id = absint( $form_id );
@@ -488,6 +490,15 @@ if ( ! function_exists( 'cf7apps_save_internal_app_settings' ) ) :
         }
 
         $app_settings = cf7apps_normalize_internal_app_settings_for_storage( $app_settings );
+        $app_settings = apply_filters( 'cf7apps_before_save_internal_app_settings', $app_settings, $id, $form_id );
+
+        if ( is_wp_error( $app_settings ) ) {
+            return $app_settings;
+        }
+
+        if ( ! is_array( $app_settings ) ) {
+            return false;
+        }
 
         $settings = get_post_meta( $form_id, 'cf7apps_settings', true );
         if ( ! is_array( $settings ) ) {
@@ -636,6 +647,19 @@ function cf7apps_has_pro() {
 }
 endif;
 
+if ( ! function_exists( 'cf7apps_get_plugins_get_pro_url' ) ) :
+/**
+ * Pricing URL for the Plugins screen "Get Pro" action link.
+ *
+ * @since 3.10.0
+ *
+ * @return string
+ */
+function cf7apps_get_plugins_get_pro_url() {
+    return 'https://cf7apps.com/pricing/?utm_source=plugin&utm_medium=in-plugin&utm_campaign=upgrade&utm_content=plugins_get-pro-link';
+}
+endif;
+
 if ( ! function_exists( 'cf7apps_get_entries_forms_options' ) ) :
 /**
  * Get Contact Form 7 forms for Entries settings and exports.
@@ -656,7 +680,7 @@ function cf7apps_get_entries_forms_options() {
     );
 
     $options = array(
-        'all' => __( 'All Forms', 'cf7apps' ),
+        'all' => __( 'All Forms', 'contact-form-7-honeypot' ),
     );
 
     foreach ( $cf7_forms as $cf7_form ) {

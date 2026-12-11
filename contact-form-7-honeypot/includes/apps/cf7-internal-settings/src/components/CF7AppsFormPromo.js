@@ -51,7 +51,7 @@ const CF7AppsFormPromo = () => {
 		if ( ! result || result.error ) {
 			toast.error(
 				result?.error ||
-					__( 'Could not install Post SMTP. Please try again.', 'cf7apps' )
+					__( 'Could not install Post SMTP. Please try again.', 'contact-form-7-honeypot' )
 			);
 			return;
 		}
@@ -63,8 +63,8 @@ const CF7AppsFormPromo = () => {
 		setPlugin( updated || null );
 		toast.success(
 			plugin.status === 'installed'
-				? __( 'Post SMTP activated successfully.', 'cf7apps' )
-				: __( 'Post SMTP installed and activated successfully.', 'cf7apps' )
+				? __( 'Post SMTP activated successfully.', 'contact-form-7-honeypot' )
+				: __( 'Post SMTP installed and activated successfully.', 'contact-form-7-honeypot' )
 		);
 
 		if ( plugin.redirect_url ) {
@@ -90,13 +90,13 @@ const CF7AppsFormPromo = () => {
 
 	const buttonLabel =
 		plugin.status === 'installed'
-			? __( 'Activate Post SMTP', 'cf7apps' )
-			: __( 'Install Post SMTP Now', 'cf7apps' );
+			? __( 'Activate Post SMTP', 'contact-form-7-honeypot' )
+			: __( 'Install Post SMTP Now', 'contact-form-7-honeypot' );
 
 	return (
 		<aside
 			className="cf7apps-form-promo"
-			aria-label={ __( 'Post SMTP promotion', 'cf7apps' ) }
+			aria-label={ __( 'Post SMTP promotion', 'contact-form-7-honeypot' ) }
 		>
 			<div className="cf7apps-form-promo__shell">
 				<article className="cf7apps-form-promo__card">
@@ -109,7 +109,7 @@ const CF7AppsFormPromo = () => {
 								height={ 196 }
 								alt={ __(
 									'Post SMTP - Fix Contact Form 7 not sending emails error via Post SMTP',
-									'cf7apps'
+									'contact-form-7-honeypot'
 								) }
 							/>
 
@@ -123,7 +123,7 @@ const CF7AppsFormPromo = () => {
 									onClick={ handleInstall }
 								>
 									{ busy
-										? __( 'Please wait…', 'cf7apps' )
+										? __( 'Please wait…', 'contact-form-7-honeypot' )
 										: buttonLabel }
 								</button>
 							) : (

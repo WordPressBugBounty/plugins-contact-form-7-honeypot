@@ -42,12 +42,19 @@ function honeypot4cf7_nocf7_notice() {
 	?>
 	<div class="notice error honeypot4cf7-notice is-dismissible">
 		<p>
-			<?php 
-			printf(
-				/* translators: %s: Link to Contact Form 7 plugin page. */
-				__('%s must be installed and activated for the CF7 Honeypot plugin to work', 'contact-form-7-honeypot'),
-				'<a href="'.admin_url('plugin-install.php?tab=search&s=contact+form+7').'">'.__('Contact Form 7','contact-form-7-honeypot').'</a>'
-			); 
+			<?php
+			echo wp_kses(
+				sprintf(
+					/* translators: %s: Link to Contact Form 7 plugin page. */
+					__( '%s must be installed and activated for the CF7 Honeypot plugin to work', 'contact-form-7-honeypot' ),
+					'<a href="' . esc_url( admin_url( 'plugin-install.php?tab=search&s=contact+form+7' ) ) . '">' . esc_html__( 'Contact Form 7', 'contact-form-7-honeypot' ) . '</a>'
+				),
+				array(
+					'a' => array(
+						'href' => true,
+					),
+				)
+			);
 			?>
 		</p>
 	</div>
@@ -58,12 +65,19 @@ function honeypot4cf7_oldcf7_notice() {
 	?>
 	<div class="notice error">
 		<p>
-			<?php 
-			printf(
-				/* translators: %s: Link to Contact Form 7 plugin page. */
-				__('The version of %s that is installed will not work with this version of Honeypot for CF7.', 'contact-form-7-honeypot'),
-				'<a href="'.admin_url('plugin-install.php?tab=search&s=contact+form+7').'">'.__('Contact Form 7','contact-form-7-honeypot').'</a>'
-			); 
+			<?php
+			echo wp_kses(
+				sprintf(
+					/* translators: %s: Link to Contact Form 7 plugin page. */
+					__( 'The version of %s that is installed will not work with this version of Honeypot for CF7.', 'contact-form-7-honeypot' ),
+					'<a href="' . esc_url( admin_url( 'plugin-install.php?tab=search&s=contact+form+7' ) ) . '">' . esc_html__( 'Contact Form 7', 'contact-form-7-honeypot' ) . '</a>'
+				),
+				array(
+					'a' => array(
+						'href' => true,
+					),
+				)
+			);
 			?>
 		</p>
 	</div>
@@ -88,18 +102,6 @@ register_uninstall_hook( CF7APPS_PLUGIN, 'honeypot4cf7_uninstall' );
 function honeypot4cf7_uninstall() {
 	delete_option( 'honeypot4cf7_config' );
 }
-
-add_filter( 'plugin_action_links_'.CF7APPS_PLUGIN_BASENAME, 'honeypot4cf7_settings_link' );
-function honeypot4cf7_settings_link( $links ) {
-	$url = esc_url( admin_url( 'admin.php?page=cf7apps' ) );
-
-	$settings_link = "<a href='$url'>" . __( 'Settings', 'cf7apps' ) . '</a>';
-	
-	array_push( $links, $settings_link );
-
-	return $links;
-}
-
 
 /* ***********
 *
@@ -223,7 +225,7 @@ function honeypot4cf7_admin_page() {
 
         <?php do_action( 'honeypot4cf7_tab_' . $current_tab ); ?>
 
-        <?php echo honeypot4cf7_side_content(); ?>
+        <?php echo wp_kses_post( honeypot4cf7_side_content() ); ?>
 
 	</div>
 	
@@ -317,10 +319,19 @@ function honeypot4cf7_general_tab_content() {
                     <tr valign="top">
                         <td class="description" colspan="2">
 							<?php
-							printf(
-							/* translators: 1: Link to Flamingo plugin page */
-								__( '(Recommended) By default the Honeypot field is not stored with other fields in form-saving plugins like %1$s. However, saving the field can be useful to see what spam bots are leaving behind to help you improve your spam stopping superpowers. If you\'d like to store the value of the field, simply check this box (and install %1$s).', 'contact-form-7-honeypot' ),
-								'<a href="https://wordpress.org/plugins/flamingo/" target="_blank">' . __( 'Flamingo', 'contact-form-7-honeypot' ) . '</a>'
+							echo wp_kses(
+								sprintf(
+									/* translators: 1: Link to Flamingo plugin page */
+									__( '(Recommended) By default the Honeypot field is not stored with other fields in form-saving plugins like %1$s. However, saving the field can be useful to see what spam bots are leaving behind to help you improve your spam stopping superpowers. If you\'d like to store the value of the field, simply check this box (and install %1$s).', 'contact-form-7-honeypot' ),
+									'<a href="' . esc_url( 'https://wordpress.org/plugins/flamingo/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Flamingo', 'contact-form-7-honeypot' ) . '</a>'
+								),
+								array(
+									'a' => array(
+										'href'   => true,
+										'target' => true,
+										'rel'    => true,
+									),
+								)
 							);
 							?>
                         </td>
@@ -329,7 +340,7 @@ function honeypot4cf7_general_tab_content() {
                     <tr valign="top">
                         <th><label for="honeypot4cf7__placeholder"><?php esc_html_e( 'Global Placeholder', 'contact-form-7-honeypot' ); ?></label></th>
                         <td>
-                            <input type="text" class="regular-text" name="honeypot4cf7_placeholder" id="honeypot4cf7__placeholder" value="<?php echo sanitize_text_field( $honeypot4cf7_config['placeholder'] ); ?>">
+                            <input type="text" class="regular-text" name="honeypot4cf7_placeholder" id="honeypot4cf7__placeholder" value="<?php echo esc_attr( sanitize_text_field( $honeypot4cf7_config['placeholder'] ) ); ?>">
                         </td>
                     </tr>
                     <tr valign="top">
@@ -339,16 +350,21 @@ function honeypot4cf7_general_tab_content() {
                     <tr valign="top">
                         <th><label for="honeypot4cf7__accessibility_message"><?php esc_html_e( 'Accessibility Message', 'contact-form-7-honeypot' ); ?></label></th>
                         <td>
-                            <input type="text" class="regular-text" name="honeypot4cf7_accessibility_message" id="honeypot4cf7__accessibility_message" value="<?php echo sanitize_text_field( $honeypot4cf7_config['accessibility_message'] ); ?>">
+                            <input type="text" class="regular-text" name="honeypot4cf7_accessibility_message" id="honeypot4cf7__accessibility_message" value="<?php echo esc_attr( sanitize_text_field( $honeypot4cf7_config['accessibility_message'] ) ); ?>">
                         </td>
                     </tr>
                     <tr valign="top">
                         <td class="description" colspan="2">
 							<?php
-							printf(
-							/* translators: %s: default value */
-								__( 'You can customize the (hidden) accessibility message, or just leave it the default value: %s', 'contact-form-7-honeypot' ),
-								'<em>' . __( 'Please leave this field empty.', 'contact-form-7-honeypot' ) . '</em>'
+							echo wp_kses(
+								sprintf(
+									/* translators: %s: default value */
+									__( 'You can customize the (hidden) accessibility message, or just leave it the default value: %s', 'contact-form-7-honeypot' ),
+									'<em>' . esc_html__( 'Please leave this field empty.', 'contact-form-7-honeypot' ) . '</em>'
+								),
+								array(
+									'em' => array(),
+								)
 							);
 							?>
                         </td>
@@ -387,7 +403,7 @@ function honeypot4cf7_general_tab_content() {
                     <tr valign="top">
                         <th><label for="honeypot4cf7__timecheck_enabled"><?php esc_html_e( 'Enable Time Check', 'contact-form-7-honeypot' ); ?></label></th>
                         <td>
-                            <input type="checkbox" name="honeypot4cf7_timecheck_enabled[]" id="honeypot4cf7__timecheck_enabled" value="true" <?php checked( $honeypot4cf7_config['timecheck_enabled'][0], 'true' ); ?>>&nbsp;&nbsp;<input type="number" class="small-text" name="honeypot4cf7_timecheck_value" id="honeypot4cf7__timecheck_value" value="<?php echo sanitize_text_field( $honeypot4cf7_config['timecheck_value'] ); ?>" step="1" min="1"> <?php esc_html_e('seconds', 'contact-form-7-honeypot'); ?>
+                            <input type="checkbox" name="honeypot4cf7_timecheck_enabled[]" id="honeypot4cf7__timecheck_enabled" value="true" <?php checked( $honeypot4cf7_config['timecheck_enabled'][0], 'true' ); ?>>&nbsp;&nbsp;<input type="number" class="small-text" name="honeypot4cf7_timecheck_value" id="honeypot4cf7__timecheck_value" value="<?php echo esc_attr( sanitize_text_field( (string) $honeypot4cf7_config['timecheck_value'] ) ); ?>" step="1" min="1"> <?php esc_html_e( 'seconds', 'contact-form-7-honeypot' ); ?>
                         </td>
                     </tr>
                     <tr valign="top">
@@ -429,11 +445,16 @@ function honeypot4cf7_general_tab_content() {
 				}
 				?>
 				<?php
-				printf(
-				/* translators: 1: spam count 2: install date */
-					__( 'Honeypot has stopped %1$s spam submissions since %2$s', 'contact-form-7-honeypot' ),
-					'<strong>' . $honeypot4cf7_config['honeypot_count'] . '</strong>',
-					$hpcf7_date_format
+				echo wp_kses(
+					sprintf(
+						/* translators: 1: spam count 2: install date */
+						__( 'Honeypot has stopped %1$s spam submissions since %2$s', 'contact-form-7-honeypot' ),
+						'<strong>' . esc_html( (string) $honeypot4cf7_config['honeypot_count'] ) . '</strong>',
+						esc_html( $hpcf7_date_format )
+					),
+					array(
+						'strong' => array(),
+					)
 				);
 				?>
             </p>
@@ -466,7 +487,7 @@ function honeypot4cf7_side_content() {
     <div class="honeypot4cf7-admin__secondary">
         <div class="">
             <div class="honeypot4cf7__banner-ad honeypot4cf7__banner-ad--2">
-                <a target="_blank" href="https://postmansmtp.com/pricing/?utm_source=CF7_Perks&utm_medium=Banner&utm_id=CF7_Perks_Baner&utm_content=side_banner"><img src="<?php echo CF7APPS_PLUGIN_DIR_URL; ?>/legacy-honeypot/includes/images/banners/post-smtp-branding.png" border="0" /></a>
+                <a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( 'https://postmansmtp.com/pricing/?utm_source=CF7_Perks&utm_medium=Banner&utm_id=CF7_Perks_Baner&utm_content=side_banner' ); ?>"><img src="<?php echo esc_url( CF7APPS_PLUGIN_DIR_URL . '/legacy-honeypot/includes/images/banners/post-smtp-branding.png' ); ?>" alt="" border="0" /></a>
             </div>
         </div>
     </div>
@@ -527,13 +548,21 @@ function honeypot4cf7_show_admin_notice() {
     if ( isset( $_GET['page'] ) && $_GET['page'] === 'honeypot4cf7' ) {
         ?>
         <div class="notice notice-success">
-            <h3><?php _e( 'Welcome to CF7 Apps!', 'cf7apps' ); ?></h3>
+            <h3><?php esc_html_e( 'Welcome to CF7 Apps!', 'contact-form-7-honeypot' ); ?></h3>
             <?php
-            printf(
-                '<p>%s <a href="%s">%s</a></p>',
-                __( 'We\'ve moved your Honeypot settings to the Honeypot App in CF7 Apps. You can still use both, but we recommend using the', 'cf7apps' ),
-                esc_url( admin_url( 'admin.php?page=cf7apps#/settings/honeypot' ) ),
-                __( 'CF7 Apps\' Honeypot App.', 'cf7apps' )
+            echo wp_kses(
+                sprintf(
+                    '<p>%s <a href="%s">%s</a></p>',
+                    esc_html__( 'We\'ve moved your Honeypot settings to the Honeypot App in CF7 Apps. You can still use both, but we recommend using the', 'contact-form-7-honeypot' ),
+                    esc_url( admin_url( 'admin.php?page=cf7apps#/settings/honeypot' ) ),
+                    esc_html__( 'CF7 Apps\' Honeypot App.', 'contact-form-7-honeypot' )
+                ),
+                array(
+                    'p' => array(),
+                    'a' => array(
+                        'href' => true,
+                    ),
+                )
             );
             ?>
         </div>

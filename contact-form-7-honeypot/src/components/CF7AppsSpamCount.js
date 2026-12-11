@@ -33,9 +33,9 @@ const CF7AppsSpamCount = () => {
                 :
                     <div className={ 'cf7apps-notice cf7apps-notice-info' }>
                         <p>
-                            { __( 'Honeypot has stopped', 'cf7apps' ) }
+                            { __( 'Honeypot has stopped', 'contact-form-7-honeypot' ) }
                             &nbsp;<strong>{ spamCount }</strong>&nbsp;
-                            { __( 'spam submissions since', 'cf7apps' ) }
+                            { __( 'spam submissions since', 'contact-form-7-honeypot' ) }
                             &nbsp;<strong>{ since }</strong>&nbsp;
                         </p>
                     </div>

@@ -7,6 +7,8 @@
  * @package Contact Form 7 Apps
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 	class CF7Apps_ACF_Integration {
 
@@ -111,7 +113,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 				if ( method_exists( $tag_generator, 'add' ) ) {
 					$tag_generator->add(
 						'acf_field',
-						__( 'ACF Field', 'cf7apps' ),
+						__( 'ACF Field', 'contact-form-7-honeypot' ),
 						array( $this, 'form_tag_generator' ),
 						array( 'version' => 2 )
 					);
@@ -124,7 +126,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 			if ( function_exists( 'wpcf7_add_form_tag_generator' ) ) {
 				wpcf7_add_form_tag_generator(
 					'acf_field',
-					__( 'ACF Field', 'cf7apps' ),
+					__( 'ACF Field', 'contact-form-7-honeypot' ),
 					array( $this, 'form_tag_generator' ),
 					array( 'acf-field' )
 				);
@@ -146,12 +148,13 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 
 			?>
 			<header class="description-box">
-				<h3><?php echo esc_html( __( 'ACF Field', 'cf7apps' ) ); ?></h3>
+				<h3><?php echo esc_html( __( 'ACF Field', 'contact-form-7-honeypot' ) ); ?></h3>
 				<p>
 					<?php
 					echo wp_kses_post(
 						sprintf(
-							__( 'Create form-tags using ACF fields to automatically populate and manage dynamic form data. Visit the <a href="%s">ACF Integration settings.</a>', 'cf7apps' ),
+							/* translators: %s: URL to ACF Integration settings in the admin. */
+							__( 'Create form-tags using ACF fields to automatically populate and manage dynamic form data. Visit the <a href="%s">ACF Integration settings.</a>', 'contact-form-7-honeypot' ),
 							esc_url( admin_url( 'admin.php?page=cf7apps#/settings/acf-integration' ) )
 						)
 					);
@@ -167,9 +170,9 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 									<p style="margin: 7px auto;"><?php 
 										printf( 
 											'%s <a href="%s" target="_blank">%s</a>',
-											esc_html__( 'Need help setting this up? Check out our', 'cf7apps' ),
+											esc_html__( 'Need help setting this up? Check out our', 'contact-form-7-honeypot' ),
 											esc_url( 'https://cf7apps.com/docs/integrations/advanced-custom-field/' ),
-											esc_html__( 'Documentation', 'cf7apps' )
+											esc_html__( 'Documentation', 'contact-form-7-honeypot' )
 										); 
 									?></p>
 								</div>
@@ -179,7 +182,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 						<tr>
 							<th scope="row">
 								<label for="<?php echo esc_attr( $id_attr . '-name' ); ?>">
-									<?php echo esc_html( __( 'Field name', 'contact-form-7' ) ); ?>
+									<?php echo esc_html( __( 'Field name', 'contact-form-7-honeypot' ) ); ?>
 									<span class="required" style="color: #dc3232;">*</span>
 								</label>
 							</th>
@@ -190,33 +193,44 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 						<tr>
 							<th scope="row">
 								<label for="<?php echo esc_attr( $id_attr . '-acf-field' ); ?>">
-									<?php echo esc_html( __( 'ACF Field', 'cf7apps' ) ); ?>
+									<?php echo esc_html( __( 'ACF Field', 'contact-form-7-honeypot' ) ); ?>
 									<span class="required" style="color: #dc3232;">*</span>
 								</label>
 							</th>
 							<td>
 								<select name="acf-field" class="tg-name oneline" id="<?php echo esc_attr( $id_attr . '-acf-field' ); ?>" required>
-									<option value=""><?php echo esc_html( __( '-- Select ACF Field (Required) --', 'cf7apps' ) ); ?></option>
-									<?php echo $this->get_acf_fields_options(); ?>
+									<option value=""><?php echo esc_html( __( '-- Select ACF Field (Required) --', 'contact-form-7-honeypot' ) ); ?></option>
+									<?php
+									echo wp_kses(
+										$this->get_acf_fields_options(),
+										array(
+											'option' => array(
+												'value'          => true,
+												'data-field-key' => true,
+												'data-required'  => true,
+											),
+										)
+									);
+									?>
 								</select>
 								<p class="description acf-field-warning" id="<?php echo esc_attr( $id_attr . '-acf-field-warning' ); ?>" style="color: #dc3232; font-weight: bold; margin-top: 8px;">
-									<?php echo esc_html( __( '⚠️ Please select an ACF field before inserting the tag.', 'cf7apps' ) ); ?>
+									<?php echo esc_html( __( '⚠️ Please select an ACF field before inserting the tag.', 'contact-form-7-honeypot' ) ); ?>
 								</p>
 								<p class="description" style="margin-top: 8px;">
-									<?php echo esc_html( __( 'The field key will be automatically added when you select a field above.', 'cf7apps' ) ); ?>
+									<?php echo esc_html( __( 'The field key will be automatically added when you select a field above.', 'contact-form-7-honeypot' ) ); ?>
 								</p>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row">
 								<label for="<?php echo esc_attr( $id_attr . '-field-key-display' ); ?>">
-									<?php echo esc_html( __( 'Field Key', 'cf7apps' ) ); ?>
+									<?php echo esc_html( __( 'Field Key', 'contact-form-7-honeypot' ) ); ?>
 								</label>
 							</th>
 							<td>
-								<input type="text" id="<?php echo esc_attr( $id_attr . '-field-key-display' ); ?>" class="large-text" readonly="readonly" placeholder="<?php echo esc_attr( __( 'Select a field above to see the key', 'cf7apps' ) ); ?>" />
+								<input type="text" id="<?php echo esc_attr( $id_attr . '-field-key-display' ); ?>" class="large-text" readonly="readonly" placeholder="<?php echo esc_attr( __( 'Select a field above to see the key', 'contact-form-7-honeypot' ) ); ?>" />
 								<p class="description">
-									<?php echo esc_html( __( 'This field key is automatically populated when you select an ACF field above.', 'cf7apps' ) ); ?>
+									<?php echo esc_html( __( 'This field key is automatically populated when you select an ACF field above.', 'contact-form-7-honeypot' ) ); ?>
 								</p>
 							</td>
 						</tr>
@@ -227,7 +241,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 			<footer class="insert-box">
 				<div style="display: flex; gap: 10px; align-items: center;">
 					<input type="text" name="<?php echo esc_attr( $type ); ?>" class="tag code" readonly="readonly" onfocus="this.select()" id="<?php echo esc_attr( $id_attr . '-tag-input' ); ?>" style="flex: 1; min-width: 88%;" />
-					<input type="button" class="button button-primary insert-tag" value="<?php echo esc_attr( __( 'Insert Tag', 'contact-form-7' ) ); ?>" style="flex-shrink: 0;" />
+					<input type="button" class="button button-primary insert-tag" value="<?php echo esc_attr( __( 'Insert Tag', 'contact-form-7-honeypot' ) ); ?>" style="flex-shrink: 0;" />
 				</div>
 				<br class="clear" />
 			</footer>
@@ -257,7 +271,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 							// Only show CF7Apps field types
 							if ( in_array( $field['type'], array( 'cf7apps_text', 'cf7apps_number', 'cf7apps_url', 'cf7apps_email', 'cf7apps_textarea' ), true ) ) {
 								$field_label      = $field['label'] ? $field['label'] : $field['name'];
-								$group_title     = isset( $group['title'] ) ? $group['title'] : __( 'Field Group', 'cf7apps' );
+								$group_title     = isset( $group['title'] ) ? $group['title'] : __( 'Field Group', 'contact-form-7-honeypot' );
 								$field_type_label = str_replace( 'cf7apps_', '', $field['type'] );
 								$field_type_label = ucfirst( $field_type_label );
 								
@@ -345,7 +359,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 
 
 			if ( empty( $tag->name ) ) {
-				return '<span class="wpcf7-form-control-wrap"><span class="wpcf7-not-valid-tip">' . esc_html__( 'ACF Field: Field name is missing.', 'cf7apps' ) . '</span></span>';
+				return '<span class="wpcf7-form-control-wrap"><span class="wpcf7-not-valid-tip">' . esc_html__( 'ACF Field: Field name is missing.', 'contact-form-7-honeypot' ) . '</span></span>';
 			}
 
 			$validation_error = wpcf7_get_validation_error( $tag->name );
@@ -422,27 +436,27 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 			}
 
 			if ( empty( $acf_field_key ) ) {
-				$error_msg  = __( 'ACF field key is missing from the tag.', 'cf7apps' );
-				$error_msg .= '<br><strong>' . __( 'How to fix:', 'cf7apps' ) . '</strong>';
-				$error_msg .= '<br>1. ' . __( 'Delete this tag from your form', 'cf7apps' );
-				$error_msg .= '<br>2. ' . __( 'Click "Insert Tag" → "ACF Field"', 'cf7apps' );
-				$error_msg .= '<br>3. ' . __( 'Enter field name and SELECT an ACF field from the dropdown', 'cf7apps' );
-				$error_msg .= '<br>4. ' . __( 'The field key will be automatically added', 'cf7apps' );
-				$error_msg .= '<br><br><strong>' . __( 'Current tag:', 'cf7apps' ) . '</strong> <code>' . esc_html( '[' . $tag->type . ( $tag->is_required() ? '*' : '' ) . ' ' . $tag->name . ']' ) . '</code>';
-				$error_msg .= '<br><strong>' . __( 'Should be:', 'cf7apps' ) . '</strong> <code>[acf_field* ' . esc_html( $tag->name ) . ' acf-field:field_XXXXX]</code>';
+				$error_msg  = __( 'ACF field key is missing from the tag.', 'contact-form-7-honeypot' );
+				$error_msg .= '<br><strong>' . __( 'How to fix:', 'contact-form-7-honeypot' ) . '</strong>';
+				$error_msg .= '<br>1. ' . __( 'Delete this tag from your form', 'contact-form-7-honeypot' );
+				$error_msg .= '<br>2. ' . __( 'Click "Insert Tag" → "ACF Field"', 'contact-form-7-honeypot' );
+				$error_msg .= '<br>3. ' . __( 'Enter field name and SELECT an ACF field from the dropdown', 'contact-form-7-honeypot' );
+				$error_msg .= '<br>4. ' . __( 'The field key will be automatically added', 'contact-form-7-honeypot' );
+				$error_msg .= '<br><br><strong>' . __( 'Current tag:', 'contact-form-7-honeypot' ) . '</strong> <code>' . esc_html( '[' . $tag->type . ( $tag->is_required() ? '*' : '' ) . ' ' . $tag->name . ']' ) . '</code>';
+				$error_msg .= '<br><strong>' . __( 'Should be:', 'contact-form-7-honeypot' ) . '</strong> <code>[acf_field* ' . esc_html( $tag->name ) . ' acf-field:field_XXXXX]</code>';
 
 				return '<div class="wpcf7-form-control-wrap ' . esc_attr( $tag->name ) . '" style="padding: 10px; border: 2px solid #dc3232; background: #fff; margin: 10px 0;">' . $error_msg . '</div>';
 			}
 
 			// Check if ACF is available
 			if ( ! function_exists( 'acf_get_field' ) ) {
-				return '<span class="wpcf7-form-control-wrap ' . esc_attr( $tag->name ) . '"><span class="wpcf7-not-valid-tip">' . esc_html__( 'Advanced Custom Fields plugin is required for this field to work.', 'cf7apps' ) . '</span></span>';
+				return '<span class="wpcf7-form-control-wrap ' . esc_attr( $tag->name ) . '"><span class="wpcf7-not-valid-tip">' . esc_html__( 'Advanced Custom Fields plugin is required for this field to work.', 'contact-form-7-honeypot' ) . '</span></span>';
 			}
 
 			$acf_field = acf_get_field( $acf_field_key );
 
 			if ( ! $acf_field ) {
-				return '<span class="wpcf7-form-control-wrap ' . esc_attr( $tag->name ) . '"><span class="wpcf7-not-valid-tip">' . esc_html__( 'ACF field not found.', 'cf7apps' ) . '</span></span>';
+				return '<span class="wpcf7-form-control-wrap ' . esc_attr( $tag->name ) . '"><span class="wpcf7-not-valid-tip">' . esc_html__( 'ACF field not found.', 'contact-form-7-honeypot' ) . '</span></span>';
 			}
 
 			// Get field value
@@ -681,26 +695,40 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 				switch ( $acf_field['type'] ) {
 					case 'cf7apps_email':
 						if ( ! is_email( $value ) ) {
-							$result->invalidate( $tag, __( 'Please enter a valid email address.', 'cf7apps' ) );
+							$result->invalidate( $tag, __( 'Please enter a valid email address.', 'contact-form-7-honeypot' ) );
 						}
 						break;
 
 					case 'cf7apps_url':
 						if ( ! filter_var( $value, FILTER_VALIDATE_URL ) ) {
-							$result->invalidate( $tag, __( 'Please enter a valid URL.', 'cf7apps' ) );
+							$result->invalidate( $tag, __( 'Please enter a valid URL.', 'contact-form-7-honeypot' ) );
 						}
 						break;
 
 					case 'cf7apps_number':
 						if ( ! is_numeric( $value ) ) {
-							$result->invalidate( $tag, __( 'Please enter a valid number.', 'cf7apps' ) );
+							$result->invalidate( $tag, __( 'Please enter a valid number.', 'contact-form-7-honeypot' ) );
 						} else {
 							$num_value = floatval( $value );
 							if ( isset( $acf_field['min'] ) && $acf_field['min'] !== '' && $num_value < floatval( $acf_field['min'] ) ) {
-								$result->invalidate( $tag, sprintf( __( 'Please enter a number greater than or equal to %s.', 'cf7apps' ), $acf_field['min'] ) );
+								$result->invalidate(
+									$tag,
+									sprintf(
+										/* translators: %s: minimum allowed number from the ACF field. */
+										__( 'Please enter a number greater than or equal to %s.', 'contact-form-7-honeypot' ),
+										$acf_field['min']
+									)
+								);
 							}
 							if ( isset( $acf_field['max'] ) && $acf_field['max'] !== '' && $num_value > floatval( $acf_field['max'] ) ) {
-								$result->invalidate( $tag, sprintf( __( 'Please enter a number less than or equal to %s.', 'cf7apps' ), $acf_field['max'] ) );
+								$result->invalidate(
+									$tag,
+									sprintf(
+										/* translators: %s: maximum allowed number from the ACF field. */
+										__( 'Please enter a number less than or equal to %s.', 'contact-form-7-honeypot' ),
+										$acf_field['max']
+									)
+								);
 							}
 						}
 						break;
@@ -708,7 +736,14 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 					case 'cf7apps_text':
 					case 'cf7apps_textarea':
 						if ( isset( $acf_field['maxlength'] ) && $acf_field['maxlength'] && strlen( $value ) > intval( $acf_field['maxlength'] ) ) {
-							$result->invalidate( $tag, sprintf( __( 'Please enter no more than %d characters.', 'cf7apps' ), $acf_field['maxlength'] ) );
+							$result->invalidate(
+								$tag,
+								sprintf(
+									/* translators: %d: maximum character count from the ACF field. */
+									__( 'Please enter no more than %d characters.', 'contact-form-7-honeypot' ),
+									$acf_field['maxlength']
+								)
+							);
 						}
 						break;
 				}
@@ -878,7 +913,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 						if (!acfField) {
 							e.preventDefault();
 							e.stopPropagation();
-							alert('<?php echo esc_js( __( 'Please select an ACF field from the dropdown before inserting the tag.', 'cf7apps' ) ); ?>');
+							alert('<?php echo esc_js( __( 'Please select an ACF field from the dropdown before inserting the tag.', 'contact-form-7-honeypot' ) ); ?>');
 							$acfFieldSelect.focus();
 							return false;
 						}
@@ -886,7 +921,7 @@ if ( ! class_exists( 'CF7Apps_ACF_Integration' ) ) {
 						if (!name) {
 							e.preventDefault();
 							e.stopPropagation();
-							alert('<?php echo esc_js( __( 'Please enter a field name before inserting the tag.', 'cf7apps' ) ); ?>');
+							alert('<?php echo esc_js( __( 'Please enter a field name before inserting the tag.', 'contact-form-7-honeypot' ) ); ?>');
 							$nameInput.focus();
 							return false;
 						}

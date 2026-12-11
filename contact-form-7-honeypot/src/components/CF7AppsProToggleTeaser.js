@@ -11,10 +11,10 @@ import CF7AppsProBadge from './CF7AppsProBadge';
  * @param {boolean} [props.collapsible] Render as accordion bar instead of toggle.
  */
 const CF7AppsProToggleTeaser = ( {
-	label = __( 'Conditional Redirection', 'cf7apps' ),
+	label = __( 'Conditional Redirection', 'contact-form-7-honeypot' ),
 	help = __(
 		'Conditional redirection will redirect users based on specific form field values or submission conditions. Upgrade to PRO to unlock this feature.',
-		'cf7apps'
+		'contact-form-7-honeypot'
 	),
 	collapsible = false,
 } ) => {
@@ -69,8 +69,8 @@ const CF7AppsProToggleTeaser = ( {
 							onClick={ () => setShowMore( ! showMore ) }
 						>
 							{ showMore
-								? __( 'Show Less', 'cf7apps' )
-								: __( 'Show More', 'cf7apps' ) }
+								? __( 'Show Less', 'contact-form-7-honeypot' )
+								: __( 'Show More', 'contact-form-7-honeypot' ) }
 						</button>
 					) }
 				</p>

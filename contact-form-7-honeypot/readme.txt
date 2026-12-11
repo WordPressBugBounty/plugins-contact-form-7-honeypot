@@ -1,14 +1,14 @@
-=== CF7 Apps – Addons for Contact Form 7 (Honeypot, Database, Redirection, Webhook, etc.) ===
+=== CF7 Apps – Addons for Contact Form 7 (Honeypot, Database, Redirection, Webhook, Conditional Fields, Multi-step etc.) ===
 Tags: anti-spam, spam protection, captcha, honeypot, cf7 database
 Requires at least: 6.7 
-Tested up to: 7.1
-Stable tag: 3.9.0
+Tested up to: 7.2
+Stable tag: 3.10.0
 Requires PHP: 7.4 
 Contributors: wpexpertsio
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Add hCaptcha, Honeypot, Redirection, and AI-powered form generation to Contact Form 7.
+CF7 Apps adds Contact Form 7 add-ons: multi-step forms, conditional fields, webhooks, spam protection, entries, redirection, payments & AI form generation
 
 == Description ==
 
@@ -35,6 +35,8 @@ Right out of the box, CF7 Apps includes:
 ✅ **ACF Integration**
 ✅ **AI Form Generator**
 ✅ **Preview Before Publishing**
+✅ **Multi-Step Forms** -**NEW**
+✅ **Conditional Fields** -**NEW**
 
 💡 **[Suggest a Feature](https://cf7apps.com/submit-idea/?utm_source=wp_org&utm_medium=readme&utm_campaign=suggest_a_feature)**
 
@@ -90,6 +92,45 @@ Generate Contact Form 7 forms in seconds with the built-in AI Form Generator by 
 This version targets users searching for an AI Contact Form 7 form generator.
 Simply enter your requirements, and the AI will generate a complete, ready-to-use form tailored to your needs, with no manual setup or coding required. Just enable the feature, provide your prompt, and your form is ready to go.
 
+🌟 **Create Multi-Step Forms in Contact Form 7**
+
+Turn long Contact Form 7 forms into organized, easy-to-complete multi-step forms without creating separate forms or writing custom code. The Multi-Step Forms app lets you divide a single Contact Form 7 form into multiple steps, making lengthy forms easier to navigate and improving the overall form-filling experience.
+
+Create multi-page WordPress forms directly inside the Contact Form 7 form editor using First Step and Add Step tags. Customize Back and Next buttons, display a visual progress bar, and configure step-level validation to guide visitors through each section of your form.
+
+Key features include:
+
+* **Multiple Form Steps:** Divide long Contact Form 7 forms into multiple sections using simple form tags.
+* **Visual Progress Bar:** Display form progress using step titles or numbered progress indicators.
+* **Custom Navigation Buttons:** Customize Back and Next button text and padding.
+* **Step-Level Validation:** Validate fields in the current step before allowing visitors to continue.
+* **Flexible Validation:** Optionally disable validation when navigating between steps.
+* **Preserved Form Data:** Retain previously entered information when users move between form steps.
+* **Automatic Error Navigation:** Redirect users to the step containing an invalid field when form submission fails.
+
+Create user-friendly multi-step contact forms, registration forms, inquiry forms, and other lengthy WordPress forms using Contact Form 7.
+
+🌟 **Add Conditional Fields and Conditional Logic to Contact Form 7**
+
+Create dynamic Contact Form 7 forms using conditional fields that show or hide form fields based on user selections and input. The Conditional Fields app adds conditional logic to Contact Form 7, allowing you to display relevant questions and form fields instead of showing every field to visitors at once.
+
+Create custom conditional rules directly inside your individual Contact Form 7 form settings. Define conditions, select operators, and choose whether matching conditions should show or hide specific fields. Multiple conditions can be combined using AND/OR logic to build more flexible and interactive WordPress forms.
+
+Key features include:
+
+* **Show or Hide Form Fields:** Display or hide specific Contact Form 7 fields based on user input and configured conditions.
+* **Custom Conditional Rules:** Create and manage named conditional rules for individual Contact Form 7 forms.
+* **Multiple Conditions:** Add multiple conditions to a single rule to control field visibility.
+* **AND/OR Condition Logic:** Show or hide fields when all conditions or any condition are satisfied.
+* **Flexible Condition Operators:** Use Is Equal To, Is Not Equal To, Contains, Does Not Contain, Is Empty, and Is Not Empty operators.
+* **Dynamic Field Visibility:** Update conditional fields instantly when visitors change their selections, without refreshing the page.
+* **Form-Level Configuration:** Manage conditional rules separately for each Contact Form 7 form.
+* **Multi-Step Form Compatibility:** Use conditional fields inside multi-step forms, including conditions based on values entered in previous steps.
+* **Smart Field Validation:** Hidden conditional fields do not prevent users from progressing through or submitting a form because of required-field validation.
+
+Build interactive contact forms, registration forms, inquiry forms, and dynamic WordPress forms with Contact Form 7 conditional logic without writing custom code.
+
+
 **NOTE:**
 The best thing is that all features work independently. You can run them alone or together based on your site’s needs.
 
@@ -128,6 +169,14 @@ With the CF7 Apps, you can do the following:
   ✔️ Send your form data to any third-party service or custom endpoint through our Webhook.
   ✔️ Display dynamic ACF field values inside your Contact Form 7 forms for personalized entries.
   ✔️ Instantly generate dynamic, ready-to-use forms with AI based on your input and requirements.
+  ✔️ Preview Contact Form 7 forms before publishing them on your WordPress website to review their appearance and layout.
+  ✔️ Create multi-step Contact Form 7 forms with multiple form steps, progress bars, customizable Back and Next buttons, and step-level validation.
+  ✔️ Build multi-page WordPress forms using Contact Form 7 without creating separate forms or writing custom code.
+  ✔️ Add conditional fields to Contact Form 7 to show or hide form fields dynamically based on user selections and input.
+  ✔️ Create custom conditional logic rules using multiple conditions and AND/OR operators to control form field visibility.
+  ✔️ Build dynamic multi-step forms with conditional fields that respond to selections made in previous form steps.
+  ✔️ Create interactive registration forms, inquiry forms, lead generation forms, and other dynamic Contact Form 7 forms using conditional logic.
+  ✔️ Manage Contact Form 7 payments, form entries, and external integrations with optional Pro addons.
 
 == Why Should You Install CF7 Apps? ==
 
@@ -233,6 +282,26 @@ No. Each addon works independently. You only activate the features you want. Tha
 = How do I export Contact Form 7 entries to CSV? =
 Navigate to the **Entries** tab in the CF7 Apps dashboard, filter submissions by form or date range if needed, and click the **Export CSV** button to download your entries instantly.
 
+**Can I create multi-step forms with Contact Form 7?**
+
+Yes. The Multi-Step Forms app lets you divide lengthy Contact Form 7 forms into multiple steps. It includes Back and Next navigation buttons, progress indicators, customizable button text, and step-level validation to make long forms easier to complete.
+
+**Does the Multi-Step Forms app support progress bars?**
+
+Yes. You can display a progress bar to help visitors understand their current position in a multi-step form. The available progress bar layouts support step titles or step numbers, with customizable colors.
+
+**Can I show or hide Contact Form 7 fields based on user input?**
+
+Yes. The Conditional Fields app lets you dynamically show or hide form fields based on user selections and configured conditions. You can create rules using supported operators such as Is Equal To, Is Not Equal To, Contains, Does Not Contain, Is Empty, and Is Not Empty.
+
+**Does Contact Form 7 conditional logic support AND and OR conditions?**
+
+Yes. You can combine multiple conditions using All Conditions (AND) or Any Condition (OR) to control when specific form fields appear or remain hidden.
+
+**Can I use Conditional Fields with Multi-Step Forms?**
+
+Yes. The Conditional Fields app works with Multi-Step Forms. You can configure conditions based on values entered in previous steps, allowing form fields to update dynamically as visitors complete the form.
+
 = What are Weekly Summary Reports? =
 Weekly Summary Reports automatically send an email overview to the administrator email address detailing total form submissions received and spam attempts blocked during the week.
 
@@ -306,8 +375,16 @@ CF7 Apps is a third-party plugin and is not officially associated with or endors
 9. Webhook Settings.
 10. Weekly Summary reports.
 11. Preview Published Forms
+12. Multistep Form Settings
+13. Conditional Fields Settings
 
 == Changelog ==
+
+= 3.10.0 - Dec 07, 2026 =
+* New - Introduced the Multi-Step Form App in CF7 Apps.
+* New - Introduced Conditional Fields in CF7 Apps.
+* Fix - Resolved three PHP 8.5 deprecation warnings in the Weekly Summary image generator.
+* Fix - Resolved an issue preventing webhooks from triggering for specific forms.
 
 = 3.9.0 - Oct 29, 2026 =
 * Added: Form Preview functionality.
@@ -524,6 +601,9 @@ Small update for W3C compliance. Thanks [Jeff](http://wordpress.org/support/topi
 * Initial release.
 
 == Upgrade Notice ==
+
+= 3.10.0 =
+Introduced Multi-Step Form and Conditional Fields. Fixed Weekly Summary PHP 8.5 warnings and webhook triggering for specific forms.
 
 = 3.9.0 =
 Preview Forms before publishing in new updates.

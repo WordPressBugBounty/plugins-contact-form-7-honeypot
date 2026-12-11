@@ -24,14 +24,14 @@ export const getPaymentGatewayActivationNoticeHtml = (
 	const activationUrl = getPaymentGatewaySettingsUrl( gatewayId );
 	const activateLabel = sprintf(
 		/* translators: %s: payment gateway name (Stripe, PayPal, Square) */
-		__( 'Activate %s in CF7 Apps', 'cf7apps' ),
+		__( 'Activate %s in CF7 Apps', 'contact-form-7-honeypot' ),
 		gatewayTitle
 	);
 
 	return sprintf(
 		__(
 			'CF7 Apps must be activated to access and use the payment gateway features. %s',
-			'cf7apps'
+			'contact-form-7-honeypot'
 		),
 		`<a class="cf7apps-payment-activation-notice-link" href="${ activationUrl }">${ activateLabel }</a>`
 	);

@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 class CF7Apps_Init_Apps {
     /**
      * Instance

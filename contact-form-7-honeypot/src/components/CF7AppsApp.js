@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { saveSettings } from '../api/api';
 import { toast } from 'react-toastify';
 import { getAppCardTheme } from '../utils/appCardTheme';
+import CF7AppsProBadge from './CF7AppsProBadge';
 
 /** Match default ToastContainer autoClose (CF7AppsToastNotification). */
 const TOGGLE_NOTICE_MS = 4000;
@@ -12,9 +13,14 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 	const [ isEnabled, setIsEnabled ] = useState( false );
 	const [ isToggleLocked, setIsToggleLocked ] = useState( false );
 	const unlockTimerRef = useRef( null );
+	const navigate = useNavigate();
 
 	const assetsBase = CF7Apps?.assetsURL || '';
 	const theme = getAppCardTheme( settings, assetsBase );
+	const isProTeaser = !!(
+		settings?.is_pro_teaser ||
+		( settings?.is_pro && ! CF7Apps?.hasPro )
+	);
 	const settingsIconUrl = assetsBase
 		? `${ assetsBase }/images/dashboard/card-settings.svg`
 		: '';
@@ -96,7 +102,7 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 
 		if ( ! saved ) {
 			setIsToggleLocked( false );
-			toast.error( __( 'Error! Something Went Wrong', 'cf7apps' ) );
+			toast.error( __( 'Error! Something Went Wrong', 'contact-form-7-honeypot' ) );
 			return;
 		}
 
@@ -104,8 +110,8 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 
 		toast.success(
 			enabling
-				? __( 'App enabled successfully.', 'cf7apps' )
-				: __( 'App disabled successfully.', 'cf7apps' ),
+				? __( 'App enabled successfully.', 'contact-form-7-honeypot' )
+				: __( 'App disabled successfully.', 'contact-form-7-honeypot' ),
 			{ autoClose: TOGGLE_NOTICE_MS }
 		);
 
@@ -114,27 +120,57 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 
 	const showSettings = settings.has_admin_settings;
 	const titleStyle = theme.titleColor ? { color: theme.titleColor } : undefined;
+	const settingsPath = `/settings/${ settings.id }`;
+
+	const openTeaserSettings = ( event ) => {
+		if ( ! isProTeaser ) {
+			return;
+		}
+
+		// Ignore clicks on the settings gear link (it already navigates).
+		if ( event?.target?.closest?.( 'a' ) ) {
+			return;
+		}
+
+		navigate( settingsPath );
+	};
 
 	const settingsControl = showSettings ? (
 		<Link
-			to={ `/settings/${ settings.id }` }
+			to={ settingsPath }
 			className="cf7apps-app-card__settings"
-			aria-label={ __( 'Settings', 'cf7apps' ) }
+			aria-label={ __( 'Settings', 'contact-form-7-honeypot' ) }
+			onClick={ ( event ) => event.stopPropagation() }
 		>
 			<SettingsIcon />
 		</Link>
 	) : null;
 
-
 	return (
 		<article
 			className={ `cf7apps-app cf7apps-app-${ settings.id }${
 				isEnabled ? ' is-enabled' : ''
-			}` }
+			}${ isProTeaser ? ' is-pro-teaser' : '' }` }
 		>
 			<div
 				className="cf7apps-app-card"
 				style={ cardStyle }
+				role={ isProTeaser ? 'button' : undefined }
+				tabIndex={ isProTeaser ? 0 : undefined }
+				onClick={ isProTeaser ? openTeaserSettings : undefined }
+				onKeyDown={
+					isProTeaser
+						? ( event ) => {
+								if (
+									event.key === 'Enter' ||
+									event.key === ' '
+								) {
+									event.preventDefault();
+									openTeaserSettings( event );
+								}
+						  }
+						: undefined
+				}
 			>
 				{ theme.decorationLayers?.length > 0 && (
 					<div
@@ -145,7 +181,7 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 							<img
 								key={ src }
 								className={
-									isEnabled
+									isEnabled || isProTeaser
 										? 'cf7apps-app-card__decor-img is-active'
 										: 'cf7apps-app-card__decor-img'
 								}
@@ -183,10 +219,11 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 									{ theme.label }
 								</span>
 							</span>
+							{ isProTeaser && <CF7AppsProBadge /> }
 							{ theme.isNew && (
 								<span className="cf7apps-app-card__new-tag">
 									<span className="cf7apps-app-card__new-tag-label">
-										{ __( 'NEW', 'cf7apps' ) }
+										{ __( 'NEW', 'contact-form-7-honeypot' ) }
 									</span>
 								</span>
 							) }
@@ -203,7 +240,7 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 										/>
 									) }
 									<span className="cf7apps-app-card__beta-tag-label">
-										{ __( 'Beta', 'cf7apps' ) }
+										{ __( 'Beta', 'contact-form-7-honeypot' ) }
 									</span>
 								</span>
 							) }
@@ -239,28 +276,42 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 							className={
 								[
 									'cf7apps-app-toggle',
-									isEnabled ? 'is-on' : '',
-									isToggleLocked ? 'is-loading' : '',
+									! isProTeaser && isEnabled ? 'is-on' : '',
+									! isProTeaser && isToggleLocked
+										? 'is-loading'
+										: '',
 								]
 									.filter( Boolean )
 									.join( ' ' )
 							}
 							role="switch"
-							aria-checked={ isEnabled }
-							aria-busy={ isToggleLocked }
-							aria-disabled={ isToggleLocked }
-							disabled={ isToggleLocked }
+							aria-checked={ isProTeaser ? false : isEnabled }
+							aria-busy={ ! isProTeaser && isToggleLocked }
+							aria-disabled={ ! isProTeaser && isToggleLocked }
+							disabled={ ! isProTeaser && isToggleLocked }
 							aria-label={
-								isToggleLocked
-									? __( 'Updating app…', 'cf7apps' )
-									: isEnabled
-										? __( 'Disable app', 'cf7apps' )
-										: __( 'Enable app', 'cf7apps' )
+								isProTeaser
+									? __(
+											'View Pro payment gateway details',
+											'contact-form-7-honeypot'
+									  )
+									: isToggleLocked
+										? __( 'Updating app…', 'contact-form-7-honeypot' )
+										: isEnabled
+											? __( 'Disable app', 'contact-form-7-honeypot' )
+											: __( 'Enable app', 'contact-form-7-honeypot' )
 							}
-							onClick={ switchApp }
+							onClick={ ( event ) => {
+								event.stopPropagation();
+								if ( isProTeaser ) {
+									navigate( settingsPath );
+									return;
+								}
+								switchApp();
+							} }
 						>
 							<span className="cf7apps-app-toggle__thumb">
-								{ isToggleLocked && (
+								{ ! isProTeaser && isToggleLocked && (
 									<span
 										className="cf7apps-app-toggle__spinner"
 										aria-hidden="true"
@@ -269,9 +320,9 @@ const CF7AppsApp = ( { settings, onShowAcfNotice } ) => {
 							</span>
 						</button>
 						<span className="cf7apps-app-card__status-label">
-							{ isEnabled
-								? __( 'Enabled', 'cf7apps' )
-								: __( 'Disabled', 'cf7apps' ) }
+							{ ! isProTeaser && isEnabled
+								? __( 'Enabled', 'contact-form-7-honeypot' )
+								: __( 'Disabled', 'contact-form-7-honeypot' ) }
 						</span>
 					</div>
 				</div>

@@ -8,6 +8,24 @@ import CF7AppsSpamCount from '../../components/CF7AppsSpamCount';
 
 const PER_PAGE = 10;
 
+/**
+ * Older API responses used post.php?page=wpcf7, which WordPress cannot load.
+ *
+ * @param {string} actionUrl Edit link from the REST API.
+ * @return {string}
+ */
+const normalizeCf7FormEditHref = ( actionUrl ) => {
+	if ( typeof actionUrl !== 'string' || ! actionUrl.length ) {
+		return actionUrl;
+	}
+
+	if ( actionUrl.includes( 'post.php' ) && actionUrl.includes( 'page=wpcf7' ) ) {
+		return actionUrl.replace( /post\.php/i, 'admin.php' );
+	}
+
+	return actionUrl;
+};
+
 const CF7AppsHoneypotForms = () => {
     const [cf7forms, setCF7Forms] = useState(false);
     const [loading, setLoading] = useState(true);
@@ -123,11 +141,11 @@ const CF7AppsHoneypotForms = () => {
                 <table width="100%">
                     <thead>
                         <tr>
-                            <th>{__('Title', 'cf7apps')}</th>
-                            <th>{__('Shortcode', 'cf7apps')}</th>
-                            <th>{__('Honeypot', 'cf7apps')}</th>
-                            <th>{__('Date & Time', 'cf7apps')}</th>
-                            <th>{__('Action', 'cf7apps')}</th>
+                            <th>{__('Title', 'contact-form-7-honeypot')}</th>
+                            <th>{__('Shortcode', 'contact-form-7-honeypot')}</th>
+                            <th>{__('Honeypot', 'contact-form-7-honeypot')}</th>
+                            <th>{__('Date & Time', 'contact-form-7-honeypot')}</th>
+                            <th>{__('Action', 'contact-form-7-honeypot')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -140,15 +158,15 @@ const CF7AppsHoneypotForms = () => {
                                         <td>{form.honeypot}</td>
                                         <td>{form.date}</td>
                                         <td>
-                                            <Button href={form.action} className="cf7apps-btn tertiary-secondary">
-                                                <EditOutlined /> {__('Edit', 'cf7apps')}
+                                            <Button href={normalizeCf7FormEditHref( form.action )} className="cf7apps-btn tertiary-secondary">
+                                                <EditOutlined /> {__('Edit', 'contact-form-7-honeypot')}
                                             </Button>
                                         </td>
                                     </tr>
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="5">{__('No forms found.', 'cf7apps')}</td>
+                                    <td colSpan="5">{__('No forms found.', 'contact-form-7-honeypot')}</td>
                                 </tr>
                             )
                         }
@@ -158,7 +176,7 @@ const CF7AppsHoneypotForms = () => {
                 <div className="cf7apps-table-nav cf7apps-nav-footer">
                     <div className="cf7apps-left">
                         <p className="cf7apps-datatable-count">
-                            {__('Showing', 'cf7apps')} <b>{paginatedForms.length}</b> {__('of', 'cf7apps')} <b>{totalForms}</b> {__('entries', 'cf7apps')}
+                            {__('Showing', 'contact-form-7-honeypot')} <b>{paginatedForms.length}</b> {__('of', 'contact-form-7-honeypot')} <b>{totalForms}</b> {__('entries', 'contact-form-7-honeypot')}
                         </p>
                     </div>
                     <div className="cf7apps-right">

@@ -15,6 +15,7 @@ import {
     getCF7Entries,
 } from '../../api/api';
 import { getTemplate } from '../../templates/CF7AppsTemplates';
+import { highlightCf7EntriesSubmenu } from '../../utils/highlightCf7EntriesSubmenu';
 
 /**
  * CF7Entries Component
@@ -48,7 +49,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
     );
 
     const formSelectOptions = useMemo( () => {
-        const options = { all: __( 'All Forms', 'cf7apps' ) };
+        const options = { all: __( 'All Forms', 'contact-form-7-honeypot' ) };
         availableForms.forEach( ( [ value, label ] ) => {
             options[ value ] = label;
         } );
@@ -94,17 +95,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
 
         fetchFormsList();
 
-        const urlParams = new URLSearchParams(window.location.search);
-
-        if ( urlParams.get('page') === 'cf7apps' && urlParams.get('tab') && urlParams.get('tab').startsWith('entries') ) {
-            const submenuItems = document.querySelectorAll('#toplevel_page_wpcf7 .wp-submenu li');
-            submenuItems.forEach(li => li.classList.remove('current'));
-            const entriesMenu = Array.from(document.querySelectorAll('#toplevel_page_wpcf7 .wp-submenu a'))
-                .find(link => link.textContent.trim() === 'Entries');
-            if (entriesMenu) {
-                entriesMenu.parentElement.classList.add('current');
-            }
-        }
+        highlightCf7EntriesSubmenu();
     }, [ view ] );
 
     const handleExportCsv = async ( entryIds = [] ) => {
@@ -122,9 +113,9 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
         setIsExporting( false );
 
         if ( exported ) {
-            toast.success( __( 'Export ready.', 'cf7apps' ) );
+            toast.success( __( 'Export ready.', 'contact-form-7-honeypot' ) );
         } else {
-            toast.error( __( 'Export failed.', 'cf7apps' ) );
+            toast.error( __( 'Export failed.', 'contact-form-7-honeypot' ) );
         }
     };
 
@@ -136,14 +127,14 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
     let handleDeleteButton = ( e, id ) => {
         e.preventDefault();
 
-        if ( ! confirm( __( 'Are you sure you want to delete this entry?', 'cf7apps' ) ) ) {
+        if ( ! confirm( __( 'Are you sure you want to delete this entry?', 'contact-form-7-honeypot' ) ) ) {
             return;
         }
 
         deleteCF7Entries( [ id ] )
             .then( ( response ) => {
                 if ( response ) {
-                    toast.success( __( 'Entry deleted successfully', 'cf7apps' ) );
+                    toast.success( __( 'Entry deleted successfully', 'contact-form-7-honeypot' ) );
 
                     const newEntries = cf7entries.filter( entry => entry.id !== id );
                     if ( ! newEntries.length ) {
@@ -152,11 +143,11 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                         setCf7entries( newEntries );
                     }
                 } else {
-                    toast.error( __( 'Failed to delete entry', 'cf7apps' ) );
+                    toast.error( __( 'Failed to delete entry', 'contact-form-7-honeypot' ) );
                 }
             } )
             .catch( ( error ) => {
-                toast.error( __( 'An error occurred while deleting the entry', 'cf7apps' ) );
+                toast.error( __( 'An error occurred while deleting the entry', 'contact-form-7-honeypot' ) );
             } );
     }
 
@@ -169,7 +160,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
 
     let handleBulkAction = ( action, entries ) => {
         if ( 'null' === action ) {
-            toast.error( __( 'Please select an action', 'cf7apps' ) );
+            toast.error( __( 'Please select an action', 'contact-form-7-honeypot' ) );
             return;
         }
 
@@ -181,14 +172,14 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
         }
 
         if ( 'delete' === action ) {
-            if ( ! confirm( __( 'Are you sure you want to delete the selected entries?', 'cf7apps' ) ) ) {
+            if ( ! confirm( __( 'Are you sure you want to delete the selected entries?', 'contact-form-7-honeypot' ) ) ) {
                 return;
             }
 
             deleteCF7Entries( entries )
                 .then( ( response ) => {
                     if ( response ) {
-                        toast.success( __( 'Entries deleted successfully', 'cf7apps' ) );
+                        toast.success( __( 'Entries deleted successfully', 'contact-form-7-honeypot' ) );
 
                         const newEntries = cf7entries.filter( entry => ! entries.includes( entry.id ) );
                         if ( ! newEntries.length ) {
@@ -198,11 +189,11 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                         }
 
                     } else {
-                        toast.error( __( 'Failed to delete entries', 'cf7apps' ) );
+                        toast.error( __( 'Failed to delete entries', 'contact-form-7-honeypot' ) );
                     }
                 } )
                 .catch( ( error ) => {
-                    toast.error( __( 'An error occurred while deleting entries', 'cf7apps' ) );
+                    toast.error( __( 'An error occurred while deleting entries', 'contact-form-7-honeypot' ) );
                 } );
         }
 
@@ -354,7 +345,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                         if ( ! EntriesProPanel ) {
                             return null;
                         }
-                        const formSelectOptions = { all: __( 'All Forms', 'cf7apps' ) };
+                        const formSelectOptions = { all: __( 'All Forms', 'contact-form-7-honeypot' ) };
                         Object.entries( forms ).filter( ( [ key ] ) => key !== '0' ).forEach( ( [ value, label ] ) => {
                             formSelectOptions[ value ] = label;
                         } );
@@ -370,7 +361,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                     {
                         view !== 'settings' &&
                         showDetails && entryData && (
-                            <CF7AppsPopup title={ __( 'Email Details', 'cf7apps' ) } onClose={ () => setShowDetails( false ) }>
+                            <CF7AppsPopup title={ __( 'Email Details', 'contact-form-7-honeypot' ) } onClose={ () => setShowDetails( false ) }>
                                 <p className={ 'cf7apps-entry-date' }>
                                     <CalendarMonthOutlined style={ { marginBottom: '-2px', marinRight: '5px', } } fontSize={ '14px' } />
                                     { entryData.date_time }
@@ -380,8 +371,8 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                     <table width={ '100%' }>
                                         <thead>
                                         <tr>
-                                            <th style={ { textAlign: 'left' } }>{ __( 'Fields', 'cf7apps' ) }</th>
-                                            <th style={ { textAlign: 'left' } }>{ __( 'Values', 'cf7apps' ) }</th>
+                                            <th style={ { textAlign: 'left' } }>{ __( 'Fields', 'contact-form-7-honeypot' ) }</th>
+                                            <th style={ { textAlign: 'left' } }>{ __( 'Values', 'contact-form-7-honeypot' ) }</th>
                                         </tr>
                                         </thead>
 
@@ -398,7 +389,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                                 } )
                                             ) : (
                                                 <tr>
-                                                    <td colSpan={ '2' }>{ __( 'No data found.', 'cf7apps' ) }</td>
+                                                    <td colSpan={ '2' }>{ __( 'No data found.', 'contact-form-7-honeypot' ) }</td>
                                                 </tr>
                                             )
                                         }
@@ -423,8 +414,8 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                 onChange={ ( e ) => setBulkAction( e.target.value ) }
                                 options={ {
                                     'null'   : __( 'Bulk Actions' ),
-                                    'export_csv' : __( 'Export CSV', 'cf7apps' ),
-                                    'delete' : __( 'Delete', 'cf7apps' ),
+                                    'export_csv' : __( 'Export CSV', 'contact-form-7-honeypot' ),
+                                    'delete' : __( 'Delete', 'contact-form-7-honeypot' ),
                                 } }
                             />
                             </div>
@@ -434,7 +425,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                 onClick={ () => {
                                     const selectedEntries = document.querySelectorAll( '.cf7apps-entry-checkbox:checked' );
                                     if ( selectedEntries.length === 0 ) {
-                                        toast.error( __( 'Please select at least one entry', 'cf7apps' ) );
+                                        toast.error( __( 'Please select at least one entry', 'contact-form-7-honeypot' ) );
                                         return;
                                     }
 
@@ -447,7 +438,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                     handleBulkAction( action, entries );
                                     setBulkAction( 'null' );
                                 } }
-                            >{ __( 'Apply', 'cf7apps' ) }</Button>
+                            >{ __( 'Apply', 'contact-form-7-honeypot' ) }</Button>
 
                         </div>
 
@@ -465,7 +456,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                             <div className="cf7apps-entries-toolbar__field">
                             <CF7AppsTextField
                                 className={ 'cf7apps-filter-text-field' }
-                                placeholder={ __( 'Search', 'cf7apps' ) }
+                                placeholder={ __( 'Search', 'contact-form-7-honeypot' ) }
                                 variant="app"
                                 onChange={ ( e ) => handleSearchFrom( 'text', e.target.value ) }
                             />
@@ -476,7 +467,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                 selectedDate={ selectedDate }
                                 selection={ [ dateRange ] }
                                 onSelect={ handleDateRangeSelect }
-                                placeHolder={ __( 'Select Date Range', 'cf7apps' ) }
+                                placeHolder={ __( 'Select Date Range', 'contact-form-7-honeypot' ) }
                             />
                             </div>
 
@@ -486,8 +477,8 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                 disabled={ isExporting }
                             >
                                 { isExporting
-                                    ? __( 'Exporting...', 'cf7apps' )
-                                    : __( 'Export CSV', 'cf7apps' ) }
+                                    ? __( 'Exporting...', 'contact-form-7-honeypot' )
+                                    : __( 'Export CSV', 'contact-form-7-honeypot' ) }
                             </Button>
 
                             <Button
@@ -508,7 +499,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                         } );
                                 } }
                                 className={ 'cf7apps-btn tertiary-secondary cf7apps-entries-toolbar__clear' }
-                            >{ __( 'Clear Filter', 'cf7apps' ) }</Button>
+                            >{ __( 'Clear Filter', 'contact-form-7-honeypot' ) }</Button>
 
 
                         </div>
@@ -524,10 +515,10 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                     onChange={ checkAllEntries }
                                 />
                             </th>
-                            <th>{ __( 'Form Name', 'cf7apps' ) }</th>
-                            <th>{ __( 'Email', 'cf7apps' ) }</th>
-                            <th>{ __( 'Date & Time', 'cf7apps' ) }</th>
-                            <th>{ __( 'Action', 'cf7apps' ) }</th>
+                            <th>{ __( 'Form Name', 'contact-form-7-honeypot' ) }</th>
+                            <th>{ __( 'Email', 'contact-form-7-honeypot' ) }</th>
+                            <th>{ __( 'Date & Time', 'contact-form-7-honeypot' ) }</th>
+                            <th>{ __( 'Action', 'contact-form-7-honeypot' ) }</th>
                         </tr>
                         </thead>
 
@@ -551,14 +542,14 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                                             className="cf7apps-entries-row-action cf7apps-entries-row-action--view"
                                                             onClick={ e => handleViewButton( e, entry ) }
                                                         >
-                                                            { __( 'View', 'cf7apps' ) }
+                                                            { __( 'View', 'contact-form-7-honeypot' ) }
                                                         </button>
                                                         <button
                                                             type="button"
                                                             className="cf7apps-entries-row-action cf7apps-entries-row-action--delete"
                                                             onClick={ e => handleDeleteButton( e, entry.id ) }
                                                         >
-                                                            { __( 'Delete', 'cf7apps' ) }
+                                                            { __( 'Delete', 'contact-form-7-honeypot' ) }
                                                         </button>
                                                     </div>
                                                 </td>
@@ -568,7 +559,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
                                 </>
                             ) : (
                                 <tr>
-                                    <td colSpan={ 5 }>{ __( 'No records found.', 'cf7apps' ) }</td>
+                                    <td colSpan={ 5 }>{ __( 'No records found.', 'contact-form-7-honeypot' ) }</td>
                                 </tr>
                             )
                         }
@@ -579,7 +570,7 @@ const Cf7EntriesCore = ( { view = 'combined' } ) => {
 
                         <div className="cf7apps-left">
                             <p className="cf7apps-datatable-count">
-                                { __( 'Showing', 'cf7apps' ) } <b>{ cf7entries ? cf7entries.length : 0 }</b> { __( 'of', 'cf7apps' ) } <b>{ totalEntries }</b> { __( 'entries', 'cf7apps' ) }
+                                { __( 'Showing', 'contact-form-7-honeypot' ) } <b>{ cf7entries ? cf7entries.length : 0 }</b> { __( 'of', 'contact-form-7-honeypot' ) } <b>{ totalEntries }</b> { __( 'entries', 'contact-form-7-honeypot' ) }
                             </p>
                         </div>
                         <div className="cf7apps-right">

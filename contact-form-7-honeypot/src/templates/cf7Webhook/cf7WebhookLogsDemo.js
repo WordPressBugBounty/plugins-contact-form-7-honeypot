@@ -59,13 +59,13 @@ const Cf7WebhookLogsDemo = () => (
 							className="cf7apps-form-input cf7apps-bulk-action-select-field"
 							disabled
 							defaultValue="null"
-							aria-label={ __( 'Bulk Actions', 'cf7apps' ) }
+							aria-label={ __( 'Bulk Actions', 'contact-form-7-honeypot' ) }
 						>
-							<option value="null">{ __( 'Bulk Actions', 'cf7apps' ) }</option>
+							<option value="null">{ __( 'Bulk Actions', 'contact-form-7-honeypot' ) }</option>
 						</select>
 					</div>
 					<Button className="cf7apps-btn tertiary-primary cf7apps-entries-toolbar__apply" disabled>
-						{ __( 'Apply', 'cf7apps' ) }
+						{ __( 'Apply', 'contact-form-7-honeypot' ) }
 					</Button>
 				</div>
 
@@ -75,16 +75,16 @@ const Cf7WebhookLogsDemo = () => (
 							className="cf7apps-form-input cf7apps-filter-select-field"
 							disabled
 							defaultValue="0"
-							aria-label={ __( 'All Forms', 'cf7apps' ) }
+							aria-label={ __( 'All Forms', 'contact-form-7-honeypot' ) }
 						>
-							<option value="0">{ __( 'All Forms', 'cf7apps' ) }</option>
+							<option value="0">{ __( 'All Forms', 'contact-form-7-honeypot' ) }</option>
 						</select>
 					</div>
 					<div className="cf7apps-entries-toolbar__field">
 						<input
 							type="text"
 							className="cf7apps-form-input cf7apps-filter-text-field cf7apps-app-select-field"
-							placeholder={ __( 'Search', 'cf7apps' ) }
+							placeholder={ __( 'Search', 'contact-form-7-honeypot' ) }
 							disabled
 						/>
 					</div>
@@ -92,12 +92,12 @@ const Cf7WebhookLogsDemo = () => (
 						<input
 							type="text"
 							className="cf7apps-form-input cf7apps-app-select-field"
-							placeholder={ __( 'Select Date Range', 'cf7apps' ) }
+							placeholder={ __( 'Select Date Range', 'contact-form-7-honeypot' ) }
 							disabled
 						/>
 					</div>
 					<Button className="cf7apps-btn tertiary-secondary cf7apps-entries-toolbar__clear" disabled>
-						{ __( 'Clear Filter', 'cf7apps' ) }
+						{ __( 'Clear Filter', 'contact-form-7-honeypot' ) }
 					</Button>
 				</div>
 			</div>
@@ -109,12 +109,12 @@ const Cf7WebhookLogsDemo = () => (
 							<th>
 								<input type="checkbox" disabled />
 							</th>
-							<th>{ __( 'Form Name', 'cf7apps' ) }</th>
-							<th>{ __( 'Date & Time', 'cf7apps' ) }</th>
-							<th>{ __( 'Status', 'cf7apps' ) }</th>
-							<th>{ __( 'Method', 'cf7apps' ) }</th>
-							<th>{ __( 'Response', 'cf7apps' ) }</th>
-							<th>{ __( 'Action', 'cf7apps' ) }</th>
+							<th>{ __( 'Form Name', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Date & Time', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Status', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Method', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Response', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Action', 'contact-form-7-honeypot' ) }</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -134,8 +134,8 @@ const Cf7WebhookLogsDemo = () => (
 										}
 									>
 										{ row.status === 'success'
-											? __( 'Success', 'cf7apps' )
-											: __( 'Failed', 'cf7apps' ) }
+											? __( 'Success', 'contact-form-7-honeypot' )
+											: __( 'Failed', 'contact-form-7-honeypot' ) }
 									</span>
 								</td>
 								<td>
@@ -151,7 +151,7 @@ const Cf7WebhookLogsDemo = () => (
 											tabIndex={ -1 }
 										>
 											<VisibilityOutlinedIcon fontSize="inherit" />
-											{ __( 'View', 'cf7apps' ) }
+											{ __( 'View', 'contact-form-7-honeypot' ) }
 										</button>
 										<button
 											type="button"
@@ -160,7 +160,7 @@ const Cf7WebhookLogsDemo = () => (
 											tabIndex={ -1 }
 										>
 											<ReplayOutlinedIcon fontSize="inherit" />
-											{ __( 'Retry', 'cf7apps' ) }
+											{ __( 'Retry', 'contact-form-7-honeypot' ) }
 										</button>
 									</div>
 								</td>
@@ -172,7 +172,7 @@ const Cf7WebhookLogsDemo = () => (
 
 			<div className="cf7apps-webhook-logs-footer">
 				<span className="cf7apps-webhook-logs-count">
-					{ __( 'Showing 1–5 of 24 entries', 'cf7apps' ) }
+					{ __( 'Showing 1–5 of 24 entries', 'contact-form-7-honeypot' ) }
 				</span>
 				<div className="cf7apps-entries-pagination">
 					<Button className="cf7apps-btn tertiary-secondary" disabled>

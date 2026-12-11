@@ -3,10 +3,14 @@ import CF7AppsHelpText from "./CF7AppsHelpText";
 const CF7AppsSelectField = ({ label, selected, description, onChange, className = '', options, name, disabled, variant }) => {
     const isAppShell = variant === 'app';
     const optionKeys = Object.keys(options || {});
-    const selectValue =
-        selected !== undefined && selected !== null && String(selected) !== ''
-            ? String(selected)
-            : (optionKeys[0] ?? '');
+    let selectValue = '';
+    if ( selected !== undefined && selected !== null && String( selected ) !== '' ) {
+        selectValue = String( selected );
+    } else if ( selected === '' || selected === null ) {
+        selectValue = optionKeys.includes( '' ) ? '' : ( optionKeys[ 0 ] ?? '' );
+    } else {
+        selectValue = optionKeys[ 0 ] ?? '';
+    }
     // if caller includes 'inline-select' in className we render the wrapper inline so multiple selects
     // can appear on the same row. This keeps the change local and opt-in from PHP settings by
     // adding 'inline-select' to the field's class value.

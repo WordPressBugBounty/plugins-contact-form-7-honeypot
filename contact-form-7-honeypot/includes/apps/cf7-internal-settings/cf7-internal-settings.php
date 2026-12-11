@@ -5,6 +5,9 @@
  * @since 3.2.0
  * @package CF7Apps
  */
+
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
     /**
      * CF7Apps Internal Settings Apps Class
@@ -33,17 +36,7 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
             add_filter( 'wpcf7_skip_mail', array( $this, 'maybe_skip_mail_on_preview' ), 10, 2 );
             add_action( 'wpcf7_before_send_mail', array( $this, 'maybe_abort_preview_submission' ), 1, 3 );
 
-            if ( isset( $_GET['page'] ) ) {
-                // Run on existing form edit screen (page=wpcf7&post=ID)
-                if ( 'wpcf7' === $_GET['page'] && isset( $_GET['post'] ) ) {
-                    $this->run();
-                }
-
-                // Also run on "Add New" form screen (page=wpcf7-new, no post ID yet)
-                if ( 'wpcf7-new' === $_GET['page'] ) {
-                    $this->run();
-                }
-            }
+            $this->run();
         }
 
         /**
@@ -99,22 +92,11 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
          * @param string $hook The current admin page hook.
          */
         public function admin_enqueue_scripts( $hook ) {
-            // Form editor screens only (CF7 6.2+ uses wpcf7-dashboard_* screen ids).
-            $is_cf7_edit_screen = in_array(
-                (string) $hook,
-                array(
-                    'toplevel_page_wpcf7', // CF7 < 6.2 forms list / edit
-                    'contact_page_wpcf7',
-                    'contact_page_wpcf7-new',
-                    'wpcf7-dashboard_page_wpcf7',
-                    'wpcf7-dashboard_page_wpcf7-new',
-                ),
-                true
-            );
+            if ( ! $this->is_cf7_form_editor_admin_screen( $hook ) ) {
+                return;
+            }
 
-            if ( $is_cf7_edit_screen ) {
-
-                $form_id  = isset( $_GET['post'] ) ? intval( $_GET['post'] ) : 0;
+            $form_id  = isset( $_GET['post'] ) ? intval( $_GET['post'] ) : 0;
                 $internal_settings_enabled = cf7apps_has_enabled_internal_settings_app();
                 $options                 = get_option( 'cf7apps_settings' );
                 $redirection_app_enabled = false;
@@ -165,14 +147,14 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
                         'previewBaseUrl'                 => home_url( '/' ),
                         'previewNonce'                   => wp_create_nonce( 'cf7apps_preview_form' ),
                         'i18n'                           => array(
-                            'previewButton' => __( 'Preview Form', 'cf7apps' ),
-                            'previewTitle'  => __( 'Form Preview', 'cf7apps' ),
-                            'previewNote'   => __( 'powered by CF7 Apps', 'cf7apps' ),
-                            'saveNotice'    => __( 'New changes will appear in preview after saving the form.', 'cf7apps' ),
-                            'loading'       => __( 'Loading preview...', 'cf7apps' ),
-                            'close'         => __( 'Close preview', 'cf7apps' ),
-                            'missingForm'   => __( 'Save the form first to preview it.', 'cf7apps' ),
-                            'error'         => __( 'Preview could not be loaded.', 'cf7apps' ),
+                            'previewButton' => __( 'Preview Form', 'contact-form-7-honeypot' ),
+                            'previewTitle'  => __( 'Form Preview', 'contact-form-7-honeypot' ),
+                            'previewNote'   => __( 'powered by CF7 Apps', 'contact-form-7-honeypot' ),
+                            'saveNotice'    => __( 'New changes will appear in preview after saving the form.', 'contact-form-7-honeypot' ),
+                            'loading'       => __( 'Loading preview...', 'contact-form-7-honeypot' ),
+                            'close'         => __( 'Close preview', 'contact-form-7-honeypot' ),
+                            'missingForm'   => __( 'Save the form first to preview it.', 'contact-form-7-honeypot' ),
+                            'error'         => __( 'Preview could not be loaded.', 'contact-form-7-honeypot' ),
                         ),
                     )
                 );
@@ -207,7 +189,7 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
 
                     wp_set_script_translations(
                         'cf7apps-internal-settings-app',
-                        'cf7apps',
+                        'contact-form-7-honeypot',
                         CF7APPS_PLUGIN_DIR . '/languages'
                     );
 
@@ -221,7 +203,7 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
                             'restURL'   => rest_url(),
                             'nonce'     => wp_create_nonce( 'wp_rest' ),
                             'formID'    => $form_id,
-                            'appIndexURL' => admin_url( 'admin.php?page=cf7apps' ),
+                            'appIndexURL' => cf7apps_get_admin_page_url(),
                             'formEditorAssetsURL' => $dir_url . 'assets/images/form-editor/',
                             'formPromoAssetsURL'  => $dir_url . 'assets/images/form-promo/',
                             'postSmtpIconUrl'     => CF7APPS_PLUGIN_DIR_URL . '/assets/images/dashboard/recommended/post-smtp.gif',
@@ -242,7 +224,81 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
                      */
                     do_action( 'cf7apps_admin_assets_enqueued' );
                 }
+        }
+
+        /**
+         * Whether the current admin screen is the CF7 form editor (not the forms list).
+         *
+         * @since 3.9.1
+         *
+         * @param string $hook Admin screen hook suffix.
+         * @return bool
+         */
+        private function is_cf7_form_editor_admin_screen( $hook ) {
+            $cf7_editor_hooks = array(
+                'toplevel_page_wpcf7',
+                'toplevel_page_wpcf7-dashboard',
+                'contact_page_wpcf7',
+                'contact_page_wpcf7-new',
+                'wpcf7-dashboard_page_wpcf7',
+                'wpcf7-dashboard_page_wpcf7-new',
+            );
+
+            $is_cf7_editor_hook = in_array( (string) $hook, $cf7_editor_hooks, true );
+
+            $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+            if ( $screen && is_string( $screen->id ) ) {
+                if (
+                    false !== strpos( $screen->id, 'wpcf7' )
+                    && false === strpos( $screen->id, 'integration' )
+                ) {
+                    $is_cf7_editor_hook = true;
+                }
             }
+
+            if ( ! $is_cf7_editor_hook ) {
+                return false;
+            }
+
+            if ( isset( $_GET['page'] ) ) {
+                $page = sanitize_text_field( wp_unslash( $_GET['page'] ) );
+
+                if ( 'wpcf7-new' === $page ) {
+                    return true;
+                }
+
+                if ( 'wpcf7' === $page ) {
+                    if ( isset( $_GET['post'] ) && absint( wp_unslash( $_GET['post'] ) ) > 0 ) {
+                        return true;
+                    }
+
+                    if ( function_exists( 'wpcf7_get_current_contact_form' ) ) {
+                        $contact_form = wpcf7_get_current_contact_form();
+                        if ( $contact_form && ! $contact_form->initial() ) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+            }
+
+            if ( false !== strpos( (string) $hook, 'wpcf7-new' ) ) {
+                return true;
+            }
+
+            if ( isset( $_GET['post'] ) && absint( wp_unslash( $_GET['post'] ) ) > 0 ) {
+                return true;
+            }
+
+            if ( function_exists( 'wpcf7_get_current_contact_form' ) ) {
+                $contact_form = wpcf7_get_current_contact_form();
+                if ( $contact_form && ! $contact_form->initial() ) {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /**
@@ -257,7 +313,7 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
             if ( ! current_user_can( 'wpcf7_edit_contact_forms' ) ) {
                 wp_send_json_error(
                     array(
-                        'message' => __( 'Permission denied.', 'cf7apps' ),
+                        'message' => __( 'Permission denied.', 'contact-form-7-honeypot' ),
                     ),
                     403
                 );
@@ -268,7 +324,7 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
             if ( ! $form_id ) {
                 wp_send_json_error(
                     array(
-                        'message' => __( 'Save the form first to preview it.', 'cf7apps' ),
+                        'message' => __( 'Save the form first to preview it.', 'contact-form-7-honeypot' ),
                     ),
                     400
                 );
@@ -279,7 +335,7 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
             if ( ! $contact_form ) {
                 wp_send_json_error(
                     array(
-                        'message' => __( 'Form not found.', 'cf7apps' ),
+                        'message' => __( 'Form not found.', 'contact-form-7-honeypot' ),
                     ),
                     404
                 );
@@ -308,14 +364,14 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
 
             if ( ! is_user_logged_in() || ! current_user_can( 'wpcf7_edit_contact_forms' ) ) {
                 status_header( 403 );
-                wp_die( esc_html__( 'You are not allowed to preview this form.', 'cf7apps' ) );
+                wp_die( esc_html__( 'You are not allowed to preview this form.', 'contact-form-7-honeypot' ) );
             }
 
             $contact_form = WPCF7_ContactForm::get_instance( $form_id );
 
             if ( ! $contact_form ) {
                 status_header( 404 );
-                wp_die( esc_html__( 'Form not found.', 'cf7apps' ) );
+                wp_die( esc_html__( 'Form not found.', 'contact-form-7-honeypot' ) );
             }
 
             if ( function_exists( 'wpcf7_enqueue_scripts' ) ) {
@@ -393,7 +449,7 @@ if ( ! class_exists( 'CF7Apps_Internal_Settings_Apps' ) ) :
             <body <?php body_class( 'cf7apps-form-preview-page' ); ?>>
                 <div class="cf7apps-form-preview-page__wrap">
                     <div class="cf7apps-form-preview-notice" role="status">
-                        <?php echo esc_html__( 'Preview only - this form cannot be submitted. Sample data is shown for layout.', 'cf7apps' ); ?>
+                        <?php echo esc_html__( 'Preview only - this form cannot be submitted. Sample data is shown for layout.', 'contact-form-7-honeypot' ); ?>
                     </div>
                     <?php echo do_shortcode( sprintf( '[contact-form-7 id="%d"]', $form_id ) ); ?>
                 </div>

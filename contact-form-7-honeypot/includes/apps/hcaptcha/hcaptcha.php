@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 class CF7Apps_hCaptcha_App extends CF7Apps_App {
 
     /**
@@ -23,123 +25,123 @@ class CF7Apps_hCaptcha_App extends CF7Apps_App {
      */
     public function __construct() {
         $this->languages = array(
-            'en'          => __( 'English', 'cf7apps' ),
-            'af'        => __( 'Afrikaans', 'cf7apps' ),
-            'sq'        => __( 'Albanian', 'cf7apps' ),
-            'am'        => __( 'Amharic', 'cf7apps' ),
-            'ar'        => __( 'Arabic', 'cf7apps' ),
-            'hy'        => __( 'Armenian', 'cf7apps' ),
-            'az'        => __( 'Azerbaijani', 'cf7apps' ),
-            'eu'        => __( 'Basque', 'cf7apps' ),
-            'be'        => __( 'Belarusian', 'cf7apps' ),
-            'bn'        => __( 'Bengali', 'cf7apps' ),
-            'bg'        => __( 'Bulgarian', 'cf7apps' ),
-            'bs'        => __( 'Bosnian', 'cf7apps' ),
-            'my'        => __( 'Burmese', 'cf7apps' ),
-            'ca'        => __( 'Catalan', 'cf7apps' ),
-            'ceb'       => __( 'Cebuano', 'cf7apps' ),
-            'zh'        => __( 'Chinese', 'cf7apps' ),
-            'zh-CN'     => __( 'Chinese Simplified', 'cf7apps' ),
-            'zh-TW'     => __( 'Chinese Traditional', 'cf7apps' ),
-            'co'        => __( 'Corsican', 'cf7apps' ),
-            'hr'        => __( 'Croatian', 'cf7apps' ),
-            'cs'        => __( 'Czech', 'cf7apps' ),
-            'da'        => __( 'Danish', 'cf7apps' ),
-            'nl'        => __( 'Dutch', 'cf7apps' ),
-            'eo'        => __( 'Esperanto', 'cf7apps' ),
-            'et'        => __( 'Estonian', 'cf7apps' ),
-            'fa'        => __( 'Farsi/ Persian', 'cf7apps' ),
-            'fi'        => __( 'Finnish', 'cf7apps' ),
-            'fr'        => __( 'French', 'cf7apps' ),
-            'fy'        => __( 'Frisian', 'cf7apps' ),
-            'gd'        => __( 'Gaelic', 'cf7apps' ),
-            'gl'        => __( 'Galacian', 'cf7apps' ),
-            'ka'        => __( 'Georgian', 'cf7apps' ),
-            'de'        => __( 'German', 'cf7apps' ),
-            'el'        => __( 'Greek', 'cf7apps' ),
-            'gu'        => __( 'Gujurati', 'cf7apps' ),
-            'ht'        => __( 'Haitian', 'cf7apps' ),
-            'ha'        => __( 'Hausa', 'cf7apps' ),
-            'haw'       => __( 'Hawaiian', 'cf7apps' ),
-            'he'        => __( 'Hebrew', 'cf7apps' ),
-            'hi'        => __( 'Hindi', 'cf7apps' ),
-            'hmn'       => __( 'Hmong', 'cf7apps' ),
-            'hu'        => __( 'Hungarian', 'cf7apps' ),
-            'is'        => __( 'Icelandic', 'cf7apps' ),
-            'ig'        => __( 'Igbo', 'cf7apps' ),
-            'id'        => __( 'Indonesian', 'cf7apps' ),
-            'ga'        => __( 'Irish', 'cf7apps' ),
-            'it'        => __( 'Italian', 'cf7apps' ),
-            'ja'        => __( 'Japanese', 'cf7apps' ),
-            'jw'        => __( 'Javanese', 'cf7apps' ),
-            'kn'        => __( 'Kannada', 'cf7apps' ),
-            'kk'        => __( 'Kazakh', 'cf7apps' ),
-            'km'        => __( 'Khmer', 'cf7apps' ),
-            'rw'        => __( 'Kinyarwanda', 'cf7apps' ),
-            'ky'        => __( 'Kirghiz', 'cf7apps' ),
-            'ko'        => __( 'Korean', 'cf7apps' ),
-            'ku'        => __( 'Kurdish', 'cf7apps' ),
-            'lo'        => __( 'Lao', 'cf7apps' ),
-            'la'        => __( 'Latin', 'cf7apps' ),
-            'lv'        => __( 'Latvian', 'cf7apps' ),
-            'lt'        => __( 'Lithuanian', 'cf7apps' ),
-            'lb'        => __( 'Luxembourgish', 'cf7apps' ),
-            'mk'        => __( 'Macedonian', 'cf7apps' ),
-            'mg'        => __( 'Malagasy', 'cf7apps' ),
-            'ms'        => __( 'Malay', 'cf7apps' ),
-            'ml'        => __( 'Malayalam', 'cf7apps' ),
-            'mt'        => __( 'Maltese', 'cf7apps' ),
-            'mi'        => __( 'Maori', 'cf7apps' ),
-            'mr'        => __( 'Marathi', 'cf7apps' ),
-            'mn'        => __( 'Mongolian', 'cf7apps' ),
-            'me'        => __( 'Montenegrin (as Bosnian)', 'cf7apps' ),
-            'ne'        => __( 'Nepali', 'cf7apps' ),
-            'no'        => __( 'Norwegian', 'cf7apps' ),
-            'ny'        => __( 'Nyanja', 'cf7apps' ),
-            'or'        => __( 'Oriya', 'cf7apps' ),
-            'pl'        => __( 'Polish', 'cf7apps' ),
-            'pt'        => __( 'Portuguese', 'cf7apps' ),
-            'ps'        => __( 'Pashto', 'cf7apps' ),
-            'pa'        => __( 'Punjabi', 'cf7apps' ),
-            'ro'        => __( 'Romanian', 'cf7apps' ),
-            'ru'        => __( 'Russian', 'cf7apps' ),
-            'sm'        => __( 'Samoan', 'cf7apps' ),
-            'sn'        => __( 'Shona', 'cf7apps' ),
-            'sd'        => __( 'Sindhi', 'cf7apps' ),
-            'si'        => __( 'Sinhalese', 'cf7apps' ),
-            'sr'        => __( 'Serbian', 'cf7apps' ),
-            'sk'        => __( 'Slovak', 'cf7apps' ),
-            'sl'        => __( 'Slovenian', 'cf7apps' ),
-            'so'        => __( 'Somali', 'cf7apps' ),
-            'st'        => __( 'Southern Sotho', 'cf7apps' ),
-            'es'        => __( 'Spanish', 'cf7apps' ),
-            'su'        => __( 'Sundanese', 'cf7apps' ),
-            'sw'        => __( 'Swahili', 'cf7apps' ),
-            'sv'        => __( 'Swedish', 'cf7apps' ),
-            'tl'        => __( 'Tagalog', 'cf7apps' ),
-            'tg'        => __( 'Tajik', 'cf7apps' ),
-            'ta'        => __( 'Tamil', 'cf7apps' ),
-            'tt'        => __( 'Tatar', 'cf7apps' ),
-            'te'        => __( 'Teluga', 'cf7apps' ),
-            'th'        => __( 'Thai', 'cf7apps' ),
-            'tr'        => __( 'Turkish', 'cf7apps' ),
-            'tk'        => __( 'Turkmen', 'cf7apps' ),
-            'ug'        => __( 'Uyghur', 'cf7apps' ),
-            'uk'        => __( 'Ukrainian', 'cf7apps' ),
-            'ur'        => __( 'Urdu', 'cf7apps' ),
-            'uz'        => __( 'Uzbek', 'cf7apps' ),
-            'vi'        => __( 'Vietnamese', 'cf7apps' ),
-            'cy'        => __( 'Welsh', 'cf7apps' ),
-            'xh'        => __( 'Xhosa', 'cf7apps' ),
-            'yi'        => __( 'Yiddish', 'cf7apps' ),
-            'yo'        => __( 'Yoruba', 'cf7apps' ),
-            'zu'        => __( 'Zulu', 'cf7apps' )
+            'en'          => __( 'English', 'contact-form-7-honeypot' ),
+            'af'        => __( 'Afrikaans', 'contact-form-7-honeypot' ),
+            'sq'        => __( 'Albanian', 'contact-form-7-honeypot' ),
+            'am'        => __( 'Amharic', 'contact-form-7-honeypot' ),
+            'ar'        => __( 'Arabic', 'contact-form-7-honeypot' ),
+            'hy'        => __( 'Armenian', 'contact-form-7-honeypot' ),
+            'az'        => __( 'Azerbaijani', 'contact-form-7-honeypot' ),
+            'eu'        => __( 'Basque', 'contact-form-7-honeypot' ),
+            'be'        => __( 'Belarusian', 'contact-form-7-honeypot' ),
+            'bn'        => __( 'Bengali', 'contact-form-7-honeypot' ),
+            'bg'        => __( 'Bulgarian', 'contact-form-7-honeypot' ),
+            'bs'        => __( 'Bosnian', 'contact-form-7-honeypot' ),
+            'my'        => __( 'Burmese', 'contact-form-7-honeypot' ),
+            'ca'        => __( 'Catalan', 'contact-form-7-honeypot' ),
+            'ceb'       => __( 'Cebuano', 'contact-form-7-honeypot' ),
+            'zh'        => __( 'Chinese', 'contact-form-7-honeypot' ),
+            'zh-CN'     => __( 'Chinese Simplified', 'contact-form-7-honeypot' ),
+            'zh-TW'     => __( 'Chinese Traditional', 'contact-form-7-honeypot' ),
+            'co'        => __( 'Corsican', 'contact-form-7-honeypot' ),
+            'hr'        => __( 'Croatian', 'contact-form-7-honeypot' ),
+            'cs'        => __( 'Czech', 'contact-form-7-honeypot' ),
+            'da'        => __( 'Danish', 'contact-form-7-honeypot' ),
+            'nl'        => __( 'Dutch', 'contact-form-7-honeypot' ),
+            'eo'        => __( 'Esperanto', 'contact-form-7-honeypot' ),
+            'et'        => __( 'Estonian', 'contact-form-7-honeypot' ),
+            'fa'        => __( 'Farsi/ Persian', 'contact-form-7-honeypot' ),
+            'fi'        => __( 'Finnish', 'contact-form-7-honeypot' ),
+            'fr'        => __( 'French', 'contact-form-7-honeypot' ),
+            'fy'        => __( 'Frisian', 'contact-form-7-honeypot' ),
+            'gd'        => __( 'Gaelic', 'contact-form-7-honeypot' ),
+            'gl'        => __( 'Galacian', 'contact-form-7-honeypot' ),
+            'ka'        => __( 'Georgian', 'contact-form-7-honeypot' ),
+            'de'        => __( 'German', 'contact-form-7-honeypot' ),
+            'el'        => __( 'Greek', 'contact-form-7-honeypot' ),
+            'gu'        => __( 'Gujurati', 'contact-form-7-honeypot' ),
+            'ht'        => __( 'Haitian', 'contact-form-7-honeypot' ),
+            'ha'        => __( 'Hausa', 'contact-form-7-honeypot' ),
+            'haw'       => __( 'Hawaiian', 'contact-form-7-honeypot' ),
+            'he'        => __( 'Hebrew', 'contact-form-7-honeypot' ),
+            'hi'        => __( 'Hindi', 'contact-form-7-honeypot' ),
+            'hmn'       => __( 'Hmong', 'contact-form-7-honeypot' ),
+            'hu'        => __( 'Hungarian', 'contact-form-7-honeypot' ),
+            'is'        => __( 'Icelandic', 'contact-form-7-honeypot' ),
+            'ig'        => __( 'Igbo', 'contact-form-7-honeypot' ),
+            'id'        => __( 'Indonesian', 'contact-form-7-honeypot' ),
+            'ga'        => __( 'Irish', 'contact-form-7-honeypot' ),
+            'it'        => __( 'Italian', 'contact-form-7-honeypot' ),
+            'ja'        => __( 'Japanese', 'contact-form-7-honeypot' ),
+            'jw'        => __( 'Javanese', 'contact-form-7-honeypot' ),
+            'kn'        => __( 'Kannada', 'contact-form-7-honeypot' ),
+            'kk'        => __( 'Kazakh', 'contact-form-7-honeypot' ),
+            'km'        => __( 'Khmer', 'contact-form-7-honeypot' ),
+            'rw'        => __( 'Kinyarwanda', 'contact-form-7-honeypot' ),
+            'ky'        => __( 'Kirghiz', 'contact-form-7-honeypot' ),
+            'ko'        => __( 'Korean', 'contact-form-7-honeypot' ),
+            'ku'        => __( 'Kurdish', 'contact-form-7-honeypot' ),
+            'lo'        => __( 'Lao', 'contact-form-7-honeypot' ),
+            'la'        => __( 'Latin', 'contact-form-7-honeypot' ),
+            'lv'        => __( 'Latvian', 'contact-form-7-honeypot' ),
+            'lt'        => __( 'Lithuanian', 'contact-form-7-honeypot' ),
+            'lb'        => __( 'Luxembourgish', 'contact-form-7-honeypot' ),
+            'mk'        => __( 'Macedonian', 'contact-form-7-honeypot' ),
+            'mg'        => __( 'Malagasy', 'contact-form-7-honeypot' ),
+            'ms'        => __( 'Malay', 'contact-form-7-honeypot' ),
+            'ml'        => __( 'Malayalam', 'contact-form-7-honeypot' ),
+            'mt'        => __( 'Maltese', 'contact-form-7-honeypot' ),
+            'mi'        => __( 'Maori', 'contact-form-7-honeypot' ),
+            'mr'        => __( 'Marathi', 'contact-form-7-honeypot' ),
+            'mn'        => __( 'Mongolian', 'contact-form-7-honeypot' ),
+            'me'        => __( 'Montenegrin (as Bosnian)', 'contact-form-7-honeypot' ),
+            'ne'        => __( 'Nepali', 'contact-form-7-honeypot' ),
+            'no'        => __( 'Norwegian', 'contact-form-7-honeypot' ),
+            'ny'        => __( 'Nyanja', 'contact-form-7-honeypot' ),
+            'or'        => __( 'Oriya', 'contact-form-7-honeypot' ),
+            'pl'        => __( 'Polish', 'contact-form-7-honeypot' ),
+            'pt'        => __( 'Portuguese', 'contact-form-7-honeypot' ),
+            'ps'        => __( 'Pashto', 'contact-form-7-honeypot' ),
+            'pa'        => __( 'Punjabi', 'contact-form-7-honeypot' ),
+            'ro'        => __( 'Romanian', 'contact-form-7-honeypot' ),
+            'ru'        => __( 'Russian', 'contact-form-7-honeypot' ),
+            'sm'        => __( 'Samoan', 'contact-form-7-honeypot' ),
+            'sn'        => __( 'Shona', 'contact-form-7-honeypot' ),
+            'sd'        => __( 'Sindhi', 'contact-form-7-honeypot' ),
+            'si'        => __( 'Sinhalese', 'contact-form-7-honeypot' ),
+            'sr'        => __( 'Serbian', 'contact-form-7-honeypot' ),
+            'sk'        => __( 'Slovak', 'contact-form-7-honeypot' ),
+            'sl'        => __( 'Slovenian', 'contact-form-7-honeypot' ),
+            'so'        => __( 'Somali', 'contact-form-7-honeypot' ),
+            'st'        => __( 'Southern Sotho', 'contact-form-7-honeypot' ),
+            'es'        => __( 'Spanish', 'contact-form-7-honeypot' ),
+            'su'        => __( 'Sundanese', 'contact-form-7-honeypot' ),
+            'sw'        => __( 'Swahili', 'contact-form-7-honeypot' ),
+            'sv'        => __( 'Swedish', 'contact-form-7-honeypot' ),
+            'tl'        => __( 'Tagalog', 'contact-form-7-honeypot' ),
+            'tg'        => __( 'Tajik', 'contact-form-7-honeypot' ),
+            'ta'        => __( 'Tamil', 'contact-form-7-honeypot' ),
+            'tt'        => __( 'Tatar', 'contact-form-7-honeypot' ),
+            'te'        => __( 'Teluga', 'contact-form-7-honeypot' ),
+            'th'        => __( 'Thai', 'contact-form-7-honeypot' ),
+            'tr'        => __( 'Turkish', 'contact-form-7-honeypot' ),
+            'tk'        => __( 'Turkmen', 'contact-form-7-honeypot' ),
+            'ug'        => __( 'Uyghur', 'contact-form-7-honeypot' ),
+            'uk'        => __( 'Ukrainian', 'contact-form-7-honeypot' ),
+            'ur'        => __( 'Urdu', 'contact-form-7-honeypot' ),
+            'uz'        => __( 'Uzbek', 'contact-form-7-honeypot' ),
+            'vi'        => __( 'Vietnamese', 'contact-form-7-honeypot' ),
+            'cy'        => __( 'Welsh', 'contact-form-7-honeypot' ),
+            'xh'        => __( 'Xhosa', 'contact-form-7-honeypot' ),
+            'yi'        => __( 'Yiddish', 'contact-form-7-honeypot' ),
+            'yo'        => __( 'Yoruba', 'contact-form-7-honeypot' ),
+            'zu'        => __( 'Zulu', 'contact-form-7-honeypot' )
         );
 
         $this->id = 'hcaptcha';
         $this->priority = 2;
-        $this->title = __( 'hCaptcha', 'cf7apps' );
-        $this->description = __( 'Add hCaptcha to Contact Form 7 for secure, spam-free forms.', 'cf7apps' );
+        $this->title = __( 'hCaptcha', 'contact-form-7-honeypot' );
+        $this->description = __( 'Add hCaptcha to Contact Form 7 for secure, spam-free forms.', 'contact-form-7-honeypot' );
         $this->icon = plugin_dir_url( __FILE__ ) . 'assets/images/logo.png';
         $this->has_admin_settings = true;
         $this->is_pro = false;
@@ -163,47 +165,47 @@ class CF7Apps_hCaptcha_App extends CF7Apps_App {
             'general'   =>  array(
                 'fields'    =>  array(
                     'title'         => __( 'hCaptcha Settings' ),
-                    'description'   => __( 'Add hCaptcha to Contact Form 7 for secure, spam-free forms.', 'cf7apps' ),
+                    'description'   => __( 'Add hCaptcha to Contact Form 7 for secure, spam-free forms.', 'contact-form-7-honeypot' ),
                     'is_enabled'    => array(
-                        'title'         => __( 'Enable hCaptcha App', 'cf7apps' ),
+                        'title'         => __( 'Enable hCaptcha App', 'contact-form-7-honeypot' ),
                         'type'          => 'checkbox',
                         'default'       => false,
                     ),
                     'site_key'     =>  array(
-                        'title'             => __( 'Site Key', 'cf7apps' ),
+                        'title'             => __( 'Site Key', 'contact-form-7-honeypot' ),
                         'type'              => 'text',
                         'required'          => true,
-                        'required_message'  => __( 'Site key is required.', 'cf7apps' ),
-                        'description'       => __( 'Enter your site key. Don\'t have one? <a href="https://dashboard.hcaptcha.com/sites" target="_blank">Click here</a> to generate a new key.', 'cf7apps' ),
+                        'required_message'  => __( 'Site key is required.', 'contact-form-7-honeypot' ),
+                        'description'       => __( 'Enter your site key. Don\'t have one? <a href="https://dashboard.hcaptcha.com/sites" target="_blank">Click here</a> to generate a new key.', 'contact-form-7-honeypot' ),
                         'class'             => 'xl'
                     ),
                     'secret_key'  =>  array(
-                        'title'             => __( 'Secret Key', 'cf7apps' ),
+                        'title'             => __( 'Secret Key', 'contact-form-7-honeypot' ),
                         'type'              => 'text',
                         'required'          => true,
-                        'required_message'  => __( 'Secret key is required.', 'cf7apps' ),
-                        'description'       => __( 'Enter your secret key. Don\'t have one? <a href="https://dashboard.hcaptcha.com/settings/secrets" target="_blank">Click here</a> to generate a new key.', 'cf7apps' ),
+                        'required_message'  => __( 'Secret key is required.', 'contact-form-7-honeypot' ),
+                        'description'       => __( 'Enter your secret key. Don\'t have one? <a href="https://dashboard.hcaptcha.com/settings/secrets" target="_blank">Click here</a> to generate a new key.', 'contact-form-7-honeypot' ),
                         'class'             => 'xl'
                     ),
                     'invalid_message' =>  array(
-                        'title'             => __( 'Invalid Captcha error message', 'cf7apps' ),
+                        'title'             => __( 'Invalid Captcha error message', 'contact-form-7-honeypot' ),
                         'type'              => 'text',
-                        'placeholder'       => __( 'Invalid Captcha', 'cf7apps' ),
-                        'description'       => __( 'Enter a custom message to display when CAPTCHA validation fails.', 'cf7apps' ),
+                        'placeholder'       => __( 'Invalid Captcha', 'contact-form-7-honeypot' ),
+                        'description'       => __( 'Enter a custom message to display when CAPTCHA validation fails.', 'contact-form-7-honeypot' ),
                         'class'             => 'xl'
                     ),
                     'language' =>  array(
-                        'title'             => __( 'Force hCaptcha to render in a specific language.', 'cf7apps' ),
+                        'title'             => __( 'Force hCaptcha to render in a specific language.', 'contact-form-7-honeypot' ),
                         'type'              => 'select',
                         // Set English as the default selected language.
                         'default'           => 'en',
-                        'description'       => __( 'Choose a language for your CAPTCHA display.', 'cf7apps' ),
+                        'description'       => __( 'Choose a language for your CAPTCHA display.', 'contact-form-7-honeypot' ),
                         'class'             => 'xs',
                         'options'           => $this->languages
                     ),
                     'save_settings'  => array(
                         'type'          => 'save_button',
-                        'text'          => __( 'Save Settings', 'cf7apps' ),
+                        'text'          => __( 'Save Settings', 'contact-form-7-honeypot' ),
                         'class'         => 'button-primary'
                     )
                 )
@@ -328,7 +330,7 @@ class CF7Apps_hCaptcha_App extends CF7Apps_App {
                 return $result;
             }
 
-            $invalid_message = $invalid_message ? $invalid_message : __( 'Invalid Captcha', 'cf7apps' );
+            $invalid_message = $invalid_message ? $invalid_message : __( 'Invalid Captcha', 'contact-form-7-honeypot' );
             $secret_key = $this->get_option( 'secret_key' );
             $hcaptcha_response = ! empty( $_POST['h-captcha-response'] ) ? $_POST['h-captcha-response'] : false;
 
@@ -410,7 +412,7 @@ class CF7Apps_hCaptcha_App extends CF7Apps_App {
     public function wpcf7_admin_init(){
         if( $this->get_option( 'is_enabled' ) ) {
             $tag_generator = WPCF7_TagGenerator::get_instance();
-            $tag_generator->add( 'cf7apps_hcaptcha', __( 'hCaptcha', 'cf7apps' ), array( $this, 'render_tag_generator' ), array( 'version' => 2 ) );
+            $tag_generator->add( 'cf7apps_hcaptcha', __( 'hCaptcha', 'contact-form-7-honeypot' ), array( $this, 'render_tag_generator' ), array( 'version' => 2 ) );
         }
     }
 
@@ -433,15 +435,15 @@ class CF7Apps_hCaptcha_App extends CF7Apps_App {
 
         ?>
         <header class="description-box">
-            <h3><?php echo $this->title; ?></h3>
+            <h3><?php echo esc_html( $this->title ); ?></h3>
             <p>
                 <?php 
                     printf(
                         '%s <a href="%s" target="_blank">%s</a> %s.',
-                        esc_html__( 'Generate a form-tag for adding an hCaptcha verification widget to stop spam bots. Check out', 'cf7apps' ),
+                        esc_html__( 'Generate a form-tag for adding an hCaptcha verification widget to stop spam bots. Check out', 'contact-form-7-honeypot' ),
                         esc_url( admin_url( 'admin.php?page=cf7apps#/settings/hcaptcha' ) ),
-                        esc_html__( 'hCaptcha Settings', 'cf7apps' ),
-                        esc_html__( 'for more settings/info', 'cf7apps' )
+                        esc_html__( 'hCaptcha Settings', 'contact-form-7-honeypot' ),
+                        esc_html__( 'for more settings/info', 'contact-form-7-honeypot' )
                     );
                 ?>
             </p>
@@ -449,9 +451,9 @@ class CF7Apps_hCaptcha_App extends CF7Apps_App {
                 <p style="margin: 7px auto;"><?php 
                     printf( 
                         '%s <a href="%s" target="_blank">%s</a>',
-                    esc_html__( 'Need help setting this up? Check out our' ),
+                    esc_html__( 'Need help setting this up? Check out our', 'contact-form-7-honeypot' ),
                         esc_url( $this->documentation_url ),
-                        esc_html__( 'Documentation', 'cf7apps' )
+                        esc_html__( 'Documentation', 'contact-form-7-honeypot' )
                     ) 
                 ?></p>
             </div>
@@ -473,15 +475,15 @@ class CF7Apps_hCaptcha_App extends CF7Apps_App {
             ?>
             <fieldset>
                 <legend id="<?php echo esc_attr( $args['content'] ); ?>-invalid-message-legend">
-                    <?php esc_html_e( 'Error message', 'cf7apps' ); ?>
+                    <?php esc_html_e( 'Error message', 'contact-form-7-honeypot' ); ?>
                 </legend>
                 <input type="text" value="<?php echo esc_attr( $error_message ); ?>" data-tag-part="value" name="invalid-message" class="invalid-message-value oneline value" id="<?php echo esc_attr( $args['content'] . '-invalid-message' ); ?>" />
                 <br />
-                <label><?php esc_html_e( 'Enter a custom message to display when CAPTCHA validation fails.', 'cf7apps' ); ?></label>
+                <label><?php esc_html_e( 'Enter a custom message to display when CAPTCHA validation fails.', 'contact-form-7-honeypot' ); ?></label>
             </fieldset>
             <fieldset>
                 <legend id="<?php echo esc_attr( $args['content'] ); ?>-language-legend">
-                    <?php esc_html_e( 'Language', 'cf7apps' ); ?>
+                    <?php esc_html_e( 'Language', 'contact-form-7-honeypot' ); ?>
                 </legend>
                 <select name="language" class="widefat" data-tag-option="language:" data-tag-part="option" id="<?php echo esc_attr( $args['content'] . '-language' ); ?>">
                     <?php
@@ -496,40 +498,40 @@ class CF7Apps_hCaptcha_App extends CF7Apps_App {
                     ?>
                 </select>
                 <br />
-                <label><?php esc_html_e( 'Choose a language for your CAPTCHA display.', 'cf7apps' ); ?></label>
+                <label><?php esc_html_e( 'Choose a language for your CAPTCHA display.', 'contact-form-7-honeypot' ); ?></label>
             </fieldset>
             <!-- New Size Field -->
             <fieldset>
                 <legend id="<?php echo esc_attr( $args['content'] ); ?>-size-legend">
-                    <?php esc_html_e( 'Size', 'cf7apps' ); ?>
+                    <?php esc_html_e( 'Size', 'contact-form-7-honeypot' ); ?>
                 </legend>
                 <select name="size" class="widefat" data-tag-option="size:" data-tag-part="option" id="<?php echo esc_attr( $args['content'] . '-size' ); ?>">
-                    <option value="normal" <?php selected( $size, 'normal' ); ?>><?php esc_html_e( 'Normal', 'cf7apps' ); ?></option>
-                    <option value="compact" <?php selected( $size, 'compact' ); ?>><?php esc_html_e( 'Compact', 'cf7apps' ); ?></option>
+                    <option value="normal" <?php selected( $size, 'normal' ); ?>><?php esc_html_e( 'Normal', 'contact-form-7-honeypot' ); ?></option>
+                    <option value="compact" <?php selected( $size, 'compact' ); ?>><?php esc_html_e( 'Compact', 'contact-form-7-honeypot' ); ?></option>
                 </select>
                 <br />
-                <label><?php esc_html_e( 'Choose the size of the hCaptcha widget.', 'cf7apps' ); ?></label>
+                <label><?php esc_html_e( 'Choose the size of the hCaptcha widget.', 'contact-form-7-honeypot' ); ?></label>
             </fieldset>
             <!-- New Custom CSS Field -->
             <fieldset>
                 <legend id="<?php echo esc_attr( $args['content'] ); ?>-custom-css-legend">
-                    <?php esc_html_e( 'Custom CSS', 'cf7apps' ); ?>
+                    <?php esc_html_e( 'Custom CSS', 'contact-form-7-honeypot' ); ?>
                 </legend>
                 <input type="text" value="<?php echo esc_attr( $custom_css ); ?>" data-tag-option="custom-css:" data-tag-part="option" name="custom-css" class="custom-css-value oneline option" id="<?php echo esc_attr( $args['content'] . '-custom-css' ); ?>" />
                 <br />
-                <label><?php esc_html_e( 'Add custom CSS classes to the hCaptcha widget.', 'cf7apps' ); ?></label>
+                <label><?php esc_html_e( 'Add custom CSS classes to the hCaptcha widget.', 'contact-form-7-honeypot' ); ?></label>
             </fieldset>
             <!-- New Theme Field -->
             <fieldset>
                 <legend id="<?php echo esc_attr( $args['content'] ); ?>-theme-legend">
-                    <?php esc_html_e( 'Theme', 'cf7apps' ); ?>
+                    <?php esc_html_e( 'Theme', 'contact-form-7-honeypot' ); ?>
                 </legend>
                 <select name="theme" class="widefat" data-tag-option="theme:" data-tag-part="option" id="<?php echo esc_attr( $args['content'] . '-theme' ); ?>">
-                    <option value="light" <?php selected( isset($args['theme']) ? $args['theme'] : 'light', 'light' ); ?>><?php esc_html_e( 'Light', 'cf7apps' ); ?></option>
-                    <option value="dark" <?php selected( isset($args['theme']) ? $args['theme'] : 'light', 'dark' ); ?>><?php esc_html_e( 'Dark', 'cf7apps' ); ?></option>
+                    <option value="light" <?php selected( isset($args['theme']) ? $args['theme'] : 'light', 'light' ); ?>><?php esc_html_e( 'Light', 'contact-form-7-honeypot' ); ?></option>
+                    <option value="dark" <?php selected( isset($args['theme']) ? $args['theme'] : 'light', 'dark' ); ?>><?php esc_html_e( 'Dark', 'contact-form-7-honeypot' ); ?></option>
                 </select>
                 <br />
-                <label><?php esc_html_e( 'Choose the theme for the hCaptcha widget.', 'cf7apps' ); ?></label>
+                <label><?php esc_html_e( 'Choose the theme for the hCaptcha widget.', 'contact-form-7-honeypot' ); ?></label>
             </fieldset>
             <!-- End Theme Field -->
         </div>

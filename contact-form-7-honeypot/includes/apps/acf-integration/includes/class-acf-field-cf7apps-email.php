@@ -6,6 +6,8 @@
  * @package Contact Form 7 Apps
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( 'ACF_Field_CF7Apps_Email' ) && class_exists( 'acf_field' ) ) {
 	class ACF_Field_CF7Apps_Email extends acf_field {
 
@@ -16,7 +18,7 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Email' ) && class_exists( 'acf_field' ) 
 		 */
 		function initialize() {
 			$this->name     = 'cf7apps_email';
-			$this->label    = __( 'CF7Apps Email', 'cf7apps' );
+			$this->label    = __( 'CF7Apps Email', 'contact-form-7-honeypot' );
 			$this->category = 'CF7Apps';
 			$this->defaults = array(
 				'default_value' => '',
@@ -35,8 +37,8 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Email' ) && class_exists( 'acf_field' ) 
 			acf_render_field_setting(
 				$field,
 				array(
-					'label'        => __( 'Default Value', 'acf' ),
-					'instructions' => __( 'Appears when creating a new post', 'acf' ),
+					'label'        => __( 'Default Value', 'contact-form-7-honeypot' ),
+					'instructions' => __( 'Appears when creating a new post', 'contact-form-7-honeypot' ),
 					'type'         => 'email',
 					'name'         => 'default_value',
 				)
@@ -46,8 +48,8 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Email' ) && class_exists( 'acf_field' ) 
 			acf_render_field_setting(
 				$field,
 				array(
-					'label'        => __( 'Placeholder Text', 'acf' ),
-					'instructions' => __( 'Appears within the input', 'acf' ),
+					'label'        => __( 'Placeholder Text', 'contact-form-7-honeypot' ),
+					'instructions' => __( 'Appears within the input', 'contact-form-7-honeypot' ),
 					'type'         => 'text',
 					'name'         => 'placeholder',
 				)
@@ -74,7 +76,7 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Email' ) && class_exists( 'acf_field' ) 
 
 			?>
 			<div class="acf-input-wrap">
-				<input <?php echo acf_esc_attrs( $atts ); ?> />
+				<input <?php echo acf_esc_attrs( $atts ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by acf_esc_attrs(). ?> />
 			</div>
 			<?php
 		}
@@ -91,7 +93,7 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Email' ) && class_exists( 'acf_field' ) 
 		 */
 		function validate_value( $valid, $value, $field, $input ) {
 			if ( $value && ! is_email( $value ) ) {
-				$valid = __( 'Please enter a valid email address.', 'cf7apps' );
+				$valid = __( 'Please enter a valid email address.', 'contact-form-7-honeypot' );
 			}
 			return $valid;
 		}

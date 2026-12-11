@@ -35,6 +35,8 @@ import {
 } from "../utils/entriesProSettingsBridge";
 import { validateWebhookUrls } from "../utils/webhookValidation";
 
+const PAYMENT_DASHBOARD_APPS = [ 'stripe', 'paypal', 'square' ];
+
 const getAdminTabFields = ( adminSettings, tabKey ) => {
 	const tabFields = adminSettings?.general?.fields?.[ tabKey ];
 	return tabFields && typeof tabFields === 'object' ? tabFields : {};
@@ -55,7 +57,7 @@ const SettingsPanelHeader = ({ appSettings }) => {
     const settingsTitle =
         appSettings.id === 'acf-integration'
             ? appSettings.title
-            : sprintf(__('%s Settings', 'cf7apps'), appSettings.title);
+            : sprintf(__('%s Settings', 'contact-form-7-honeypot'), appSettings.title);
 
     return (
         <header className="cf7apps-settings-panel__header">
@@ -96,7 +98,7 @@ const SettingsPanelHeader = ({ appSettings }) => {
                                 decoding="async"
                             />
                             <span className="cf7apps-app-card__beta-tag-label">
-                                {__('Beta', 'cf7apps')}
+                                {__('Beta', 'contact-form-7-honeypot')}
                             </span>
                         </span>
                     )}
@@ -105,7 +107,7 @@ const SettingsPanelHeader = ({ appSettings }) => {
                     <Link
                         to="/"
                         className="cf7apps-settings-panel__back"
-                        aria-label={__('Back to all apps', 'cf7apps')}
+                        aria-label={__('Back to all apps', 'contact-form-7-honeypot')}
                     >
                         <KeyboardArrowLeft aria-hidden="true" />
                     </Link>
@@ -126,7 +128,7 @@ const SettingsPanelHeader = ({ appSettings }) => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                {__('Documentation', 'cf7apps')}
+                                {__('Documentation', 'contact-form-7-honeypot')}
                             </a>
                         )}
                     </p>
@@ -470,7 +472,7 @@ const AppSettings = () => {
 
         // Check if ACF is required but not available when trying to enable
         if (isEnabled && appSettings.requires_acf && !appSettings.acf_available) {
-            toast.error(__('This integration requires the Advanced Custom Fields plugin to be installed and active.', 'cf7apps'));
+            toast.error(__('This integration requires the Advanced Custom Fields plugin to be installed and active.', 'contact-form-7-honeypot'));
             return;
         }
 
@@ -478,7 +480,7 @@ const AppSettings = () => {
         if (app === 'webhook' && formData.global_settings && !isEnabled) {
             const errorMessage = __(
                 'Enable Webhook App before turning on Global Settings.',
-                'cf7apps'
+                'contact-form-7-honeypot'
             );
             setNotice({ show: true, text: errorMessage });
             toast.error(errorMessage);
@@ -502,7 +504,7 @@ const AppSettings = () => {
                         }
                         if (field && field.required && (formData[fieldKey] === '' || formData[fieldKey] === undefined)) {
                             missingRequired = true;
-                            requiredMessage = field.required_message || __('Please fill all required fields.', 'cf7apps');
+                            requiredMessage = field.required_message || __('Please fill all required fields.', 'contact-form-7-honeypot');
                             return true;
                         }
                         return false;
@@ -517,7 +519,7 @@ const AppSettings = () => {
                     }
                     if (field && field.required && (formData[fieldKey] === '' || formData[fieldKey] === undefined)) {
                         missingRequired = true;
-                        requiredMessage = field.required_message || __('Please fill all required fields.', 'cf7apps');
+                        requiredMessage = field.required_message || __('Please fill all required fields.', 'contact-form-7-honeypot');
                         return true;
                     } else {
 
@@ -526,7 +528,7 @@ const AppSettings = () => {
 
                             if (field.sub_fields[formData[fieldKey]] && field.sub_fields[formData[fieldKey]].required && (formData[formData[fieldKey]] === '' || formData[formData[fieldKey]] === undefined)) {
                                 missingRequired = true;
-                                requiredMessage = field.sub_fields[formData[fieldKey]].required_message || __('Please fill all required fields.', 'cf7apps');
+                                requiredMessage = field.sub_fields[formData[fieldKey]].required_message || __('Please fill all required fields.', 'contact-form-7-honeypot');
                                 return true;
                             }
 
@@ -539,7 +541,7 @@ const AppSettings = () => {
 
             if (missingRequired) {
                 setNotice({ show: true, text: requiredMessage });
-                toast.error(__('Error! Please fill all required fields.', 'cf7apps'));
+                toast.error(__('Error! Please fill all required fields.', 'contact-form-7-honeypot'));
                 setIsSaving(false);
                 return;
             }
@@ -572,7 +574,7 @@ const AppSettings = () => {
             if ( ! entriesProSaved ) {
                 toast.error(
                     getEntriesProLastSaveError() ||
-                        __( 'Failed to save Entries Pro settings.', 'cf7apps' )
+                        __( 'Failed to save Entries Pro settings.', 'contact-form-7-honeypot' )
                 );
                 setIsSaving( false );
                 return;
@@ -589,10 +591,10 @@ const AppSettings = () => {
             : false;
 
         if (response && entriesProSaved) {
-            toast.success(__('Great! Settings Saved Successfully', 'cf7apps'));
+            toast.success(__('Great! Settings Saved Successfully', 'contact-form-7-honeypot'));
         }
         else {
-            toast.error(__('Error! Something Went Wrong', 'cf7apps'));
+            toast.error(__('Error! Something Went Wrong', 'contact-form-7-honeypot'));
         }
 
         setIsSaving(false);
@@ -633,7 +635,9 @@ const AppSettings = () => {
         const isHcaptchaSettings = app === 'hcaptcha';
         const isWeeklySummarySettings = app === 'weekly-summary';
         const isPaymentSettings = app === 'stripe' || app === 'paypal' || app === 'square';
-        const isAppSettingsShell = isRedirectionSettings || isEntriesSettings || isWebhookSettings || isAcfSettings || isAiFormSettings || isHoneypotSettings || isHcaptchaSettings || isWeeklySummarySettings || isPaymentSettings;
+        const isMultistepFormSettings = app === 'multistep-form';
+        const isConditionalFieldsSettings = app === 'conditional-fields';
+        const isAppSettingsShell = isRedirectionSettings || isEntriesSettings || isWebhookSettings || isAcfSettings || isAiFormSettings || isHoneypotSettings || isHcaptchaSettings || isWeeklySummarySettings || isMultistepFormSettings || isConditionalFieldsSettings || isPaymentSettings;
         const formClassName = [
             'cf7apps-form',
             isAppSettingsShell ? 'cf7apps-app-settings-form' : '',
@@ -676,7 +680,7 @@ const AppSettings = () => {
                 );
             }
 
-            if (isWebhookSettings || isAcfSettings || isAiFormSettings || isHoneypotSettings || isHcaptchaSettings || isWeeklySummarySettings) {
+            if (isWebhookSettings || isAcfSettings || isAiFormSettings || isHoneypotSettings || isHcaptchaSettings || isMultistepFormSettings || isConditionalFieldsSettings) {
                 return (
                     <div key={fieldKey} className="cf7apps-app-settings-save-wrap">
                         {saveButton}
@@ -786,7 +790,7 @@ const AppSettings = () => {
             }
 
             if (field?.type === 'notice') {
-                return isAppSettingsShell ? null : (
+                return isAppSettingsShell && app !== 'multistep-form' ? null : (
                     <CF7AppsNotice
                         key={fieldKey}
                         type={className}
@@ -1179,6 +1183,22 @@ const AppSettings = () => {
                 );
             }
 
+            if (
+                isPaymentSettings &&
+                appSettings?.is_pro_teaser &&
+                hasTemplate( 'PaymentGatewayProTeaser' )
+            ) {
+                const PaymentTeaserTemplate = getTemplate( 'PaymentGatewayProTeaser' );
+
+                return (
+                    <div className={ formClassName }>
+                        <div className="MuiTabPanel-root cf7apps-payment-pro-teaser-panel">
+                            <PaymentTeaserTemplate appSettings={ appSettings } />
+                        </div>
+                    </div>
+                );
+            }
+
             return (
                 <div className={formClassName}>
                     <div className="MuiTabPanel-root">
@@ -1226,7 +1246,10 @@ const AppSettings = () => {
     const isHcaptchaSettings = app === 'hcaptcha';
     const isWeeklySummarySettings = app === 'weekly-summary';
     const isPaymentSettings = app === 'stripe' || app === 'paypal' || app === 'square';
-    const isAppSettingsShell = isRedirectionSettings || isEntriesSettings || isWebhookSettings || isAcfSettings || isAiFormSettings || isHoneypotSettings || isHcaptchaSettings || isWeeklySummarySettings || isPaymentSettings;
+    const isMultistepFormSettings = app === 'multistep-form';
+    const isConditionalFieldsSettings = app === 'conditional-fields';
+    const isPaymentDashboardSettings = PAYMENT_DASHBOARD_APPS.includes( app );
+    const isAppSettingsShell = isRedirectionSettings || isEntriesSettings || isWebhookSettings || isAcfSettings || isAiFormSettings || isHoneypotSettings || isHcaptchaSettings || isWeeklySummarySettings || isMultistepFormSettings || isConditionalFieldsSettings || isPaymentSettings;
     const appSettingsPanelClass = isRedirectionSettings
         ? ' cf7apps-redirection-settings'
         : (isEntriesSettings
@@ -1245,7 +1268,13 @@ const AppSettings = () => {
                                     ? ' cf7apps-weekly-summary-settings'
                                     : (isPaymentSettings
                                         ? ` cf7apps-payment-dashboard-settings cf7apps-${app}-settings`
-                                        : ''))))))));
+                                    : ( isMultistepFormSettings
+                                        ? ' cf7apps-multistep-form-settings'
+                                        : ( isConditionalFieldsSettings
+                                            ? ' cf7apps-conditional-fields-settings'
+                                            : ( isPaymentDashboardSettings
+                                                ? ' cf7apps-payment-dashboard-settings'
+                                                : '' ) ) ) ) ) ) ) ) ) ) );
     const panelStyle =
         appSettings && appSettings.id === app && ! isAppSettingsShell
             ? getAppSettingsPanelStyle(appSettings, assetsBase)
@@ -1269,8 +1298,8 @@ const AppSettings = () => {
                             <CF7AppsNotice
                                 type="warning"
                                 text={sprintf(
-                                    __('Advanced Custom Fields (ACF) is required for this integration. Install and activate the ACF plugin to continue. %s', 'cf7apps'),
-                                    '<a class="cf7apps-acf-notice-link" href="' + (window.location.origin + '/wp-admin/plugin-install.php?s=advanced-custom-fields&tab=search&type=term') + '">' + __('Install ACF Plugin', 'cf7apps') + '</a>'
+                                    __('Advanced Custom Fields (ACF) is required for this integration. Install and activate the ACF plugin to continue. %s', 'contact-form-7-honeypot'),
+                                    '<a class="cf7apps-acf-notice-link" href="' + (window.location.origin + '/wp-admin/plugin-install.php?s=advanced-custom-fields&tab=search&type=term') + '">' + __('Install ACF Plugin', 'contact-form-7-honeypot') + '</a>'
                                 )}
                             />
                         </div>
@@ -1280,8 +1309,8 @@ const AppSettings = () => {
                             <CF7AppsNotice
                                 type="warning"
                                 text={sprintf(
-                                    __('Advanced Custom Fields (ACF) is required for this integration. Install and activate the ACF plugin to continue. %s', 'cf7apps'),
-                                    '<a class="cf7apps-acf-notice-link" href="' + (window.location.origin + '/wp-admin/plugin-install.php?s=advanced-custom-fields&tab=search&type=term') + '">' + __('Install ACF Plugin', 'cf7apps') + '</a>'
+                                    __('Advanced Custom Fields (ACF) is required for this integration. Install and activate the ACF plugin to continue. %s', 'contact-form-7-honeypot'),
+                                    '<a class="cf7apps-acf-notice-link" href="' + (window.location.origin + '/wp-admin/plugin-install.php?s=advanced-custom-fields&tab=search&type=term') + '">' + __('Install ACF Plugin', 'contact-form-7-honeypot') + '</a>'
                                 )}
                             />
                         </div>

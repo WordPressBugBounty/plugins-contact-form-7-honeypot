@@ -1,6 +1,3 @@
-@import "~react-date-range/dist/styles.css";
-@import "~react-date-range/dist/theme/default.css";
-
 @font-face {
     font-family: degular;
     src: url(/assets/fonts/degular-14/Degular-Regular.otf);
@@ -1668,6 +1665,18 @@ button:focus {
     }
 }
 
+/* 3-column layout: multistep decor uses fixed px sizes — scale to card width */
+@media (min-width: 1280px) and (max-width: 1550px) {
+    .cf7apps-app-multistep-form .cf7apps-app-card__decor-img {
+        width: auto !important;
+        max-width: min(118px, 100%) !important;
+        height: auto !important;
+        max-height: 94px !important;
+        margin-right: -4px !important;
+        margin-bottom: -6px !important;
+    }
+}
+
 .cf7apps-app {
     box-sizing: border-box;
     min-width: 0;
@@ -2844,6 +2853,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings ,
+.cf7apps-multistep-form-settings ,
+.cf7apps-conditional-fields-settings ,
 .cf7apps-entries-settings ,
 .cf7apps-webhook-settings ,
 .cf7apps-acf-settings ,
@@ -2869,6 +2880,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings.cf7apps-settings-panel ,
+.cf7apps-multistep-form-settings.cf7apps-settings-panel ,
+.cf7apps-conditional-fields-settings.cf7apps-settings-panel ,
 .cf7apps-entries-settings.cf7apps-settings-panel ,
 .cf7apps-webhook-settings.cf7apps-settings-panel ,
 .cf7apps-acf-settings.cf7apps-settings-panel ,
@@ -2882,6 +2895,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header ,
 .cf7apps-entries-settings .cf7apps-app-settings-header ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header ,
 .cf7apps-acf-settings .cf7apps-app-settings-header ,
@@ -2900,6 +2915,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__top ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__top ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__top ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__top ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__top ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__top ,
@@ -2915,6 +2932,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__brand ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__brand ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__brand ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__brand ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__brand ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__brand ,
@@ -2932,6 +2951,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__icon ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__icon ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__icon ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__icon ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__icon ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__icon ,
@@ -2948,6 +2969,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__copy ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__copy ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__copy ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__copy ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__copy ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__copy ,
@@ -2965,6 +2988,8 @@ button:focus {
 
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__subtitle ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__subtitle ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__subtitle ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__subtitle ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__subtitle ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__subtitle ,
@@ -2981,6 +3006,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__title ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__title ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__title ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__title ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__title ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__title ,
@@ -2996,6 +3023,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__desc ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__desc ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__desc ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__desc ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__desc ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__desc ,
@@ -3011,6 +3040,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__desc-text ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__desc-text ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__desc-text ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__desc-text ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__desc-text ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__desc-text ,
@@ -3022,9 +3053,13 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__doc-link,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__doc-link ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__doc-link,
 .cf7apps-entries-settings .cf7apps-app-settings-header__doc-link,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__doc-link,
 .cf7apps-redirection-settings .cf7apps-app-settings-header__doc-link:visited ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__doc-link:visited ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__doc-link:visited ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__doc-link:visited ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__doc-link:visited ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__doc-link ,
@@ -3043,9 +3078,13 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__doc-link:hover,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__doc-link:hover ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__doc-link:hover,
 .cf7apps-entries-settings .cf7apps-app-settings-header__doc-link:hover,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__doc-link:hover,
 .cf7apps-redirection-settings .cf7apps-app-settings-header__doc-link:focus-visible ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__doc-link:focus-visible ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__doc-link:focus-visible ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__doc-link:focus-visible ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__doc-link:focus-visible ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__doc-link:hover ,
@@ -3062,6 +3101,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__back-pill ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-pill ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-pill ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__back-pill ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__back-pill ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__back-pill ,
@@ -3091,9 +3132,13 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__back-pill:hover,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-pill:hover ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-pill:hover,
 .cf7apps-entries-settings .cf7apps-app-settings-header__back-pill:hover,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__back-pill:hover,
 .cf7apps-redirection-settings .cf7apps-app-settings-header__back-pill:focus-visible ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-pill:focus-visible ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-pill:focus-visible ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__back-pill:focus-visible ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__back-pill:focus-visible ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__back-pill:hover ,
@@ -3113,6 +3158,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__back-icon ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-icon ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-icon ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__back-icon ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__back-icon ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__back-icon ,
@@ -3128,6 +3175,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__back-label ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__back-label ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__back-label ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__back-label ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__back-label ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__back-label ,
@@ -3140,6 +3189,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-header__divider ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-header__divider ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-header__divider ,
 .cf7apps-entries-settings .cf7apps-app-settings-header__divider ,
 .cf7apps-webhook-settings .cf7apps-app-settings-header__divider ,
 .cf7apps-acf-settings .cf7apps-app-settings-header__divider ,
@@ -3153,6 +3204,7 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-setting-section ,
+.cf7apps-conditional-fields-settings .cf7apps-app-setting-section ,
 .cf7apps-entries-settings .cf7apps-app-setting-section ,
 .cf7apps-webhook-settings .cf7apps-app-setting-section ,
 .cf7apps-acf-settings .cf7apps-app-setting-section ,
@@ -3166,6 +3218,7 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-form ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form ,
 .cf7apps-entries-settings .cf7apps-app-settings-form ,
 .cf7apps-webhook-settings .cf7apps-app-settings-form ,
 .cf7apps-acf-settings .cf7apps-app-settings-form ,
@@ -3182,6 +3235,7 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-form .MuiTabPanel-root ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form .MuiTabPanel-root ,
 .cf7apps-entries-settings .cf7apps-app-settings-form .MuiTabPanel-root ,
 .cf7apps-webhook-settings .cf7apps-app-settings-form .MuiTabPanel-root ,
 .cf7apps-acf-settings .cf7apps-app-settings-form .MuiTabPanel-root ,
@@ -3200,27 +3254,73 @@ button:focus {
     padding: 0 !important;
 }
 
+.cf7apps-multistep-form-settings .cf7apps-app-setting-section ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .MuiTabPanel-root {
+    max-width: none;
+    width: 100%;
+}
+
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-notice-info {
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+    box-sizing: border-box;
+}
+
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-toggle-block ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-group ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-app-settings-save-wrap ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-settings-save {
+    max-width: 500px;
+    width: 100%;
+}
+
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .MuiTabPanel-root {
+    display: flex !important;
+    flex-direction: column;
+    gap: 20px;
+}
+
 .cf7apps-webhook-settings .cf7apps-app-settings-form .MuiTabPanel-root,
 .cf7apps-weekly-summary-settings .cf7apps-app-settings-form .MuiTabPanel-root {
     gap: 16px;
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-form-group,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-group ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-form-group,
 .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-form-group,
 .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-form-group,
 .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field,
 .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field,
 .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-form-toggle-field,
 .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-app-radio-field,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-app-radio-field ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-app-radio-field,
 .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-app-radio-field,
 .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-app-radio-field,
 .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-app-select-group,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-app-select-group ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-app-select-group,
 .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-app-select-group,
 .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-app-select-group,
 .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser,
 .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser,
 .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-pro-toggle-teaser,
 .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-form-settings-save ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form .cf7apps-form-settings-save ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-form-settings-save ,
 .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-form-settings-save ,
 .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-form-settings-save ,
 .cf7apps-acf-settings .cf7apps-app-settings-form .cf7apps-form-group ,
@@ -3252,9 +3352,13 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-form input.cf7apps-form-input,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form input.cf7apps-form-input ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form input.cf7apps-form-input,
 .cf7apps-entries-settings .cf7apps-app-settings-form input.cf7apps-form-input,
 .cf7apps-webhook-settings .cf7apps-app-settings-form input.cf7apps-form-input,
 .cf7apps-redirection-settings .cf7apps-app-settings-form select.cf7apps-form-input ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form select.cf7apps-form-input ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form select.cf7apps-form-input ,
 .cf7apps-entries-settings .cf7apps-app-settings-form select.cf7apps-form-input ,
 .cf7apps-webhook-settings .cf7apps-app-settings-form select.cf7apps-form-input ,
 .cf7apps-acf-settings .cf7apps-app-settings-form input.cf7apps-form-input ,
@@ -3271,9 +3375,12 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-form input.cf7apps-app-select-field,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form input.cf7apps-app-select-field ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form input.cf7apps-app-select-field,
 .cf7apps-entries-settings .cf7apps-app-settings-form input.cf7apps-app-select-field,
 .cf7apps-webhook-settings .cf7apps-app-settings-form input.cf7apps-app-select-field,
 .cf7apps-redirection-settings .cf7apps-app-settings-form .cf7apps-app-select-group input.cf7apps-form-input ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form .cf7apps-app-select-group input.cf7apps-form-input ,
 .cf7apps-entries-settings .cf7apps-app-settings-form .cf7apps-app-select-group input.cf7apps-form-input ,
 .cf7apps-webhook-settings .cf7apps-app-settings-form .cf7apps-app-select-group input.cf7apps-form-input ,
 .cf7apps-acf-settings .cf7apps-app-settings-form input.cf7apps-app-select-field ,
@@ -3302,6 +3409,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
 .cf7apps-entries-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
 .cf7apps-webhook-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
 .cf7apps-acf-settings .cf7apps-app-settings-form input.cf7apps-app-select-field::placeholder ,
@@ -3314,9 +3423,13 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-toggle-field,
+.cf7apps-multistep-form-settings .cf7apps-form-toggle-field ,
+.cf7apps-conditional-fields-settings .cf7apps-form-toggle-field,
 .cf7apps-entries-settings .cf7apps-form-toggle-field,
 .cf7apps-webhook-settings .cf7apps-form-toggle-field,
 .cf7apps-redirection-settings .cf7apps-form-toggle-block ,
+.cf7apps-multistep-form-settings .cf7apps-form-toggle-block ,
+.cf7apps-conditional-fields-settings .cf7apps-form-toggle-block ,
 .cf7apps-entries-settings .cf7apps-form-toggle-block ,
 .cf7apps-webhook-settings .cf7apps-form-toggle-block ,
 .cf7apps-acf-settings .cf7apps-form-toggle-field ,
@@ -3332,6 +3445,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-toggle-block ,
+.cf7apps-multistep-form-settings .cf7apps-form-toggle-block ,
+.cf7apps-conditional-fields-settings .cf7apps-form-toggle-block ,
 .cf7apps-entries-settings .cf7apps-form-toggle-block ,
 .cf7apps-webhook-settings .cf7apps-form-toggle-block ,
 .cf7apps-acf-settings .cf7apps-form-toggle-block ,
@@ -3346,6 +3461,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-toggle-block__row ,
+.cf7apps-multistep-form-settings .cf7apps-form-toggle-block__row ,
+.cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__row ,
 .cf7apps-entries-settings .cf7apps-form-toggle-block__row ,
 .cf7apps-webhook-settings .cf7apps-form-toggle-block__row ,
 .cf7apps-acf-settings .cf7apps-form-toggle-block__row ,
@@ -3361,6 +3478,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-toggle-block__label ,
+.cf7apps-multistep-form-settings .cf7apps-form-toggle-block__label ,
+.cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__label ,
 .cf7apps-entries-settings .cf7apps-form-toggle-block__label ,
 .cf7apps-webhook-settings .cf7apps-form-toggle-block__label ,
 .cf7apps-acf-settings .cf7apps-form-toggle-block__label ,
@@ -3823,6 +3942,9 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-field-label ,
+.cf7apps-multistep-form-settings .cf7apps-app-field-label ,
+.cf7apps-conditional-fields-settings .cf7apps-app-field-label ,
+.cf7apps-entries-settings .cf7apps-app-field-label ,
 .cf7apps-webhook-settings .cf7apps-app-field-label ,
 .cf7apps-acf-settings .cf7apps-app-field-label ,
 .cf7apps-ai-form-settings .cf7apps-app-field-label ,
@@ -3837,6 +3959,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-toggle-block__help ,
+.cf7apps-multistep-form-settings .cf7apps-form-toggle-block__help ,
+.cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__help ,
 .cf7apps-entries-settings .cf7apps-form-toggle-block__help ,
 .cf7apps-webhook-settings .cf7apps-form-toggle-block__help ,
 .cf7apps-acf-settings .cf7apps-form-toggle-block__help ,
@@ -3852,6 +3976,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-settings-switch ,
+.cf7apps-multistep-form-settings .cf7apps-settings-switch ,
+.cf7apps-conditional-fields-settings .cf7apps-settings-switch ,
 .cf7apps-entries-settings .cf7apps-settings-switch ,
 .cf7apps-webhook-settings .cf7apps-settings-switch ,
 .cf7apps-acf-settings .cf7apps-settings-switch ,
@@ -3870,6 +3996,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-settings-switch:disabled ,
+.cf7apps-multistep-form-settings .cf7apps-settings-switch:disabled ,
+.cf7apps-conditional-fields-settings .cf7apps-settings-switch:disabled ,
 .cf7apps-entries-settings .cf7apps-settings-switch:disabled ,
 .cf7apps-webhook-settings .cf7apps-settings-switch:disabled ,
 .cf7apps-acf-settings .cf7apps-settings-switch:disabled ,
@@ -3882,6 +4010,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-settings-switch__track ,
+.cf7apps-multistep-form-settings .cf7apps-settings-switch__track ,
+.cf7apps-conditional-fields-settings .cf7apps-settings-switch__track ,
 .cf7apps-entries-settings .cf7apps-settings-switch__track ,
 .cf7apps-webhook-settings .cf7apps-settings-switch__track ,
 .cf7apps-acf-settings .cf7apps-settings-switch__track ,
@@ -3897,6 +4027,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
+.cf7apps-multistep-form-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
+.cf7apps-conditional-fields-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
 .cf7apps-entries-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
 .cf7apps-webhook-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
 .cf7apps-acf-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__track ,
@@ -3908,6 +4040,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-settings-switch__knob ,
+.cf7apps-multistep-form-settings .cf7apps-settings-switch__knob ,
+.cf7apps-conditional-fields-settings .cf7apps-settings-switch__knob ,
 .cf7apps-entries-settings .cf7apps-settings-switch__knob ,
 .cf7apps-webhook-settings .cf7apps-settings-switch__knob ,
 .cf7apps-acf-settings .cf7apps-settings-switch__knob ,
@@ -3927,6 +4061,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
+.cf7apps-multistep-form-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
+.cf7apps-conditional-fields-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
 .cf7apps-entries-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
 .cf7apps-webhook-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
 .cf7apps-acf-settings .cf7apps-settings-switch.is-on .cf7apps-settings-switch__knob ,
@@ -3938,6 +4074,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field ,
 .cf7apps-entries-settings .cf7apps-app-radio-field ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field ,
 .cf7apps-acf-settings .cf7apps-app-radio-field ,
@@ -3949,6 +4087,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__inner ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__inner ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__inner ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__inner ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__inner ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__inner ,
@@ -3963,6 +4103,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__title ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__title ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__title ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__title ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__title ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__title ,
@@ -3978,6 +4120,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__options ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__options ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__options ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__options ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__options ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__options ,
@@ -3995,6 +4139,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__subfield ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__subfield ,
@@ -4007,6 +4153,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__option label ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option label ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__option label ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__option label ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__option label ,
@@ -4027,6 +4175,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__option label::before ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option label::before ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__option label::before ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__option label::before ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__option label::before ,
@@ -4048,6 +4198,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:checked)::before ,
@@ -4060,6 +4212,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__option input[type="radio"] ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option input[type="radio"] ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__option input[type="radio"] ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__option input[type="radio"] ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__option input[type="radio"] ,
@@ -4090,6 +4244,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__option input[type="radio"]:focus-visible ,
@@ -4101,6 +4257,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__option ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__option label:has(> input[type="radio"]:focus-visible)::before ,
@@ -4113,6 +4271,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-select-group ,
+.cf7apps-multistep-form-settings .cf7apps-app-select-group ,
+.cf7apps-conditional-fields-settings .cf7apps-app-select-group ,
 .cf7apps-entries-settings .cf7apps-app-select-group ,
 .cf7apps-webhook-settings .cf7apps-app-select-group ,
 .cf7apps-acf-settings .cf7apps-app-select-group ,
@@ -4132,6 +4292,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-select-group > div ,
+.cf7apps-multistep-form-settings .cf7apps-app-select-group > div ,
+.cf7apps-conditional-fields-settings .cf7apps-app-select-group > div ,
 .cf7apps-entries-settings .cf7apps-app-select-group > div ,
 .cf7apps-webhook-settings .cf7apps-app-select-group > div ,
 .cf7apps-acf-settings .cf7apps-app-select-group > div ,
@@ -4143,9 +4305,13 @@ button:focus {
 }
 
 .cf7apps-redirection-settings select.cf7apps-app-select-field,
+.cf7apps-multistep-form-settings select.cf7apps-app-select-field,
+.cf7apps-conditional-fields-settings select.cf7apps-app-select-field,
 .cf7apps-entries-settings select.cf7apps-app-select-field,
 .cf7apps-webhook-settings select.cf7apps-app-select-field,
 .cf7apps-redirection-settings .cf7apps-app-select-group select.cf7apps-form-input ,
+.cf7apps-multistep-form-settings .cf7apps-app-select-group select.cf7apps-form-input ,
+.cf7apps-conditional-fields-settings .cf7apps-app-select-group select.cf7apps-form-input ,
 .cf7apps-entries-settings .cf7apps-app-select-group select.cf7apps-form-input ,
 .cf7apps-webhook-settings .cf7apps-app-select-group select.cf7apps-form-input ,
 .cf7apps-acf-settings select.cf7apps-app-select-field ,
@@ -4181,6 +4347,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
+.cf7apps-multistep-form-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
+.cf7apps-conditional-fields-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
 .cf7apps-entries-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
 .cf7apps-webhook-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
 .cf7apps-acf-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) ,
@@ -4194,6 +4362,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
+.cf7apps-multistep-form-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
+.cf7apps-conditional-fields-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
 .cf7apps-entries-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
 .cf7apps-webhook-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
 .cf7apps-acf-settings .cf7apps-app-select-group select.cf7apps-form-input + svg ,
@@ -4207,6 +4377,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
+.cf7apps-multistep-form-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
+.cf7apps-conditional-fields-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
 .cf7apps-entries-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
 .cf7apps-webhook-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
 .cf7apps-acf-settings .cf7apps-app-select-group div:has(> select.cf7apps-form-input) svg ,
@@ -4222,9 +4394,13 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield p,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield p,
 .cf7apps-entries-settings .cf7apps-app-radio-field__subfield p,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield p,
 .cf7apps-redirection-settings .cf7apps-app-select-group p ,
+.cf7apps-multistep-form-settings .cf7apps-app-select-group p ,
+.cf7apps-conditional-fields-settings .cf7apps-app-select-group p ,
 .cf7apps-entries-settings .cf7apps-app-select-group p ,
 .cf7apps-webhook-settings .cf7apps-app-select-group p ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__subfield p ,
@@ -4244,6 +4420,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-show-more-text ,
+.cf7apps-multistep-form-settings .cf7apps-show-more-text ,
+.cf7apps-conditional-fields-settings .cf7apps-show-more-text ,
 .cf7apps-entries-settings .cf7apps-show-more-text ,
 .cf7apps-webhook-settings .cf7apps-show-more-text ,
 .cf7apps-acf-settings .cf7apps-show-more-text ,
@@ -4264,12 +4442,18 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
+.cf7apps-multistep-form-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text ,
+.cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
 .cf7apps-entries-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
 .cf7apps-webhook-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text,
 .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text,
 .cf7apps-entries-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield .cf7apps-show-more-text,
 .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text ,
+.cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text ,
+.cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text ,
 .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text ,
 .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__help .cf7apps-show-more-text ,
 .cf7apps-acf-settings .cf7apps-form-toggle-block__help .cf7apps-show-more-text ,
@@ -4289,6 +4473,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser ,
+.cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser ,
+.cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser ,
 .cf7apps-entries-settings .cf7apps-pro-toggle-teaser ,
 .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser ,
 .cf7apps-acf-settings .cf7apps-pro-toggle-teaser ,
@@ -4303,6 +4489,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__row ,
+.cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__row ,
+.cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__row ,
 .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__row ,
 .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__row ,
 .cf7apps-acf-settings .cf7apps-pro-toggle-teaser__row ,
@@ -4318,6 +4506,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__label-wrap ,
+.cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__label-wrap ,
+.cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__label-wrap ,
 .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__label-wrap ,
 .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__label-wrap ,
 .cf7apps-acf-settings .cf7apps-pro-toggle-teaser__label-wrap ,
@@ -4332,6 +4522,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__label ,
+.cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__label ,
+.cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__label ,
 .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__label ,
 .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__label ,
 .cf7apps-acf-settings .cf7apps-pro-toggle-teaser__label ,
@@ -4345,7 +4537,33 @@ button:focus {
     color: #0d2149;
 }
 
+.cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__badge ,
+.cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__badge ,
+.cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__badge ,
+.cf7apps-entries-settings .cf7apps-pro-toggle-teaser__badge ,
+.cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__badge ,
+.cf7apps-acf-settings .cf7apps-pro-toggle-teaser__badge ,
+.cf7apps-ai-form-settings .cf7apps-pro-toggle-teaser__badge  ,
+.cf7apps-honeypot-settings .cf7apps-pro-toggle-teaser__badge   ,
+.cf7apps-hcaptcha-settings .cf7apps-pro-toggle-teaser__badge   {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 21px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    background: linear-gradient(108.77deg, #208aae 14.75%, #0e4f66 98.73%);
+    color: #ffd114;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
 .cf7apps-redirection-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
+.cf7apps-multistep-form-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
+.cf7apps-conditional-fields-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
 .cf7apps-entries-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
 .cf7apps-webhook-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
 .cf7apps-acf-settings .cf7apps-app-setting-section .MuiTabPanel-root ,
@@ -4360,6 +4578,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__subfield .cf7apps-form-group ,
@@ -4371,6 +4591,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div ,
+.cf7apps-multistep-form-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group ,
+.cf7apps-conditional-fields-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div ,
 .cf7apps-entries-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div ,
 .cf7apps-webhook-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div ,
 .cf7apps-acf-settings .cf7apps-app-radio-field__subfield .cf7apps-app-select-group > div ,
@@ -4382,6 +4604,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-toggle-block__help p ,
+.cf7apps-multistep-form-settings .cf7apps-form-toggle-block__help ,
+.cf7apps-conditional-fields-settings .cf7apps-form-toggle-block__help p ,
 .cf7apps-entries-settings .cf7apps-form-toggle-block__help p ,
 .cf7apps-webhook-settings .cf7apps-form-toggle-block__help p ,
 .cf7apps-acf-settings .cf7apps-form-toggle-block__help p ,
@@ -4397,6 +4621,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-pro-toggle-teaser__help ,
+.cf7apps-multistep-form-settings .cf7apps-pro-toggle-teaser__help ,
+.cf7apps-conditional-fields-settings .cf7apps-pro-toggle-teaser__help ,
 .cf7apps-entries-settings .cf7apps-pro-toggle-teaser__help ,
 .cf7apps-webhook-settings .cf7apps-pro-toggle-teaser__help ,
 .cf7apps-acf-settings .cf7apps-pro-toggle-teaser__help ,
@@ -4412,6 +4638,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-app-settings-save-wrap ,
+.cf7apps-multistep-form-settings .cf7apps-app-settings-save-wrap ,
+.cf7apps-conditional-fields-settings .cf7apps-app-settings-save-wrap ,
 .cf7apps-entries-settings .cf7apps-app-settings-save-wrap ,
 .cf7apps-webhook-settings .cf7apps-app-settings-save-wrap ,
 .cf7apps-acf-settings .cf7apps-app-settings-save-wrap ,
@@ -4427,6 +4655,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-settings-save ,
+.cf7apps-multistep-form-settings .cf7apps-form-settings-save ,
+.cf7apps-conditional-fields-settings .cf7apps-form-settings-save ,
 .cf7apps-entries-settings .cf7apps-form-settings-save ,
 .cf7apps-webhook-settings .cf7apps-form-settings-save ,
 .cf7apps-acf-settings .cf7apps-form-settings-save ,
@@ -4438,6 +4668,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary ,
+.cf7apps-multistep-form-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary ,
+.cf7apps-conditional-fields-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary ,
 .cf7apps-entries-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary ,
 .cf7apps-webhook-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary ,
 .cf7apps-acf-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary ,
@@ -4461,6 +4693,8 @@ button:focus {
 }
 
 .cf7apps-redirection-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary:hover:not(:disabled) ,
+.cf7apps-multistep-form-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary:hover:not(:disabled) ,
+.cf7apps-conditional-fields-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary:hover:not(:disabled) ,
 .cf7apps-entries-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary:hover:not(:disabled) ,
 .cf7apps-webhook-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary:hover:not(:disabled) ,
 .cf7apps-acf-settings .cf7apps-form-settings-save .cf7apps-btn.tertiary-primary:hover:not(:disabled) ,
@@ -8400,4 +8634,333 @@ span.required,
     box-shadow:
         0 12px 28px rgba(13, 33, 73, 0.48),
         0 0 0 3px rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Multi-Step Form global settings — Figma node 4257:18693 */
+.cf7apps-multistep-form-settings .cf7apps-notice-info ,
+.cf7apps-conditional-fields-settings .cf7apps-notice-info {
+    background: #eefbff;
+    border-left: 2px solid #1c6f8b;
+    border-radius: 6px;
+    color: #208aae;
+    margin-bottom: 0;
+}
+
+.cf7apps-multistep-form-settings .cf7apps-notice-info ,
+.cf7apps-conditional-fields-settings .cf7apps-notice-info p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    font-size: 11px;
+}
+
+.cf7apps-multistep-form-settings .cf7apps-notice-info .MuiSvgIcon-root ,
+.cf7apps-conditional-fields-settings .cf7apps-notice-info .MuiSvgIcon-root {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    color: #208aae;
+}
+
+/* HFCF7-741: Free payment gateway Pro teasers (Figma FREE screens). */
+.cf7apps-app.is-pro-teaser .cf7apps-app-card:focus-visible {
+    outline: 2px solid #208aae;
+    outline-offset: 2px;
+}
+
+.cf7apps-app.is-pro-teaser .cf7apps-app-card__badges {
+    gap: 6px;
+}
+
+/* Free payment teasers: full settings column width (not the 500px form), screenshots fill that row. */
+.cf7apps-payment-dashboard-settings .cf7apps-app-settings-form:has(.cf7apps-payment-pro-teaser),
+.cf7apps-payment-dashboard-settings .cf7apps-app-setting-section:has(.cf7apps-payment-pro-teaser),
+.cf7apps-payment-dashboard-settings .cf7apps-app-settings-form .MuiTabPanel-root:has(.cf7apps-payment-pro-teaser),
+.cf7apps-payment-dashboard-settings .cf7apps-payment-pro-teaser-panel {
+    width: 100%;
+    max-width: none !important;
+}
+
+.cf7apps-payment-dashboard-settings .cf7apps-payment-pro-teaser-panel,
+.cf7apps-payment-pro-teaser {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: none;
+}
+
+.cf7apps-payment-pro-teaser__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.cf7apps-payment-pro-teaser__heading {
+    margin: 0;
+    color: #0d2149;
+    font-family: degular, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.cf7apps-payment-pro-teaser__copy {
+    margin: 0;
+    color: #717171;
+    font-family: degular, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.cf7apps-payment-pro-teaser__features {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cf7apps-payment-pro-teaser__feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #717171;
+    font-family: degular, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.cf7apps-payment-pro-teaser__check {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.cf7apps-payment-pro-teaser__check-fallback {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #208aae;
+}
+
+.cf7apps-payment-pro-teaser__previews {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.cf7apps-payment-pro-teaser__preview {
+    flex: 1 1 0;
+    min-width: 0;
+    /* Landscape screenshots — fill the full settings column width */
+    aspect-ratio: 275 / 200;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    border-radius: 10px;
+    background: #edfbfc;
+    overflow: hidden;
+    border: 1px solid #e5eef1;
+    box-sizing: border-box;
+    cursor: zoom-in;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.cf7apps-payment-pro-teaser__preview:hover,
+button.cf7apps-payment-pro-teaser__preview:focus-visible {
+    border-color: #208aae;
+    box-shadow: 0 0 0 2px rgba(32, 138, 174, 0.2);
+    outline: none;
+}
+
+.cf7apps-payment-pro-teaser__preview-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    image-rendering: -webkit-optimize-contrast;
+    pointer-events: none;
+}
+
+.cf7apps-payment-pro-teaser__lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px 24px 24px;
+    background: rgba(13, 33, 73, 0.72);
+    box-sizing: border-box;
+}
+
+.cf7apps-payment-pro-teaser__lightbox-stage {
+    max-width: min(1100px, calc(100vw - 120px));
+    max-height: calc(100vh - 72px);
+    border-radius: 10px;
+    overflow: auto;
+    background: #ffffff;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+}
+
+.cf7apps-payment-pro-teaser__lightbox-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    vertical-align: top;
+}
+
+.cf7apps-payment-pro-teaser__lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0d2149;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.cf7apps-payment-pro-teaser__lightbox-close:hover,
+.cf7apps-payment-pro-teaser__lightbox-close:focus-visible {
+    background: #edfbfc;
+    outline: none;
+}
+
+.cf7apps-payment-pro-teaser__lightbox-nav {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0d2149;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.cf7apps-payment-pro-teaser__lightbox-nav:hover,
+.cf7apps-payment-pro-teaser__lightbox-nav:focus-visible {
+    background: #edfbfc;
+    outline: none;
+}
+
+.cf7apps-payment-pro-teaser__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.cf7apps-payment-pro-teaser__upgrade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #0d2149;
+    color: #ffffff !important;
+    font-family: degular, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    text-decoration: none !important;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf7apps-payment-pro-teaser__upgrade:hover,
+.cf7apps-payment-pro-teaser__upgrade:focus-visible {
+    background: #16356a;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(13, 33, 73, 0.28);
+}
+
+.cf7apps-payment-pro-teaser__upgrade-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.cf7apps-payment-pro-teaser__docs {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    color: #208aae !important;
+    font-family: degular, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    text-decoration: underline !important;
+    text-underline-position: from-font;
+    box-sizing: border-box;
+}
+
+.cf7apps-payment-pro-teaser__docs:hover,
+.cf7apps-payment-pro-teaser__docs:focus-visible {
+    color: #166a87 !important;
+}
+
+.cf7apps-payment-pro-teaser__docs-icon {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+@media (max-width: 782px) {
+    .cf7apps-payment-pro-teaser__previews {
+        flex-direction: column;
+    }
+
+    .cf7apps-payment-pro-teaser__preview {
+        width: 100%;
+        min-height: 180px;
+    }
+
+    .cf7apps-payment-pro-teaser__lightbox {
+        padding: 56px 12px 12px;
+        gap: 8px;
+    }
+
+    .cf7apps-payment-pro-teaser__lightbox-stage {
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 80px);
+    }
+
+    .cf7apps-payment-pro-teaser__lightbox-nav {
+        display: none;
+    }
 }

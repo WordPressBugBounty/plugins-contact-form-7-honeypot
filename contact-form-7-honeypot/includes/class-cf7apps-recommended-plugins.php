@@ -36,8 +36,8 @@ class CF7Apps_Recommended_Plugins {
 					'post-smtp/postman-smtp.php',
 					'post-smtp/post-smtp.php',
 				),
-				'title'          => __( 'Post SMTP', 'cf7apps' ),
-				'description'    => __( 'Reliable WordPress email delivery with logs and SMTP integrations.', 'cf7apps' ),
+				'title'          => __( 'Post SMTP', 'contact-form-7-honeypot' ),
+				'description'    => __( 'Reliable WordPress email delivery with logs and SMTP integrations.', 'contact-form-7-honeypot' ),
 				'icon_url'       => CF7APPS_PLUGIN_DIR_URL . '/assets/images/dashboard/recommended/post-smtp.gif',
 				'redirect_url'   => admin_url( 'admin.php?page=postman' ),
 			),
@@ -46,8 +46,8 @@ class CF7Apps_Recommended_Plugins {
 				'plugin_files'   => array(
 					'password-protected/password-protected.php',
 				),
-				'title'          => __( 'Password Protected', 'cf7apps' ),
-				'description'    => __( 'Password protect your site, posts, and pages.', 'cf7apps' ),
+				'title'          => __( 'Password Protected', 'contact-form-7-honeypot' ),
+				'description'    => __( 'Password protect your site, posts, and pages.', 'contact-form-7-honeypot' ),
 				'icon_url'       => CF7APPS_PLUGIN_DIR_URL . '/assets/images/dashboard/recommended/password-protected.gif',
 				'redirect_url'   => admin_url( 'options-general.php?page=password-protected' ),
 			),
@@ -120,11 +120,11 @@ class CF7Apps_Recommended_Plugins {
 			$status      = self::get_status( $plugin_file );
 
 			if ( 'installed' === $status ) {
-				$button_label = __( 'Activate', 'cf7apps' );
+				$button_label = __( 'Activate', 'contact-form-7-honeypot' );
 			} elseif ( 'active' === $status ) {
-				$button_label = __( 'Active', 'cf7apps' );
+				$button_label = __( 'Active', 'contact-form-7-honeypot' );
 			} else {
-				$button_label = __( 'Install & Activate', 'cf7apps' );
+				$button_label = __( 'Install & Activate', 'contact-form-7-honeypot' );
 			}
 
 			$payload[] = array(
@@ -152,7 +152,7 @@ class CF7Apps_Recommended_Plugins {
 		if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
 			return new WP_Error(
 				'cf7apps_forbidden',
-				__( 'You do not have permission to install plugins.', 'cf7apps' ),
+				__( 'You do not have permission to install plugins.', 'contact-form-7-honeypot' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -161,7 +161,7 @@ class CF7Apps_Recommended_Plugins {
 		if ( ! isset( $catalog[ $slug ] ) ) {
 			return new WP_Error(
 				'cf7apps_invalid_slug',
-				__( 'Unknown plugin.', 'cf7apps' ),
+				__( 'Unknown plugin.', 'contact-form-7-honeypot' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -216,7 +216,7 @@ class CF7Apps_Recommended_Plugins {
 		if ( ! $install_result ) {
 			return new WP_Error(
 				'cf7apps_install_failed',
-				__( 'Plugin install failed.', 'cf7apps' ),
+				__( 'Plugin install failed.', 'contact-form-7-honeypot' ),
 				array( 'status' => 500 )
 			);
 		}

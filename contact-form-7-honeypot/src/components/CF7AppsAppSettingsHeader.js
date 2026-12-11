@@ -28,7 +28,7 @@ const BackChevronIcon = () => (
 const CF7AppsAppSettingsHeader = ( {
 	appSettings,
 	backTo = '/',
-	backLabel = __( 'Back to Dashboard', 'cf7apps' ),
+	backLabel = __( 'Back to Dashboard', 'contact-form-7-honeypot' ),
 	assetsBase = getCF7AppsAssetsURL(),
 	showBack = true,
 	title,
@@ -38,9 +38,10 @@ const CF7AppsAppSettingsHeader = ( {
 } ) => {
 	const settingsTitle =
 		title ??
+		appSettings?.settings_title ??
 		( appSettings?.id === 'acf-integration'
 			? appSettings.title
-			: sprintf( __( '%s Settings', 'cf7apps' ), appSettings?.title || '' ) );
+			: sprintf( __( '%s Settings', 'contact-form-7-honeypot' ), appSettings?.title || '' ) );
 	const docUrl = documentationUrl ?? appSettings?.documentation_url;
 	const iconSrc = getAppSettingsHeaderIcon( appSettings, assetsBase );
 
@@ -90,7 +91,7 @@ const CF7AppsAppSettingsHeader = ( {
 											target="_blank"
 											rel="noopener noreferrer"
 										>
-											{ __( 'Documentation', 'cf7apps' ) }
+											{ __( 'Documentation', 'contact-form-7-honeypot' ) }
 										</a>
 									</>
 								) }

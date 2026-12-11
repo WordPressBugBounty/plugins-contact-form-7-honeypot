@@ -31,8 +31,8 @@ if ( ! class_exists( 'CF7Apps_Redirection' ) && class_exists( 'CF7Apps_App' ) ) 
         public function __construct() {
             $this->id                    = 'cf7-redirection';
             $this->priority              = 1;
-            $this->title                 = __( 'Redirection', 'cf7apps' );
-            $this->description           = __( 'Easily redirect users to a specific URL after form submission, enhancing user experience and engagement.', 'cf7apps' );
+            $this->title                 = __( 'Redirection', 'contact-form-7-honeypot' );
+            $this->description           = __( 'Easily redirect users to a specific URL after form submission, enhancing user experience and engagement.', 'contact-form-7-honeypot' );
             $this->icon                  = plugin_dir_url( __FILE__ ) . 'assets/images/logo.png';
             $this->has_admin_settings    = true;
             $this->is_pro                = false;
@@ -59,63 +59,64 @@ if ( ! class_exists( 'CF7Apps_Redirection' ) && class_exists( 'CF7Apps_App' ) ) 
                             'type'  => 'notice',
                             'class' => 'info',
                             'text'  => sprintf(
-                                __( 'Stuck? Check our Documentation on %s', 'cf7apps' ),
-                                '<a href="https://cf7apps.com/docs/general/redirection" target="_blank"><u>' . __( 'Redirection', 'cf7apps' ) . '</u></a>'
+                                /* translators: %s: documentation page link HTML. */
+                                __( 'Stuck? Check our Documentation on %s', 'contact-form-7-honeypot' ),
+                                '<a href="https://cf7apps.com/docs/general/redirection" target="_blank"><u>' . __( 'Redirection', 'contact-form-7-honeypot' ) . '</u></a>'
                             ),
                         ),
 
                         'is_enabled'       => array(
-                            'title'   => __( 'Enable Redirection App', 'cf7apps' ),
+                            'title'   => __( 'Enable Redirection App', 'contact-form-7-honeypot' ),
                             'type'    => 'checkbox',
                             'default' => false,
                         ),
 
                         'global_settings'  => array(
-                            'title'       => __( 'Global Settings', 'cf7apps' ),
+                            'title'       => __( 'Global Settings', 'contact-form-7-honeypot' ),
                             'type'        => 'checkbox',
                             'default'     => false,
-                            'help' => __( 'Enable global settings, so they apply across all forms. These global settings will automatically sync with each individual form, where they can still be modified if needed.', 'cf7apps' ),
+                            'help' => __( 'Enable global settings, so they apply across all forms. These global settings will automatically sync with each individual form, where they can still be modified if needed.', 'contact-form-7-honeypot' ),
                         ),
 
                         'redirection_type' => array(
-                            'title'       => __( 'Redirection Type', 'cf7apps' ),
+                            'title'       => __( 'Redirection Type', 'contact-form-7-honeypot' ),
                             'type'        => 'radio',
                             'options'     => array(
-                                'post_type'    => __( 'Internal URL', 'cf7apps' ),
-                                'external_url' => __( 'External URL', 'cf7apps' ),
+                                'post_type'    => __( 'Internal URL', 'contact-form-7-honeypot' ),
+                                'external_url' => __( 'External URL', 'contact-form-7-honeypot' ),
                             ),
                             'default'     => 'post_type',
 
                             'sub_fields'  => array(
                                 'post_type'    => array(
-                                    'title'       => __( 'Select Post Type', 'cf7apps' ),
+                                    'title'       => __( 'Select Post Type', 'contact-form-7-honeypot' ),
                                     'type'        => 'select',
                                     'options'     => $posts,
                                     'default'     => array_keys( $posts )[0],
-                                    'help'        => __( 'Choose the post type to redirect users to after form submission.', 'cf7apps' ),
+                                    'help'        => __( 'Choose the post type to redirect users to after form submission.', 'contact-form-7-honeypot' ),
                                 ),
 
                                 'external_url' => array(
-                                    'title'       => __( 'External URL', 'cf7apps' ),
+                                    'title'       => __( 'External URL', 'contact-form-7-honeypot' ),
                                     'type'        => 'text',
                                     'default'     => '',
                                     'placeholder' => 'Enter URL',
-                                    'help'        => __( 'Enter the external URL to redirect users to after form submission. Make sure to include the full URL (e.g., https://example.com).', 'cf7apps' ),
+                                    'help'        => __( 'Enter the external URL to redirect users to after form submission. Make sure to include the full URL (e.g., https://example.com).', 'contact-form-7-honeypot' ),
                                     'required'    => true,
                                 ),
                             ),
                         ),
 
                         'new_tab'          => array(
-                            'title'       => __( 'Open in New Tab', 'cf7apps' ),
+                            'title'       => __( 'Open in New Tab', 'contact-form-7-honeypot' ),
                             'type'        => 'checkbox',
                             'default'     => false,
-                            'help' => __( 'Open the redirection link in a new browser tab.', 'cf7apps' ),
+                            'help' => __( 'Open the redirection link in a new browser tab.', 'contact-form-7-honeypot' ),
                         ),
 
                         'save_settings'    => array(
                             'type'  => 'save_button',
-                            'text'  => __( 'Save Settings', 'cf7apps' ),
+                            'text'  => __( 'Save Settings', 'contact-form-7-honeypot' ),
                             'class' => 'button-primary'
                         ),
                     ),
@@ -163,8 +164,9 @@ if ( ! class_exists( 'CF7Apps_Redirection' ) && class_exists( 'CF7Apps_App' ) ) 
                 'type'  => 'notice',
                 'class' => 'info',
                 'text'  => sprintf(
-                    __( 'Stuck? Check our Documentation on %s', 'cf7apps' ),
-                    '<a href="https://cf7apps.com/docs/general/redirection/" target="_blank"><u>' . __( 'Redirection', 'cf7apps' ) . '</u></a>'
+                    /* translators: %s: documentation page link HTML. */
+                    __( 'Stuck? Check our Documentation on %s', 'contact-form-7-honeypot' ),
+                    '<a href="https://cf7apps.com/docs/general/redirection/" target="_blank"><u>' . __( 'Redirection', 'contact-form-7-honeypot' ) . '</u></a>'
                 ),
             );
 
@@ -172,36 +174,36 @@ if ( ! class_exists( 'CF7Apps_Redirection' ) && class_exists( 'CF7Apps_App' ) ) 
             $default_enable_redirection = $global_settings ? true : false;
             
             $settings['general']['fields']['enable_redirection'] = array(
-                'title'   => __( 'Enable Redirection', 'cf7apps' ),
+                'title'   => __( 'Enable Redirection', 'contact-form-7-honeypot' ),
                 'type'    => 'checkbox',
                 'default' => true,
                 'disabled' => ! $enabled,
             );
 
             $settings['general']['fields']['redirection_type'] = array(
-                'title'       => __( 'Redirection Type', 'cf7apps' ),
+                'title'       => __( 'Redirection Type', 'contact-form-7-honeypot' ),
                 'type'        => 'radio',
                 'options'     => array(
-                    'post_type'    => __( 'Internal URL', 'cf7apps' ),
-                    'external_url' => __( 'External URL', 'cf7apps' ),
+                    'post_type'    => __( 'Internal URL', 'contact-form-7-honeypot' ),
+                    'external_url' => __( 'External URL', 'contact-form-7-honeypot' ),
                 ),
                 'default'     => 'post_type',
                 'disabled'    => ! $enabled,
                 'sub_fields'  => array(
                     'post_type'    => array(
-                        'title'       => __( 'Select Post Type', 'cf7apps' ),
+                        'title'       => __( 'Select Post Type', 'contact-form-7-honeypot' ),
                         'type'        => 'select',
                         'options'     => $posts,
                         'default'     => array_keys( $posts )[0],
-                        'help'        => __( 'Choose the post type to redirect users to after form submission.', 'cf7apps' ),
+                        'help'        => __( 'Choose the post type to redirect users to after form submission.', 'contact-form-7-honeypot' ),
                         'disabled'    => ! $enabled,
                     ),
                     'external_url' => array(
-                        'title'       => __( 'External URL', 'cf7apps' ),
+                        'title'       => __( 'External URL', 'contact-form-7-honeypot' ),
                         'type'        => 'text',
                         'default'     => '',
                         'placeholder' => 'Enter URL',
-                        'help'        => __( 'Enter the external URL to redirect users to after form submission. Make sure to include the full URL (e.g., https://example.com).', 'cf7apps' ),
+                        'help'        => __( 'Enter the external URL to redirect users to after form submission. Make sure to include the full URL (e.g., https://example.com).', 'contact-form-7-honeypot' ),
                         'disabled'    => ! $enabled,
                         'required'    => true,
                     ),
@@ -209,16 +211,16 @@ if ( ! class_exists( 'CF7Apps_Redirection' ) && class_exists( 'CF7Apps_App' ) ) 
             );
 
             $settings['general']['fields']['new_tab']          = array(
-                'title'       => __( 'Open in New Tab', 'cf7apps' ),
+                'title'       => __( 'Open in New Tab', 'contact-form-7-honeypot' ),
                 'type'        => 'checkbox',
                 'default'     => false,
-                'help' => __( 'Open the redirection link in a new browser tab.', 'cf7apps' ),
+                'help' => __( 'Open the redirection link in a new browser tab.', 'contact-form-7-honeypot' ),
                 'disabled'    => ! $enabled,
             );
 
             $settings['general']['fields']['save_settings']    = array(
                 'type'        => 'save_button',
-                'text'        => __( 'Save Settings', 'cf7apps' ),
+                'text'        => __( 'Save Settings', 'contact-form-7-honeypot' ),
                 'class'       => 'button-primary',
                 'disabled'    => ! $enabled,
             );
@@ -340,152 +342,154 @@ if ( ! class_exists( 'CF7Apps_Redirection' ) && class_exists( 'CF7Apps_App' ) ) 
          * @since 3.2.0
          */
         private function run() {
-            add_action( 'wp_ajax_nopriv_cf7apps_fetch_settings', array( $this, 'fetch_app_settings' ) );
-            add_action( 'wp_ajax_cf7apps_fetch_settings', array( $this, 'fetch_app_settings' ) );
+            add_filter( 'wpcf7_feedback_response', array( $this, 'append_redirect_to_feedback' ), 10, 2 );
             add_action( 'wp_enqueue_scripts', array( $this, 'wp_enqueue_scripts' ) );
         }
 
         /**
-         * Fetch app settings via AJAX.
+         * Attach redirect settings only after a successful mail send.
          *
-         * @since 3.2.0
+         * Redirect targets must not be readable through an open AJAX endpoint.
+         *
+         * @since 3.10.0
+         *
+         * @param array $response Feedback response payload.
+         * @param array $result   Submission result.
+         * @return array
          */
-        public function fetch_app_settings() {
-            if ( $this->get_option( 'is_enabled' ) ) {
-
-                // HFCF7-640: Preview Form must not redirect.
-                if ( function_exists( 'cf7apps_is_form_preview_request' ) && cf7apps_is_form_preview_request() ) {
-                    wp_send_json_error(
-                        array(
-                            'message' => __( 'Redirection is disabled in form preview.', 'cf7apps' ),
-                        ),
-                        403
-                    );
-                }
-
-                if ( isset( $_POST['formId'] ) ) {
-                    $form_id             = intval( wp_unslash( $_POST['formId'] ) );
-                    if ( function_exists( 'cf7apps_get_form_enabled_payment_gateway' ) ) {
-                        $active_gateway = cf7apps_get_form_enabled_payment_gateway( $form_id );
-                        if ( '' !== $active_gateway ) {
-                            wp_send_json_error(
-                                array(
-                                    'message' => __( 'Redirection is skipped because a payment gateway is enabled for this form.', 'cf7apps' ),
-                                ),
-                                403
-                            );
-                        }
-                    }
-                    $global_app_enabled  = $this->get_option( 'global_settings' ); // from global app settings.
-                    $form_settings      = $this->get_individual_option( $form_id );
-                    $default_settings   = $this->get_default_settings();
-                    
-                    // If global settings enabled: Individual settings override, otherwise global applies. If global disabled: Form uses Individual settings only.
-                    if ( $global_app_enabled ) {
-                        // Check if form has custom redirection settings (excluding enable_redirection)
-                        $has_custom_settings = ! empty( $form_settings ) && (
-                            isset( $form_settings['redirection_type'] ) ||
-                            isset( $form_settings['post_type'] ) ||
-                            isset( $form_settings['external_url'] ) ||
-                            isset( $form_settings['new_tab'] )
-                        );
-                        
-                        if ( $has_custom_settings ) {
-                            // Form has custom settings, check if form explicitly disabled redirection
-                            if ( isset( $form_settings['enable_redirection'] ) && ! $form_settings['enable_redirection'] ) {
-                                // Form toggle is OFF, skip redirection
-                                wp_send_json_error(
-                                    array(
-                                        'message' => __( 'Redirection is not enabled for this form.', 'cf7apps' ),
-                                    ),
-                                    '403'
-                                );
-                            } else {
-                                // Use form's custom settings (Individual settings override)
-                                $settings = wp_parse_args( $form_settings, $default_settings );
-                            }
-                        } else {
-                            // Form has no custom settings - use global settings
-                            $global_settings = $this->get_option( null );
-                            
-                            if ( empty( $global_settings ) ) {
-                                wp_send_json_error(
-                                    array(
-                                        'message' => __( 'Redirection settings not found.', 'cf7apps' ),
-                                    ),
-                                    '404'
-                                );
-                            }
-                            
-                            // Use global settings
-                            $settings = wp_parse_args( $global_settings, $default_settings );
-                            
-                            // Check if form has explicitly disabled redirection (even without custom settings)
-                            if ( isset( $form_settings['enable_redirection'] ) && ! $form_settings['enable_redirection'] ) {
-                                // Form toggle is explicitly disabled - skip redirection
-                                wp_send_json_error(
-                                    array(
-                                        'message' => __( 'Redirection is not enabled for this form.', 'cf7apps' ),
-                                    ),
-                                    '403'
-                                );
-                            }
-                            
-                            // Default to enabled when using global settings
-                            $settings['enable_redirection'] = true;
-                        }
-                    } else {
-                        // Global settings not enabled, check form's enable_redirection toggle
-                        $enable_redirection = isset( $form_settings['enable_redirection'] ) 
-                            ? $form_settings['enable_redirection'] 
-                            : $default_settings['enable_redirection'];
-                        
-                        // If redirection is not enabled for this form, return error
-                        if ( ! $enable_redirection ) {
-                            wp_send_json_error(
-                                array(
-                                    'message' => __( 'Redirection is not enabled for this form.', 'cf7apps' ),
-                                ),
-                                '403'
-                            );
-                        }
-                        
-                        // Use form settings only
-                        $settings = wp_parse_args( $form_settings, $default_settings );
-                    }
-
-                    if ( $settings ) {
-                        $redirect_type = $settings['redirection_type'];
-                        $redirect_to   = $settings[ $redirect_type ];
-                        $new_tab       = $settings['new_tab'];
-
-                        if ( 'post_type' === $redirect_type ) {
-                            $redirect_to = get_permalink( $redirect_to );
-                        }
-
-                        wp_send_json_success(
-                            array(
-                                'redirectTo' => $redirect_to,
-                                'newTab'     => $new_tab,
-                                'isEnabled' => true,
-                            ),
-                            200
-                        );
-                    }
-                }
-                wp_send_json_error(
-                    array(
-                        'message' => __( 'Form ID is required.', 'cf7apps' ),
-                    ),
-                    '404'
-                );
+        public function append_redirect_to_feedback( $response, $result ) {
+            if ( ! is_array( $response ) || ! is_array( $result ) ) {
+                return $response;
             }
 
-            wp_send_json_error(
-                array(
-                    'message' => __( 'Redirection app is not enabled.', 'cf7apps' ),
-                ),
-                '403'
+            if ( empty( $result['status'] ) || 'mail_sent' !== $result['status'] ) {
+                return $response;
+            }
+
+            if ( ! $this->get_option( 'is_enabled' ) ) {
+                return $response;
+            }
+
+            // HFCF7-640: Preview Form must not redirect.
+            if ( function_exists( 'cf7apps_is_form_preview_request' ) && cf7apps_is_form_preview_request() ) {
+                return $response;
+            }
+
+            $form_id = 0;
+            if ( ! empty( $result['contact_form_id'] ) ) {
+                $form_id = absint( $result['contact_form_id'] );
+            } elseif ( ! empty( $response['contact_form_id'] ) ) {
+                $form_id = absint( $response['contact_form_id'] );
+            } elseif ( function_exists( 'wpcf7_get_current_contact_form' ) ) {
+                $contact_form = wpcf7_get_current_contact_form();
+                if ( $contact_form ) {
+                    $form_id = (int) $contact_form->id();
+                }
+            }
+
+            if ( $form_id <= 0 ) {
+                return $response;
+            }
+
+            $payload = $this->get_redirect_payload( $form_id );
+            if ( empty( $payload ) ) {
+                return $response;
+            }
+
+            $response['cf7apps_redirection'] = $payload;
+
+            return $response;
+        }
+
+        /**
+         * Resolve redirect settings for a published Contact Form 7 form.
+         *
+         * @since 3.10.0
+         *
+         * @param int $form_id Form ID.
+         * @return array|null
+         */
+        private function get_redirect_payload( $form_id ) {
+            $form_id = absint( $form_id );
+            if ( $form_id <= 0 || ! wpcf7_contact_form( $form_id ) ) {
+                return null;
+            }
+
+            if ( function_exists( 'cf7apps_get_form_enabled_payment_gateway' ) ) {
+                $active_gateway = cf7apps_get_form_enabled_payment_gateway( $form_id );
+                if ( '' !== $active_gateway ) {
+                    return null;
+                }
+            }
+
+            $global_app_enabled = $this->get_option( 'global_settings' );
+            $form_settings      = $this->get_individual_option( $form_id );
+            $default_settings   = $this->get_default_settings();
+            $settings           = null;
+
+            if ( $global_app_enabled ) {
+                $has_custom_settings = ! empty( $form_settings ) && (
+                    isset( $form_settings['redirection_type'] ) ||
+                    isset( $form_settings['post_type'] ) ||
+                    isset( $form_settings['external_url'] ) ||
+                    isset( $form_settings['new_tab'] )
+                );
+
+                if ( $has_custom_settings ) {
+                    if ( isset( $form_settings['enable_redirection'] ) && ! $form_settings['enable_redirection'] ) {
+                        return null;
+                    }
+
+                    $settings = wp_parse_args( $form_settings, $default_settings );
+                } else {
+                    $global_settings = $this->get_option( null );
+                    if ( empty( $global_settings ) ) {
+                        return null;
+                    }
+
+                    if ( isset( $form_settings['enable_redirection'] ) && ! $form_settings['enable_redirection'] ) {
+                        return null;
+                    }
+
+                    $settings                       = wp_parse_args( $global_settings, $default_settings );
+                    $settings['enable_redirection'] = true;
+                }
+            } else {
+                $enable_redirection = isset( $form_settings['enable_redirection'] )
+                    ? $form_settings['enable_redirection']
+                    : $default_settings['enable_redirection'];
+
+                if ( ! $enable_redirection ) {
+                    return null;
+                }
+
+                $settings = wp_parse_args( $form_settings, $default_settings );
+            }
+
+            if ( empty( $settings ) || empty( $settings['redirection_type'] ) ) {
+                return null;
+            }
+
+            $redirect_type = $settings['redirection_type'];
+            if ( empty( $settings[ $redirect_type ] ) ) {
+                return null;
+            }
+
+            $redirect_to = $settings[ $redirect_type ];
+            $new_tab     = ! empty( $settings['new_tab'] );
+
+            if ( 'post_type' === $redirect_type ) {
+                $redirect_to = get_permalink( $redirect_to );
+            }
+
+            if ( empty( $redirect_to ) ) {
+                return null;
+            }
+
+            return array(
+                'redirectTo' => esc_url_raw( $redirect_to ),
+                'newTab'     => (bool) $new_tab,
+                'isEnabled'  => true,
             );
         }
 
@@ -508,8 +512,7 @@ if ( ! class_exists( 'CF7Apps_Redirection' ) && class_exists( 'CF7Apps_App' ) ) 
                     'cf7apps-redirection',
                     'cf7appsRedirection',
                     array(
-                        'ajaxurl'              => admin_url( 'admin-ajax.php' ),
-                        'paymentGatewayForms'  => $this->get_payment_gateway_forms_on_page(),
+                        'paymentGatewayForms' => $this->get_payment_gateway_forms_on_page(),
                     )
                 );
             }

@@ -26,8 +26,8 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 		public function __construct() {
 			$this->id                    = 'webhook';
 			$this->priority              = 2;
-			$this->title                 = __( 'Webhook', 'cf7apps' );
-			$this->description           = __( 'Send Contact Form 7 data to third-party apps instantly using webhook endpoints.', 'cf7apps' );
+			$this->title                 = __( 'Webhook', 'contact-form-7-honeypot' );
+			$this->description           = __( 'Send Contact Form 7 data to third-party apps instantly using webhook endpoints.', 'contact-form-7-honeypot' );
 			$this->icon                  = plugin_dir_url( __FILE__ ) . 'assets/images/logo.png';
 			$this->has_admin_settings    = true;
 			$this->is_pro                = false;
@@ -36,8 +36,8 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 			$this->documentation_url     = 'https://cf7apps.com/docs/integration/webhook';
 			$this->parent_menu           = 'integration';
 			$this->setting_tabs          = array(
-				'general' => __( 'Settings', 'cf7apps' ),
-				'logs'    => __( 'Logs', 'cf7apps' ),
+				'general' => __( 'Settings', 'contact-form-7-honeypot' ),
+				'logs'    => __( 'Logs', 'contact-form-7-honeypot' ),
 			);
 
 			$this->run();
@@ -128,28 +128,32 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 		 */
 		public function admin_settings() {
 			$general_fields = array(
-				'title'       => __( 'Webhook Settings', 'cf7apps' ),
+				'title'       => __( 'Webhook Settings', 'contact-form-7-honeypot' ),
 				'description' => '',
 				'notice'      => array(
 					'type'  => 'notice',
 					'class' => 'info',
-					'text'  => sprintf( __( 'Stuck? Check our Documentation on %s', 'cf7apps' ), '<a href="https://cf7apps.com/docs/integration/webhook" target="_blank"><u>' . __( 'Webhook', 'cf7apps' ) . '</u></a>' ),
+					'text'  => sprintf(
+						/* translators: %s: documentation page link HTML. */
+						__( 'Stuck? Check our Documentation on %s', 'contact-form-7-honeypot' ),
+						'<a href="https://cf7apps.com/docs/integration/webhook" target="_blank"><u>' . __( 'Webhook', 'contact-form-7-honeypot' ) . '</u></a>'
+					),
 				),
 				'is_enabled'  => array(
-					'title'   => __( 'Enable Webhook App', 'cf7apps' ),
+					'title'   => __( 'Enable Webhook App', 'contact-form-7-honeypot' ),
 					'type'    => 'checkbox',
 					'default' => false,
 				),
 				'global_settings' => array(
-					'title'   => __( 'Global Settings', 'cf7apps' ),
+					'title'   => __( 'Global Settings', 'contact-form-7-honeypot' ),
 					'type'    => 'checkbox',
 					'default' => false,
-					'help'    => __( 'Enable global settings, so they apply across all forms. These global settings will automatically sync with each individual form, where they can still be modified if needed.', 'cf7apps' ),
+					'help'    => __( 'Enable global settings, so they apply across all forms. These global settings will automatically sync with each individual form, where they can still be modified if needed.', 'contact-form-7-honeypot' ),
 				),
 			);
 
 			$general_fields['webhook_url'] = array(
-				'title'       => __( 'Webhook URL', 'cf7apps' ),
+				'title'       => __( 'Webhook URL', 'contact-form-7-honeypot' ),
 				'type'        => 'text',
 				'default'     => '',
 				'placeholder' => 'Webhook URL',
@@ -158,7 +162,7 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 			);
 
 			$general_fields['method'] = array(
-				'title'   => __( 'Method', 'cf7apps' ),
+				'title'   => __( 'Method', 'contact-form-7-honeypot' ),
 				'type'    => 'select',
 				'options' => self::get_method_options(),
 				'default' => 'POST',
@@ -166,40 +170,48 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 			);
 
 			$general_fields['data_type'] = array(
-				'title'   => __( 'Data Type', 'cf7apps' ),
+				'title'   => __( 'Data Type', 'contact-form-7-honeypot' ),
 				'type'    => 'select',
 				'options' => array(
-					'json' => __( 'JSON', 'cf7apps' ),
-					'form' => __( 'Form Data', 'cf7apps' ),
+					'json' => __( 'JSON', 'contact-form-7-honeypot' ),
+					'form' => __( 'Form Data', 'contact-form-7-honeypot' ),
 				),
 				'default' => 'json',
 				'class'   => 'inline-select xs',
 			);
 
 			$general_fields['headers'] = array(
-				'title'       => __( 'Request Headers', 'cf7apps' ),
+				'title'       => __( 'Request Headers', 'contact-form-7-honeypot' ),
 				'type'        => 'textarea',
 				'default'     => '{"Content-Type":"application/json"}',
 				'placeholder' => '{"Authorization":"Bearer TOKEN"}',
-				'help'        => __( 'Optional JSON object of headers to send with the webhook request.', 'cf7apps' ),
+				'help'        => __( 'Optional JSON object of headers to send with the webhook request.', 'contact-form-7-honeypot' ),
 				'collapsible' => true,
-				'pre_text'    => sprintf( __( 'When you need authentication/authorization.<br>You can add %s to your webhook request.', 'cf7apps' ), '<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" target="_blank" style="color: #208aae; text-decoration: underline;"><u>HTTP Headers</u></a>' ),
-				'post_text'   => __( 'One header by line, separated by colon. Example: Authorization: Bearer 99999999999999999999', 'cf7apps' ),
+				'pre_text'    => sprintf(
+					/* translators: %s: link to MDN HTTP Headers documentation. */
+					__( 'When you need authentication/authorization.<br>You can add %s to your webhook request.', 'contact-form-7-honeypot' ),
+					'<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" target="_blank" style="color: #208aae; text-decoration: underline;"><u>HTTP Headers</u></a>'
+				),
+				'post_text'   => __( 'One header by line, separated by colon. Example: Authorization: Bearer 99999999999999999999', 'contact-form-7-honeypot' ),
 			);
 
 			$general_fields['payload'] = array(
-				'title'       => __( 'Request Body', 'cf7apps' ),
+				'title'       => __( 'Request Body', 'contact-form-7-honeypot' ),
 				'type'        => 'textarea',
 				'default'     => '{"form_id":"{{form_id}}","fields":{{fields}}}',
-				'help'        => __( 'Use {{form_id}} and {{fields}} placeholders.', 'cf7apps' ),
+				'help'        => __( 'Use {{form_id}} and {{fields}} placeholders.', 'contact-form-7-honeypot' ),
 				'collapsible' => true,
-				'pre_text'    => __( 'When you need customize your request.<br><br><strong style="color: #0d2149;">BE CAREFUL!</strong> This can break your integration (check your quotes).<br><strong style="color: #0d2149;">REMEMBER:</strong> You can change field name with webhook config: [email* your_email webhook:email]', 'cf7apps' ),
-				'post_text'   => sprintf( __( 'To create your own body, you can replace values like in mail body (case sensitive).<br>Example: {"message": "Sir [your-name] from [your-city]." }<br>We will send your form data as JSON:<br><textarea style="width: 500px; min-height: 150px; font-family: monospace; background: #fff; border: 0.6px solid #8a8a8a; border-radius: 6px; padding: 10px; pointer-events: none;" readonly>%s</textarea><br>This is just an example of field names and will not reflect actual data or customizations.', 'cf7apps' ), "{\n    \"your-name\": \"??????\",\n    \"your-email\": \"??????\",\n    \"your-subject\": \"??????\",\n    \"your-message\": \"??????\"\n}" ),
+				'pre_text'    => __( 'When you need customize your request.<br><br><strong style="color: #0d2149;">BE CAREFUL!</strong> This can break your integration (check your quotes).<br><strong style="color: #0d2149;">REMEMBER:</strong> You can change field name with webhook config: [email* your_email webhook:email]', 'contact-form-7-honeypot' ),
+				'post_text'   => sprintf(
+					/* translators: %s: example JSON payload shown in a read-only textarea. */
+					__( 'To create your own body, you can replace values like in mail body (case sensitive).<br>Example: {"message": "Sir [your-name] from [your-city]." }<br>We will send your form data as JSON:<br><textarea style="width: 500px; min-height: 150px; font-family: monospace; background: #fff; border: 0.6px solid #8a8a8a; border-radius: 6px; padding: 10px; pointer-events: none;" readonly>%s</textarea><br>This is just an example of field names and will not reflect actual data or customizations.', 'contact-form-7-honeypot' ),
+					"{\n    \"your-name\": \"??????\",\n    \"your-email\": \"??????\",\n    \"your-subject\": \"??????\",\n    \"your-message\": \"??????\"\n}"
+				),
 			);
 
 			$general_fields['save_settings'] = array(
 				'type'  => 'save_button',
-				'text'  => __( 'Save Settings', 'cf7apps' ),
+				'text'  => __( 'Save Settings', 'contact-form-7-honeypot' ),
 				'class' => 'button-primary',
 			);
 
@@ -233,18 +245,22 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 			$settings['general']['fields']['notice'] = array(
 				'type'  => 'notice',
 				'class' => 'info',
-				'text'  => sprintf( __( 'Stuck? Check our Documentation on %s', 'cf7apps' ), '<a href="https://cf7apps.com/docs/integration/webhook" target="_blank"><u>' . __( 'Webhook', 'cf7apps' ) . '</u></a>' ),
+				'text'  => sprintf(
+					/* translators: %s: documentation page link HTML. */
+					__( 'Stuck? Check our Documentation on %s', 'contact-form-7-honeypot' ),
+					'<a href="https://cf7apps.com/docs/integration/webhook" target="_blank"><u>' . __( 'Webhook', 'contact-form-7-honeypot' ) . '</u></a>'
+				),
 			);
 
 			$settings['general']['fields']['is_enabled'] = array(
-				'title'    => __( 'Enable Webhook', 'cf7apps' ),
+				'title'    => __( 'Enable Webhook', 'contact-form-7-honeypot' ),
 				'type'     => 'checkbox',
 				'default'  => true,
 				'disabled' => ! $enabled,
 			);
 
 			$settings['general']['fields']['webhook_url'] = array(
-					'title'       => __( 'Webhook URL', 'cf7apps' ),
+					'title'       => __( 'Webhook URL', 'contact-form-7-honeypot' ),
 					'type'        => 'text',
 					'default'     => '',
 					'placeholder' => 'Webhook URL',
@@ -254,7 +270,7 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 				);
 
 				$settings['general']['fields']['method'] = array(
-					'title'    => __( 'Method', 'cf7apps' ),
+					'title'    => __( 'Method', 'contact-form-7-honeypot' ),
 					'type'     => 'select',
 					'options'  => self::get_method_options(),
 					'default'  => 'POST',
@@ -263,11 +279,11 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 				);
 
 				$settings['general']['fields']['data_type'] = array(
-					'title'    => __( 'Data Type', 'cf7apps' ),
+					'title'    => __( 'Data Type', 'contact-form-7-honeypot' ),
 					'type'     => 'select',
 					'options'  => array(
-						'json' => __( 'JSON', 'cf7apps' ),
-						'form' => __( 'Form Data', 'cf7apps' ),
+						'json' => __( 'JSON', 'contact-form-7-honeypot' ),
+						'form' => __( 'Form Data', 'contact-form-7-honeypot' ),
 					),
 					'default'  => 'json',
 					'disabled' => ! $enabled,
@@ -275,31 +291,39 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 				);
 
 				$settings['general']['fields']['headers'] = array(
-					'title'       => __( 'Request Headers', 'cf7apps' ),
+					'title'       => __( 'Request Headers', 'contact-form-7-honeypot' ),
 					'type'        => 'textarea',
 					'default'     => '{"Content-Type":"application/json"}',
 					'placeholder' => '{"Authorization":"Bearer TOKEN"}',
 					'disabled'    => ! $enabled,
-					'help'        => __( 'Optional JSON object of headers to send with the webhook request.', 'cf7apps' ),
+					'help'        => __( 'Optional JSON object of headers to send with the webhook request.', 'contact-form-7-honeypot' ),
 					'collapsible' => true,
-					'pre_text'    => sprintf( __( 'When you need authentication/authorization.<br>You can add %s to your webhook request.', 'cf7apps' ), '<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" target="_blank" style="color: #208aae; text-decoration: underline;"><u>HTTP Headers</u></a>' ),
-					'post_text'   => __( 'One header by line, separated by colon. Example: Authorization: Bearer 99999999999999999999', 'cf7apps' ),
+					'pre_text'    => sprintf(
+						/* translators: %s: link to MDN HTTP Headers documentation. */
+						__( 'When you need authentication/authorization.<br>You can add %s to your webhook request.', 'contact-form-7-honeypot' ),
+						'<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" target="_blank" style="color: #208aae; text-decoration: underline;"><u>HTTP Headers</u></a>'
+					),
+					'post_text'   => __( 'One header by line, separated by colon. Example: Authorization: Bearer 99999999999999999999', 'contact-form-7-honeypot' ),
 				);
 
 				$settings['general']['fields']['payload'] = array(
-					'title'       => __( 'Request Body', 'cf7apps' ),
+					'title'       => __( 'Request Body', 'contact-form-7-honeypot' ),
 					'type'        => 'textarea',
 					'default'     => '{"form_id":"{{form_id}}","fields":{{fields}}}',
 					'disabled'    => ! $enabled,
-					'help'        => __( 'Use {{form_id}} and {{fields}} placeholders.', 'cf7apps' ),
+					'help'        => __( 'Use {{form_id}} and {{fields}} placeholders.', 'contact-form-7-honeypot' ),
 					'collapsible' => true,
-					'pre_text'    => __( 'When you need customize your request.<br><br><strong style="color: #0d2149;">BE CAREFUL!</strong> This can break your integration (check your quotes).<br><strong style="color: #0d2149;">REMEMBER:</strong> You can change field name with webhook config: [email* your_email webhook:email]', 'cf7apps' ),
-					'post_text'   => sprintf( __( 'To create your own body, you can replace values like in mail body (case sensitive).<br>Example: {"message": "Sir [your-name] from [your-city]." }<br><br>We will send your form data as JSON:<br><br><textarea style="width: 500px; min-height: 150px; font-family: monospace; background: #fff; border: 0.6px solid #8a8a8a; border-radius: 6px; padding: 10px; pointer-events: none;" readonly>%s</textarea><br><br>This is just an example of field names and will not reflect actual data or customizations.', 'cf7apps' ), "{\n    \"your-name\": \"??????\",\n    \"your-email\": \"??????\",\n    \"your-subject\": \"??????\",\n    \"your-message\": \"??????\"\n}" ),
+					'pre_text'    => __( 'When you need customize your request.<br><br><strong style="color: #0d2149;">BE CAREFUL!</strong> This can break your integration (check your quotes).<br><strong style="color: #0d2149;">REMEMBER:</strong> You can change field name with webhook config: [email* your_email webhook:email]', 'contact-form-7-honeypot' ),
+					'post_text'   => sprintf(
+						/* translators: %s: example JSON payload shown in a read-only textarea. */
+						__( 'To create your own body, you can replace values like in mail body (case sensitive).<br>Example: {"message": "Sir [your-name] from [your-city]." }<br><br>We will send your form data as JSON:<br><br><textarea style="width: 500px; min-height: 150px; font-family: monospace; background: #fff; border: 0.6px solid #8a8a8a; border-radius: 6px; padding: 10px; pointer-events: none;" readonly>%s</textarea><br><br>This is just an example of field names and will not reflect actual data or customizations.', 'contact-form-7-honeypot' ),
+						"{\n    \"your-name\": \"??????\",\n    \"your-email\": \"??????\",\n    \"your-subject\": \"??????\",\n    \"your-message\": \"??????\"\n}"
+					),
 				);
 
 			$settings['general']['fields']['save_settings'] = array(
 				'type'     => 'save_button',
-				'text'     => __( 'Save Settings', 'cf7apps' ),
+				'text'     => __( 'Save Settings', 'contact-form-7-honeypot' ),
 				'class'    => 'button-primary',
 				'disabled' => ! $enabled,
 			);
@@ -944,7 +968,6 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 
 			if ( is_wp_error( $response ) ) {
 				$result['response_message'] = $response->get_error_message();
-				error_log( 'Webhook request failed: ' . $result['response_message'] );
 			} else {
 				$code = (int) wp_remote_retrieve_response_code( $response );
 				$body = wp_remote_retrieve_body( $response );
@@ -1016,7 +1039,7 @@ if ( ! class_exists( 'CF7Apps_Webhook' ) && class_exists( 'CF7Apps_App' ) ) :
 			$site_name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 			$subject   = sprintf(
 				/* translators: %s: site name */
-				__( '[%s] Webhook request failed', 'cf7apps' ),
+				__( '[%s] Webhook request failed', 'contact-form-7-honeypot' ),
 				$site_name
 			);
 

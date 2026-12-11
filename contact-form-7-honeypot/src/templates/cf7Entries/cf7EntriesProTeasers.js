@@ -7,15 +7,15 @@ import CF7AppsProToggleTeaser from '../../components/CF7AppsProToggleTeaser';
 const Cf7EntriesProTeasers = () => (
 	<div className="cf7apps-entries-pro-teasers">
 		<CF7AppsProToggleTeaser
-			label={ __( 'Auto Delete Activation', 'cf7apps' ) }
+			label={ __( 'Auto Delete Activation', 'contact-form-7-honeypot' ) }
 			help=""
 		/>
 		<CF7AppsProToggleTeaser
-			label={ __( 'Export Entries', 'cf7apps' ) }
+			label={ __( 'Export Entries', 'contact-form-7-honeypot' ) }
 			help=""
 		/>
 		<CF7AppsProToggleTeaser
-			label={ __( 'Entries Restriction', 'cf7apps' ) }
+			label={ __( 'Entries Restriction', 'contact-form-7-honeypot' ) }
 			help=""
 		/>
 	</div>

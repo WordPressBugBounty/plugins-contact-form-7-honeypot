@@ -1,0 +1,8 @@
+.cf7apps-cf-group[hidden],
+.cf7apps-cf-group.cf7apps-cf-hidden {
+	display: none !important;
+}
+
+.cf7apps-cf-group .wpcf7-not-valid-tip {
+	display: none;
+}

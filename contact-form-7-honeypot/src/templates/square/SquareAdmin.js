@@ -123,7 +123,7 @@ const SquareAdmin = ( { appSettings } ) => {
 
 	const locationSelectOptions = useMemo( () => {
 		const raw = locationOptions && typeof locationOptions === "object" ? locationOptions : {};
-		return { "": __( "Select a location", "cf7apps" ), ...raw };
+		return { "": __( "Select a location", "contact-form-7-honeypot" ), ...raw };
 	}, [ locationOptions ] );
 
 	const applyEnvironmentMode = ( mode ) => {
@@ -163,10 +163,10 @@ const SquareAdmin = ( { appSettings } ) => {
 				location_id: locationId,
 				location_ids: nextLocationIds,
 			} );
-			toast.success( __( "Great! Settings Saved Successfully", "cf7apps" ) );
+			toast.success( __( "Great! Settings Saved Successfully", "contact-form-7-honeypot" ) );
 			hydrateFromApi();
 		} else {
-			toast.error( __( "Error! Something Went Wrong", "cf7apps" ) );
+			toast.error( __( "Error! Something Went Wrong", "contact-form-7-honeypot" ) );
 		}
 	};
 
@@ -175,14 +175,14 @@ const SquareAdmin = ( { appSettings } ) => {
 			return;
 		}
 		if ( ! proBase ) {
-			toast.error( __( "CF7 Apps Pro is not active.", "cf7apps" ) );
+			toast.error( __( "CF7 Apps Pro is not active.", "contact-form-7-honeypot" ) );
 			return;
 		}
 		const url = `${ proBase }square/connect-url?mode=${ encodeURIComponent( environmentMode ) }`;
 		const res = await fetch( url, { headers: { "X-WP-Nonce": CF7Apps.nonce } } );
 		const json = await res.json().catch( () => ( {} ) );
 		if ( ! res.ok || ! json.url ) {
-			toast.error( json.message || __( "Could not start Square connection.", "cf7apps" ) );
+			toast.error( json.message || __( "Could not start Square connection.", "contact-form-7-honeypot" ) );
 			return;
 		}
 		window.location.href = json.url;
@@ -203,10 +203,10 @@ const SquareAdmin = ( { appSettings } ) => {
 		} );
 		setIsSaving( false );
 		if ( res.ok ) {
-			toast.success( __( "Disconnected from Square.", "cf7apps" ) );
+			toast.success( __( "Disconnected from Square.", "contact-form-7-honeypot" ) );
 			hydrateFromApi();
 		} else {
-			toast.error( __( "Could not disconnect.", "cf7apps" ) );
+			toast.error( __( "Could not disconnect.", "contact-form-7-honeypot" ) );
 		}
 	};
 
@@ -240,7 +240,7 @@ const SquareAdmin = ( { appSettings } ) => {
 	useEffect( () => {
 		const st = getOAuthReturnStatus( "cf7apps_square" );
 		if ( st === "connected" ) {
-			toast.success( __( "Square account connected.", "cf7apps" ) );
+			toast.success( __( "Square account connected.", "contact-form-7-honeypot" ) );
 			clearOAuthReturnStatus( "cf7apps_square" );
 			hydrateFromApi().then( ( snapshot ) => {
 				if ( snapshot ) {
@@ -248,7 +248,7 @@ const SquareAdmin = ( { appSettings } ) => {
 				}
 			} );
 		} else if ( st === "error" ) {
-			toast.error( __( "Connection failed. Please try again.", "cf7apps" ) );
+			toast.error( __( "Connection failed. Please try again.", "contact-form-7-honeypot" ) );
 			clearOAuthReturnStatus( "cf7apps_square" );
 		}
 	}, [ hydrateFromApi, showNoticeAfterAuth ] );
@@ -262,7 +262,7 @@ const SquareAdmin = ( { appSettings } ) => {
 				<PaymentGatewayEnvironmentNotices
 					showTestNotice={ showTestNotice }
 					showLiveNotice={ showLiveNotice }
-					gatewayLabel={ __( "Square", "cf7apps" ) }
+					gatewayLabel={ __( "Square", "contact-form-7-honeypot" ) }
 					onSwitchToLiveMode={ () => applyModeSelection( "live", applyEnvironmentMode ) }
 					onSwitchToTestMode={ () => applyModeSelection( "test", applyEnvironmentMode ) }
 				/>
@@ -271,7 +271,7 @@ const SquareAdmin = ( { appSettings } ) => {
 						type="info"
 						text={ __(
 							"Square Sandbox and test transactions are not shown in Payment Logs. Only live Square payments are recorded under Entries &gt; Payment Logs.",
-							"cf7apps"
+							"contact-form-7-honeypot"
 						) }
 					/>
 				) : null }
@@ -279,15 +279,15 @@ const SquareAdmin = ( { appSettings } ) => {
 				<div className="cf7apps-stripe-admin__fields">
 					<div className="cf7apps-stripe-admin__field">
 						<CF7AppsFormToggle
-							label={ __( "Enable Square Integration", "cf7apps" ) }
-							help={ __( "Accept payments in Contact Form 7 using Square", "cf7apps" ) }
+							label={ __( "Enable Square Integration", "contact-form-7-honeypot" ) }
+							help={ __( "Accept payments in Contact Form 7 using Square", "contact-form-7-honeypot" ) }
 							isSelected={ isEnabled }
 							onChange={ setIsEnabled }
 						/>
 					</div>
 
 					<div className="cf7apps-stripe-admin__field">
-						<div className="cf7apps-stripe-admin__label">{ __( "Environment Mode", "cf7apps" ) }</div>
+						<div className="cf7apps-stripe-admin__label">{ __( "Environment Mode", "contact-form-7-honeypot" ) }</div>
 						<div className="cf7apps-stripe-admin__radios">
 							<label className="cf7apps-stripe-admin__radio-row">
 								<input
@@ -297,10 +297,10 @@ const SquareAdmin = ( { appSettings } ) => {
 									onChange={ () => applyModeSelection( "live", applyEnvironmentMode ) }
 								/>
 								<span className="cf7apps-stripe-admin__radio-label">
-									<strong>{ __( "Live Mode", "cf7apps" ) }</strong>
+									<strong>{ __( "Live Mode", "contact-form-7-honeypot" ) }</strong>
 									{ " " }
 									<span className="cf7apps-stripe-admin__radio-label-note">
-										{ __( "(Process real transactions against your Square account)", "cf7apps" ) }
+										{ __( "(Process real transactions against your Square account)", "contact-form-7-honeypot" ) }
 									</span>
 								</span>
 							</label>
@@ -312,10 +312,10 @@ const SquareAdmin = ( { appSettings } ) => {
 									onChange={ () => applyModeSelection( "test", applyEnvironmentMode ) }
 								/>
 								<span className="cf7apps-stripe-admin__radio-label">
-									<strong>{ __( "Test Mode", "cf7apps" ) }</strong>
+									<strong>{ __( "Test Mode", "contact-form-7-honeypot" ) }</strong>
 									{ " " }
 									<span className="cf7apps-stripe-admin__radio-label-note">
-										{ __( "(Simulate transactions for testing purposes)", "cf7apps" ) }
+										{ __( "(Simulate transactions for testing purposes)", "contact-form-7-honeypot" ) }
 									</span>
 								</span>
 							</label>
@@ -323,20 +323,20 @@ const SquareAdmin = ( { appSettings } ) => {
 					</div>
 
 					<div className="cf7apps-stripe-admin__field cf7apps-stripe-admin__field--currency">
-						<div className="cf7apps-stripe-admin__label">{ __( "Default Currency", "cf7apps" ) }</div>
+						<div className="cf7apps-stripe-admin__label">{ __( "Default Currency", "contact-form-7-honeypot" ) }</div>
 						<input
 							type="text"
 							className="cf7apps-stripe-admin__readonly-input"
 							value={ defaultCurrency }
 							readOnly
 							disabled
-							placeholder={ __( "Connect Square to sync currency", "cf7apps" ) }
-							aria-label={ __( "Default currency (read-only)", "cf7apps" ) }
+							placeholder={ __( "Connect Square to sync currency", "contact-form-7-honeypot" ) }
+							aria-label={ __( "Default currency (read-only)", "contact-form-7-honeypot" ) }
 						/>
 						<p className="cf7apps-stripe-admin__field-help">
 							{ __(
 								"The currency is automatically synced with your Square account and reflects the default currency configured in your merchant dashboard.",
-								"cf7apps"
+								"contact-form-7-honeypot"
 							) }
 						</p>
 					</div>
@@ -344,7 +344,7 @@ const SquareAdmin = ( { appSettings } ) => {
 					<div className="cf7apps-stripe-admin__field cf7apps-stripe-admin__field--currency">
 						<CF7AppsSelectField
 							key={ `square-location-${ environmentMode }-${ Object.keys( locationOptions ).join( "," ) }` }
-							label={ __( "Location", "cf7apps" ) }
+							label={ __( "Location", "contact-form-7-honeypot" ) }
 							name="location_id"
 							options={ locationSelectOptions }
 							selected={ locationId }
@@ -355,13 +355,13 @@ const SquareAdmin = ( { appSettings } ) => {
 						<p className="cf7apps-stripe-admin__field-help">
 							{ __(
 								"Your selected Square location is used to process payments. If you have multiple locations, choose the one you want to associate with this form or site.",
-								"cf7apps"
+								"contact-form-7-honeypot"
 							) }
 						</p>
 					</div>
 
 					<div className="cf7apps-stripe-admin__field">
-						<div className="cf7apps-stripe-admin__label">{ __( "Square Connection", "cf7apps" ) }</div>
+						<div className="cf7apps-stripe-admin__label">{ __( "Square Connection", "contact-form-7-honeypot" ) }</div>
 						<div className="cf7apps-stripe-admin__connect-row">
 							{ showConnectButton && (
 								<button
@@ -382,7 +382,7 @@ const SquareAdmin = ( { appSettings } ) => {
 											/>
 										) : null }
 										<span className="cf7apps-stripe-admin__connect-text">
-											{ __( "Connect to Square", "cf7apps" ) }
+											{ __( "Connect to Square", "contact-form-7-honeypot" ) }
 										</span>
 									</span>
 								</button>
@@ -397,7 +397,7 @@ const SquareAdmin = ( { appSettings } ) => {
 						</div>
 						{ showConnectButton && ! canConnect && (
 							<p className="cf7apps-stripe-admin__connect-help">
-								{ __( "Save your settings before connecting your payment account.", "cf7apps" ) }
+								{ __( "Save your settings before connecting your payment account.", "contact-form-7-honeypot" ) }
 							</p>
 						) }
 						<p className="cf7apps-stripe-admin__dashboard-link-wrap">
@@ -408,10 +408,10 @@ const SquareAdmin = ( { appSettings } ) => {
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								{ __( "Visit Square Dashboard", "cf7apps" ) }
+								{ __( "Visit Square Dashboard", "contact-form-7-honeypot" ) }
 							</a>
 							<span className="cf7apps-stripe-admin__dashboard-link-note">
-								{ __( "to manage your account settings", "cf7apps" ) }
+								{ __( "to manage your account settings", "contact-form-7-honeypot" ) }
 							</span>
 						</p>
 					</div>
@@ -419,7 +419,7 @@ const SquareAdmin = ( { appSettings } ) => {
 
 				<div className="cf7apps-stripe-admin__actions cf7apps-form-settings-save">
 					<Button className="cf7apps-btn tertiary-primary" onClick={ onSave } isBusy={ isSaving }>
-						{ __( "Save Settings", "cf7apps" ) }
+						{ __( "Save Settings", "contact-form-7-honeypot" ) }
 					</Button>
 				</div>
 			</div>

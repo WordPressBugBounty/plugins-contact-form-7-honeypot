@@ -23,8 +23,8 @@ if ( ! class_exists( 'CF7Apps_Entries_App' ) && class_exists( 'CF7Apps_App' ) ) 
 		public function __construct() {
 			$this->id                 = 'cf7-entries';
 			$this->priority           = -1;
-			$this->title              = __( 'Entries', 'cf7apps' );
-			$this->description        = __( 'Access and manage all Contact Form 7 submissions in a centralized database with filtering and export options.', 'cf7apps' );
+			$this->title              = __( 'Entries', 'contact-form-7-honeypot' );
+			$this->description        = __( 'Access and manage all Contact Form 7 submissions in a centralized database with filtering and export options.', 'contact-form-7-honeypot' );
 			$this->icon               = plugin_dir_url( __FILE__ ) . 'assets/images/logo.svg';
 			$this->has_admin_settings = true;
 			$this->is_pro             = false;
@@ -32,8 +32,8 @@ if ( ! class_exists( 'CF7Apps_Entries_App' ) && class_exists( 'CF7Apps_App' ) ) 
 			$this->documentation_url  = 'https://cf7apps.com/docs/general/entries';
 			$this->parent_menu        = 'general';
 			$this->setting_tabs       = array(
-				'general' => __( 'General', 'cf7apps' ),
-				'entries' => __( 'Entries', 'cf7apps' ),
+				'general' => __( 'General', 'contact-form-7-honeypot' ),
+				'entries' => __( 'Entries', 'contact-form-7-honeypot' ),
 			);
 			$this->setting_tabs = apply_filters( 'cf7apps_entries_setting_tabs', $this->setting_tabs );
 
@@ -41,6 +41,7 @@ if ( ! class_exists( 'CF7Apps_Entries_App' ) && class_exists( 'CF7Apps_App' ) ) 
 			add_action( 'admin_init', array( $this, 'create_table' ) );
 			add_action( 'wpcf7_mail_sent', array( $this, 'save_form_information' ), 10, 1 );
 			add_action( 'admin_menu', array( $this, 'add_admin_menu' ), 20 );
+			add_filter( 'submenu_file', array( $this, 'filter_submenu_file_for_entries_screen' ), 99, 2 );
 			// Automatically remove stored entries when a Contact Form 7 form is permanently deleted.
 			add_action( 'before_delete_post', array( $this, 'delete_entries_on_form_delete' ) );
 		}
@@ -71,7 +72,7 @@ if ( ! class_exists( 'CF7Apps_Entries_App' ) && class_exists( 'CF7Apps_App' ) ) 
 					'form_ids'        => array(),
 					'all_forms_limit' => '10',
 					'limits'          => array(),
-					'message'         => __( 'This form is no longer accepting submissions. The entry limit has been reached.', 'cf7apps' ),
+					'message'         => __( 'This form is no longer accepting submissions. The entry limit has been reached.', 'contact-form-7-honeypot' ),
 				),
 			);
 		}
@@ -285,18 +286,72 @@ if ( ! class_exists( 'CF7Apps_Entries_App' ) && class_exists( 'CF7Apps_App' ) ) 
 		 * @since 3.1.0
 		 */
 		public function add_admin_menu() {
-			if ( $this->get_option( 'is_enabled' ) ) {
-				$rand = rand(1000, 9999);
-				add_submenu_page(
-					function_exists( 'cf7apps_get_cf7_parent_menu_slug' ) ? cf7apps_get_cf7_parent_menu_slug() : 'wpcf7',
-					__( 'Entries', 'cf7apps' ),
-					__( 'Entries', 'cf7apps' ),
-					'manage_options',
-					'admin.php?page=cf7apps&tab=entries' . $rand . '#/settings/cf7-entries/2',
-					null,
-					3
-				);
+			if ( ! $this->get_option( 'is_enabled' ) ) {
+				return;
 			}
+
+			$page_hook = add_submenu_page(
+				function_exists( 'cf7apps_get_cf7_parent_menu_slug' ) ? cf7apps_get_cf7_parent_menu_slug() : 'wpcf7',
+				__( 'Entries', 'contact-form-7-honeypot' ),
+				__( 'Entries', 'contact-form-7-honeypot' ),
+				'manage_options',
+				'cf7apps-entries',
+				'__return_null',
+				3
+			);
+
+			if ( $page_hook ) {
+				add_action( "load-{$page_hook}", array( $this, 'redirect_to_entries_screen' ) );
+			}
+		}
+
+		/**
+		 * Redirect the Contact Form 7 "Entries" submenu to the CF7 Apps entries screen.
+		 *
+		 * @since 3.10.0
+		 */
+		public function redirect_to_entries_screen() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'contact-form-7-honeypot' ) );
+			}
+
+			// Fragments cannot be sent in a Location header; hash is applied on the CF7 Apps screen.
+			wp_safe_redirect(
+				cf7apps_get_admin_page_url(
+					array( 'tab' => 'entries' )
+				)
+			);
+			exit;
+		}
+
+		/**
+		 * Highlight the CF7 "Entries" submenu while the React app renders on `page=cf7apps`.
+		 *
+		 * @since 3.10.0
+		 *
+		 * @param string $submenu_file The submenu file.
+		 * @param string $parent_file  The parent file.
+		 * @return string
+		 */
+		public function filter_submenu_file_for_entries_screen( $submenu_file, $parent_file ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+			if ( ! $this->get_option( 'is_enabled' ) ) {
+				return $submenu_file;
+			}
+
+			if ( ! isset( $_GET['page'] ) || cf7apps_get_admin_page_slug() !== $_GET['page'] ) {
+				return $submenu_file;
+			}
+
+			if ( ! isset( $_GET['tab'] ) ) {
+				return $submenu_file;
+			}
+
+			$tab = sanitize_text_field( wp_unslash( $_GET['tab'] ) );
+			if ( 0 !== strpos( $tab, 'entries' ) ) {
+				return $submenu_file;
+			}
+
+			return 'cf7apps-entries';
 		}
 
 		/**
@@ -353,25 +408,25 @@ if ( ! class_exists( 'CF7Apps_Entries_App' ) && class_exists( 'CF7Apps_App' ) ) 
 				'general' => array(
 					'fields' => array(
 						'general'  => array(
-							'title'       => __( 'Entries Settings', 'cf7apps' ),
-							'description' => __( '', 'cf7apps' ),
+							'title'       => __( 'Entries Settings', 'contact-form-7-honeypot' ),
 							'notice'      => array(
 								'type'  => 'notice',
 								'class' => 'info',
 								'text'  => sprintf(
-									__( 'Stuck? Check our Documentation on %s', 'cf7apps' ),
-									'<a href="https://cf7apps.com/docs/general/entries" target="_blank" rel="noopener noreferrer"><u>' . __( 'Entries', 'cf7apps' ) . '</u></a>'
+									/* translators: %s: documentation page link HTML. */
+									__( 'Stuck? Check our Documentation on %s', 'contact-form-7-honeypot' ),
+									'<a href="https://cf7apps.com/docs/general/entries" target="_blank" rel="noopener noreferrer"><u>' . __( 'Entries', 'contact-form-7-honeypot' ) . '</u></a>'
 								),
 							),
 							'is_enabled'    => array(
-								'title'   => __( 'Show Entries', 'cf7apps' ),
+								'title'   => __( 'Show Entries', 'contact-form-7-honeypot' ),
 								'type'    => 'checkbox',
 								'default' => false,
 							),
 							'template'      => 'cf7EntriesSettings',
 							'save_settings' => array(
 								'type'  => 'save_button',
-								'text'  => __( 'Save Settings', 'cf7apps' ),
+								'text'  => __( 'Save Settings', 'contact-form-7-honeypot' ),
 								'class' => 'button-primary',
 							),
 						),

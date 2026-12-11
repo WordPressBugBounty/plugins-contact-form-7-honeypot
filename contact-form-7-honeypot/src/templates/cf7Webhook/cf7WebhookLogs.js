@@ -74,7 +74,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 	const perPage = 10;
 
 	const formOptions = useMemo( () => {
-		const options = { 0: __( 'All Forms', 'cf7apps' ) };
+		const options = { 0: __( 'All Forms', 'contact-form-7-honeypot' ) };
 		Object.entries( forms ).forEach( ( [ id, title ] ) => {
 			if ( id !== '0' ) {
 				options[ id ] = title;
@@ -130,31 +130,31 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 	const handleBulk = async () => {
 		const ids = getSelectedIds();
 		if ( ! ids.length ) {
-			toast.error( __( 'Please select at least one log.', 'cf7apps' ) );
+			toast.error( __( 'Please select at least one log.', 'contact-form-7-honeypot' ) );
 			return;
 		}
 
 		if ( bulkAction === 'retry' ) {
 			const result = await retryWebhookLogs( ids );
 			if ( result ) {
-				toast.success( __( 'Selected webhooks retried.', 'cf7apps' ) );
+				toast.success( __( 'Selected webhooks retried.', 'contact-form-7-honeypot' ) );
 				await fetchLogs( currentPage );
 			} else {
-				toast.error( __( 'Retry failed.', 'cf7apps' ) );
+				toast.error( __( 'Retry failed.', 'contact-form-7-honeypot' ) );
 			}
 		} else if ( bulkAction === 'delete' ) {
-			if ( ! confirm( __( 'Delete selected webhook logs?', 'cf7apps' ) ) ) {
+			if ( ! confirm( __( 'Delete selected webhook logs?', 'contact-form-7-honeypot' ) ) ) {
 				return;
 			}
 			const result = await deleteWebhookLogs( ids );
 			if ( result ) {
-				toast.success( __( 'Selected logs deleted.', 'cf7apps' ) );
+				toast.success( __( 'Selected logs deleted.', 'contact-form-7-honeypot' ) );
 				await fetchLogs( 1 );
 			} else {
-				toast.error( __( 'Delete failed.', 'cf7apps' ) );
+				toast.error( __( 'Delete failed.', 'contact-form-7-honeypot' ) );
 			}
 		} else {
-			toast.error( __( 'Please select a bulk action.', 'cf7apps' ) );
+			toast.error( __( 'Please select a bulk action.', 'contact-form-7-honeypot' ) );
 		}
 	};
 
@@ -198,18 +198,18 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 							className="cf7apps-form-input cf7apps-bulk-action-select-field"
 							value={ bulkAction }
 							onChange={ ( e ) => setBulkAction( e.target.value ) }
-							aria-label={ __( 'Bulk Actions', 'cf7apps' ) }
+							aria-label={ __( 'Bulk Actions', 'contact-form-7-honeypot' ) }
 						>
-							<option value="null">{ __( 'Bulk Actions', 'cf7apps' ) }</option>
-							<option value="retry">{ __( 'Retry Selected', 'cf7apps' ) }</option>
-							<option value="delete">{ __( 'Clear Selected', 'cf7apps' ) }</option>
+							<option value="null">{ __( 'Bulk Actions', 'contact-form-7-honeypot' ) }</option>
+							<option value="retry">{ __( 'Retry Selected', 'contact-form-7-honeypot' ) }</option>
+							<option value="delete">{ __( 'Clear Selected', 'contact-form-7-honeypot' ) }</option>
 						</select>
 					</div>
 					<Button
 						className="cf7apps-btn tertiary-primary cf7apps-entries-toolbar__apply"
 						onClick={ handleBulk }
 					>
-						{ __( 'Apply', 'cf7apps' ) }
+						{ __( 'Apply', 'contact-form-7-honeypot' ) }
 					</Button>
 				</div>
 
@@ -226,7 +226,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 								setFilters( next );
 								fetchLogs( 1, next );
 							} }
-							aria-label={ __( 'All Forms', 'cf7apps' ) }
+							aria-label={ __( 'All Forms', 'contact-form-7-honeypot' ) }
 						>
 							{ Object.entries( formOptions ).map( ( [ id, title ] ) => (
 								<option key={ id } value={ id }>
@@ -240,7 +240,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 						<input
 							type="text"
 							className="cf7apps-form-input cf7apps-filter-text-field cf7apps-app-select-field"
-							placeholder={ __( 'Search', 'cf7apps' ) }
+							placeholder={ __( 'Search', 'contact-form-7-honeypot' ) }
 							value={ searchText }
 							onChange={ ( e ) => setSearchText( e.target.value ) }
 							onBlur={ applySearch }
@@ -285,7 +285,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 								setFilters( next );
 								fetchLogs( 1, next );
 							} }
-							placeHolder={ __( 'Select Date Range', 'cf7apps' ) }
+							placeHolder={ __( 'Select Date Range', 'contact-form-7-honeypot' ) }
 						/>
 					</div>
 
@@ -293,7 +293,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 						className="cf7apps-btn tertiary-secondary cf7apps-entries-toolbar__clear"
 						onClick={ clearFilters }
 					>
-						{ __( 'Clear Filter', 'cf7apps' ) }
+						{ __( 'Clear Filter', 'contact-form-7-honeypot' ) }
 					</Button>
 				</div>
 			</div>
@@ -314,12 +314,12 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 									} }
 								/>
 							</th>
-							<th>{ __( 'Form Name', 'cf7apps' ) }</th>
-							<th>{ __( 'Date & Time', 'cf7apps' ) }</th>
-							<th>{ __( 'Status', 'cf7apps' ) }</th>
-							<th>{ __( 'Method', 'cf7apps' ) }</th>
-							<th>{ __( 'Response', 'cf7apps' ) }</th>
-							<th>{ __( 'Action', 'cf7apps' ) }</th>
+							<th>{ __( 'Form Name', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Date & Time', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Status', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Method', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Response', 'contact-form-7-honeypot' ) }</th>
+							<th>{ __( 'Action', 'contact-form-7-honeypot' ) }</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -344,8 +344,8 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 											}
 										>
 											{ row.status === 'success'
-												? __( 'Success', 'cf7apps' )
-												: __( 'Failed', 'cf7apps' ) }
+												? __( 'Success', 'contact-form-7-honeypot' )
+												: __( 'Failed', 'contact-form-7-honeypot' ) }
 										</span>
 									</td>
 									<td>
@@ -367,7 +367,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 												} }
 											>
 												<VisibilityOutlinedIcon fontSize="inherit" />
-												{ __( 'View', 'cf7apps' ) }
+												{ __( 'View', 'contact-form-7-honeypot' ) }
 											</button>
 											<button
 												type="button"
@@ -375,15 +375,15 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 												onClick={ async () => {
 													const result = await retryWebhookLogs( [ row.id ] );
 													if ( result ) {
-														toast.success( __( 'Webhook retried.', 'cf7apps' ) );
+														toast.success( __( 'Webhook retried.', 'contact-form-7-honeypot' ) );
 														fetchLogs( currentPage );
 													} else {
-														toast.error( __( 'Retry failed.', 'cf7apps' ) );
+														toast.error( __( 'Retry failed.', 'contact-form-7-honeypot' ) );
 													}
 												} }
 											>
 												<ReplayOutlinedIcon fontSize="inherit" />
-												{ __( 'Retry', 'cf7apps' ) }
+												{ __( 'Retry', 'contact-form-7-honeypot' ) }
 											</button>
 										</div>
 									</td>
@@ -391,7 +391,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 							) )
 						) : (
 							<tr>
-								<td colSpan={ 7 }>{ __( 'No webhook logs found.', 'cf7apps' ) }</td>
+								<td colSpan={ 7 }>{ __( 'No webhook logs found.', 'contact-form-7-honeypot' ) }</td>
 							</tr>
 						) }
 					</tbody>
@@ -401,8 +401,8 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 			<div className="cf7apps-webhook-logs-footer">
 				<span className="cf7apps-webhook-logs-count">
 					{ total
-						? `${ __( 'Showing', 'cf7apps' ) } ${ showingFrom }–${ showingTo } ${ __( 'of', 'cf7apps' ) } ${ total } ${ __( 'entries', 'cf7apps' ) }`
-						: __( 'Showing 0 of 0 entries', 'cf7apps' ) }
+						? `${ __( 'Showing', 'contact-form-7-honeypot' ) } ${ showingFrom }–${ showingTo } ${ __( 'of', 'contact-form-7-honeypot' ) } ${ total } ${ __( 'entries', 'contact-form-7-honeypot' ) }`
+						: __( 'Showing 0 of 0 entries', 'contact-form-7-honeypot' ) }
 				</span>
 				<div className="cf7apps-entries-pagination">
 					<Button
@@ -425,7 +425,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 
 			{ showDetails && detail && (
 				<CF7AppsPopup
-					title={ __( 'Webhook Log Detail', 'cf7apps' ) }
+					title={ __( 'Webhook Log Detail', 'contact-form-7-honeypot' ) }
 					className="cf7apps-webhook-log-detail-popup"
 					onClose={ () => {
 						setShowDetails( false );
@@ -436,7 +436,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 						<div className="cf7apps-webhook-log-detail__meta">
 							<div className="cf7apps-webhook-log-detail__row">
 								<span className="cf7apps-webhook-log-detail__label">
-									{ __( 'Form', 'cf7apps' ) }
+									{ __( 'Form', 'contact-form-7-honeypot' ) }
 								</span>
 								<span className="cf7apps-webhook-log-detail__value">
 									{ detail.form_name || '—' }
@@ -444,7 +444,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 							</div>
 							<div className="cf7apps-webhook-log-detail__row">
 								<span className="cf7apps-webhook-log-detail__label">
-									{ __( 'Status', 'cf7apps' ) }
+									{ __( 'Status', 'contact-form-7-honeypot' ) }
 								</span>
 								<span className="cf7apps-webhook-log-detail__value">
 									<span
@@ -460,7 +460,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 							</div>
 							<div className="cf7apps-webhook-log-detail__row">
 								<span className="cf7apps-webhook-log-detail__label">
-									{ __( 'URL', 'cf7apps' ) }
+									{ __( 'URL', 'contact-form-7-honeypot' ) }
 								</span>
 								<span className="cf7apps-webhook-log-detail__value cf7apps-webhook-log-detail__value--mono">
 									{ detail.webhook_url || '—' }
@@ -468,7 +468,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 							</div>
 							<div className="cf7apps-webhook-log-detail__row">
 								<span className="cf7apps-webhook-log-detail__label">
-									{ __( 'Method', 'cf7apps' ) }
+									{ __( 'Method', 'contact-form-7-honeypot' ) }
 								</span>
 								<span className="cf7apps-webhook-log-detail__value">
 									<span className="cf7apps-webhook-log-method">
@@ -478,7 +478,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 							</div>
 							<div className="cf7apps-webhook-log-detail__row">
 								<span className="cf7apps-webhook-log-detail__label">
-									{ __( 'Response Code', 'cf7apps' ) }
+									{ __( 'Response Code', 'contact-form-7-honeypot' ) }
 								</span>
 								<span className="cf7apps-webhook-log-detail__value">
 									{ detail.response_code || '—' }
@@ -488,7 +488,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 
 						<div className="cf7apps-webhook-log-detail__block">
 							<div className="cf7apps-webhook-log-detail__block-title">
-								{ __( 'Response', 'cf7apps' ) }
+								{ __( 'Response', 'contact-form-7-honeypot' ) }
 							</div>
 							<pre className="cf7apps-webhook-log-detail__code">
 								{ detail.response_message || '—' }
@@ -497,7 +497,7 @@ const Cf7WebhookLogs = ( { appSettings } ) => {
 
 						<div className="cf7apps-webhook-log-detail__block">
 							<div className="cf7apps-webhook-log-detail__block-title">
-								{ __( 'Payload', 'cf7apps' ) }
+								{ __( 'Payload', 'contact-form-7-honeypot' ) }
 							</div>
 							<pre className="cf7apps-webhook-log-detail__code">
 								{ ( () => {

@@ -12,14 +12,14 @@ const PROMO_COPY = {
 		titleClass: 'cf7apps-recommended-plugin__title--smtp',
 		description: __(
 			'Fix Your WordPress Email Delivery Issues with Post SMTP',
-			'cf7apps'
+			'contact-form-7-honeypot'
 		),
 	},
 	'password-protected': {
 		titleClass: 'cf7apps-recommended-plugin__title--pp',
 		description: __(
 			'Protect your WordPress Site Content in Minutes with Password Protected',
-			'cf7apps'
+			'contact-form-7-honeypot'
 		),
 	},
 };
@@ -54,7 +54,7 @@ const CF7AppsRecommendedPlugins = () => {
 		if ( ! result || result.error ) {
 			toast.error(
 				result?.error ||
-					__( 'Could not install or activate the plugin. Please try again.', 'cf7apps' )
+					__( 'Could not install or activate the plugin. Please try again.', 'contact-form-7-honeypot' )
 			);
 			return;
 		}
@@ -62,8 +62,8 @@ const CF7AppsRecommendedPlugins = () => {
 		setPlugins( result.data );
 		toast.success(
 			plugin.status === 'installed'
-				? __( 'Plugin activated successfully.', 'cf7apps' )
-				: __( 'Plugin installed and activated successfully.', 'cf7apps' )
+				? __( 'Plugin activated successfully.', 'contact-form-7-honeypot' )
+				: __( 'Plugin installed and activated successfully.', 'contact-form-7-honeypot' )
 		);
 		if ( plugin.redirect_url ) {
 			setTimeout( () => {
@@ -83,10 +83,10 @@ const CF7AppsRecommendedPlugins = () => {
 	return (
 		<section
 			className="cf7apps-sidebar-block cf7apps-recommended-plugins"
-			aria-label={ __( 'Supercharge Your Workflow', 'cf7apps' ) }
+			aria-label={ __( 'Supercharge Your Workflow', 'contact-form-7-honeypot' ) }
 		>
 			<h3 className="cf7apps-sidebar-block__title">
-				{ __( 'Supercharge Your Workflow', 'cf7apps' ) }
+				{ __( 'Supercharge Your Workflow', 'contact-form-7-honeypot' ) }
 			</h3>
 			{ isLoading ? (
 				<CF7AppsSkeletonLoader count={ 2 } height={ 88 } width="100%" />
@@ -127,7 +127,7 @@ const CF7AppsRecommendedPlugins = () => {
 										onClick={ () => handleAction( plugin ) }
 									>
 										{ busySlug === plugin.slug
-											? __( 'Please wait…', 'cf7apps' )
+											? __( 'Please wait…', 'contact-form-7-honeypot' )
 											: plugin.button_label }
 									</button>
 								) : (

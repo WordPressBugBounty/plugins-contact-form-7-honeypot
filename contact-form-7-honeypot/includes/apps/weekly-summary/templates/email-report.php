@@ -46,7 +46,7 @@ if ( ! function_exists( 'cf7apps_weekly_summary_email_image_src' ) ) {
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="color-scheme" content="light only">
 	<meta name="supported-color-schemes" content="light">
-	<title><?php esc_html_e( 'Weekly Forms Summary', 'cf7apps' ); ?></title>
+	<title><?php esc_html_e( 'Weekly Forms Summary', 'contact-form-7-honeypot' ); ?></title>
 	<style type="text/css">
 		:root {
 			color-scheme: light only;
@@ -171,7 +171,7 @@ if ( ! function_exists( 'cf7apps_weekly_summary_email_image_src' ) ) {
 					<tr>
 						<td class="email-logo-padding" style="padding:40px 32px 24px;" align="center">
 							<?php if ( ! empty( $logo_url ) ) : ?>
-								<img src="<?php echo cf7apps_weekly_summary_email_image_src( $logo_url ); ?>" alt="<?php esc_attr_e( 'CF7 Apps', 'cf7apps' ); ?>" width="260" style="display:block;width:260px;max-width:100%;height:auto;border:0;">
+								<img src="<?php echo esc_attr( cf7apps_weekly_summary_email_image_src( $logo_url ) ); ?>" alt="<?php esc_attr_e( 'CF7 Apps', 'contact-form-7-honeypot' ); ?>" width="260" style="display:block;width:260px;max-width:100%;height:auto;border:0;">
 							<?php else : ?>
 								<p style="margin:0;font-size:24px;font-weight:700;color:#0d2149;">CF7 Apps</p>
 							<?php endif; ?>
@@ -180,13 +180,13 @@ if ( ! function_exists( 'cf7apps_weekly_summary_email_image_src' ) ) {
 					<tr>
 						<td class="email-section-padding" style="padding:0 32px 16px;">
 							<h1 class="email-title" style="margin:0 0 24px;font-size:24px;line-height:1.3;font-weight:700;color:#21222f;text-align:center;">
-								<?php esc_html_e( 'Weekly Forms Summary', 'cf7apps' ); ?>
+								<?php esc_html_e( 'Weekly Forms Summary', 'contact-form-7-honeypot' ); ?>
 							</h1>
 							<p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#21222f;">
-								<?php esc_html_e( 'Hi there,', 'cf7apps' ); ?>
+								<?php esc_html_e( 'Hi there,', 'contact-form-7-honeypot' ); ?>
 							</p>
 							<p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:#21222f;">
-								<?php esc_html_e( 'Here’s a quick look at how your forms performed over the past week.', 'cf7apps' ); ?>
+								<?php esc_html_e( 'Here’s a quick look at how your forms performed over the past week.', 'contact-form-7-honeypot' ); ?>
 							</p>
 						</td>
 					</tr>
@@ -202,12 +202,12 @@ if ( ! function_exists( 'cf7apps_weekly_summary_email_image_src' ) ) {
 														<tr>
 															<?php if ( ! empty( $page_icon_url ) ) : ?>
 																<td class="email-stat-icon-cell" width="50" valign="top" style="width:50px;padding-right:10px;vertical-align:top;">
-																	<img class="email-stat-icon" src="<?php echo cf7apps_weekly_summary_email_image_src( $page_icon_url ); ?>" alt="" width="40" height="40" style="display:block;width:40px;height:40px;border:0;">
+																	<img class="email-stat-icon" src="<?php echo esc_attr( cf7apps_weekly_summary_email_image_src( $page_icon_url ) ); ?>" alt="" width="40" height="40" style="display:block;width:40px;height:40px;border:0;">
 																</td>
 															<?php endif; ?>
 															<td valign="top" class="email-stat-text" style="vertical-align:top;font-size:16px;line-height:1.4;font-weight:700;color:#21222f;">
-																<span class="email-stat-label-long"><?php esc_html_e( 'Total entries this week:', 'cf7apps' ); ?></span>
-																<span class="email-stat-label-short"><?php esc_html_e( 'Entries this week:', 'cf7apps' ); ?></span>
+																<span class="email-stat-label-long"><?php esc_html_e( 'Total entries this week:', 'contact-form-7-honeypot' ); ?></span>
+																<span class="email-stat-label-short"><?php esc_html_e( 'Entries this week:', 'contact-form-7-honeypot' ); ?></span>
 															</td>
 															<td class="email-stat-badge-cell" width="72" valign="top" align="right" style="width:72px;padding-left:8px;vertical-align:top;white-space:nowrap;">
 																<span class="email-stat-badge" style="display:inline-block;padding:6px 20px;border:1px solid #208aae;border-radius:6px;font-size:18px;font-weight:700;color:#208aae;white-space:nowrap;">
@@ -225,12 +225,12 @@ if ( ! function_exists( 'cf7apps_weekly_summary_email_image_src' ) ) {
 															<tr>
 																<?php if ( ! empty( $spam_icon_url ) ) : ?>
 																	<td class="email-stat-icon-cell" width="50" valign="top" style="width:50px;padding-right:10px;vertical-align:top;">
-																		<img class="email-stat-icon" src="<?php echo cf7apps_weekly_summary_email_image_src( $spam_icon_url ); ?>" alt="" width="40" height="40" style="display:block;width:40px;height:40px;border:0;">
+																		<img class="email-stat-icon" src="<?php echo esc_attr( cf7apps_weekly_summary_email_image_src( $spam_icon_url ) ); ?>" alt="" width="40" height="40" style="display:block;width:40px;height:40px;border:0;">
 																	</td>
 																<?php endif; ?>
 																<td valign="top" class="email-stat-text" style="vertical-align:top;font-size:16px;line-height:1.4;font-weight:700;color:#21222f;">
-																	<span class="email-stat-label-long"><?php esc_html_e( 'Total Spam entries this week:', 'cf7apps' ); ?></span>
-																	<span class="email-stat-label-short"><?php esc_html_e( 'Spam entries this week:', 'cf7apps' ); ?></span>
+																	<span class="email-stat-label-long"><?php esc_html_e( 'Total Spam entries this week:', 'contact-form-7-honeypot' ); ?></span>
+																	<span class="email-stat-label-short"><?php esc_html_e( 'Spam entries this week:', 'contact-form-7-honeypot' ); ?></span>
 																</td>
 																<td class="email-stat-badge-cell" width="72" valign="top" align="right" style="width:72px;padding-left:8px;vertical-align:top;white-space:nowrap;">
 																	<span class="email-stat-badge" style="display:inline-block;padding:6px 20px;border:1px solid #208aae;border-radius:6px;font-size:18px;font-weight:700;color:#208aae;white-space:nowrap;">
@@ -253,10 +253,10 @@ if ( ! function_exists( 'cf7apps_weekly_summary_email_image_src' ) ) {
 							<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border:1px solid #eeeeee;border-radius:10px;overflow:hidden;border-collapse:separate;border-spacing:0;">
 								<tr>
 									<td class="email-forms-header" width="75%" style="width:75%;padding:12px 20px;background-color:#f4f4f5;font-size:14px;font-weight:700;color:#21222f;border-top-left-radius:9px;">
-										<?php esc_html_e( 'Forms', 'cf7apps' ); ?>
+										<?php esc_html_e( 'Forms', 'contact-form-7-honeypot' ); ?>
 									</td>
 									<td class="email-forms-header" width="25%" align="right" style="width:25%;padding:12px 20px;background-color:#f4f4f5;font-size:14px;font-weight:700;color:#21222f;border-top-right-radius:9px;">
-										<?php esc_html_e( 'Entries', 'cf7apps' ); ?>
+										<?php esc_html_e( 'Entries', 'contact-form-7-honeypot' ); ?>
 									</td>
 								</tr>
 								<?php if ( ! empty( $by_form ) ) : ?>
@@ -275,9 +275,9 @@ if ( ! function_exists( 'cf7apps_weekly_summary_email_image_src' ) ) {
 										<td class="email-empty-row" colspan="2" style="padding:16px 20px;border-top:1px solid #eeeeee;font-size:14px;color:#717171;">
 											<?php
 											if ( empty( $entries_available ) ) {
-												esc_html_e( 'No entry data is available. Enable the CF7 Entries app to track submissions.', 'cf7apps' );
+												esc_html_e( 'No entry data is available. Enable the CF7 Entries app to track submissions.', 'contact-form-7-honeypot' );
 											} else {
-												esc_html_e( 'No submissions were received during this reporting period.', 'cf7apps' );
+												esc_html_e( 'No submissions were received during this reporting period.', 'contact-form-7-honeypot' );
 											}
 											?>
 										</td>
@@ -289,11 +289,11 @@ if ( ! function_exists( 'cf7apps_weekly_summary_email_image_src' ) ) {
 					<tr>
 						<td class="email-footer-padding email-section-padding" style="padding:0 32px 32px;">
 							<p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:#21222f;">
-								<?php esc_html_e( 'Thanks for using CF7 Apps we’re happy to help you keep track of your submissions!', 'cf7apps' ); ?>
+								<?php esc_html_e( 'Thanks for using CF7 Apps we’re happy to help you keep track of your submissions!', 'contact-form-7-honeypot' ); ?>
 							</p>
 							<p style="margin:0;font-size:14px;line-height:1.5;color:#21222f;">
-								<?php esc_html_e( 'Warm regards,', 'cf7apps' ); ?><br>
-								<strong style="color:#208aae;"><?php esc_html_e( 'CF7 Apps Team', 'cf7apps' ); ?></strong>
+								<?php esc_html_e( 'Warm regards,', 'contact-form-7-honeypot' ); ?><br>
+								<strong style="color:#208aae;"><?php esc_html_e( 'CF7 Apps Team', 'contact-form-7-honeypot' ); ?></strong>
 							</p>
 						</td>
 					</tr>

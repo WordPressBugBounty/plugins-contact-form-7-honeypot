@@ -258,7 +258,7 @@ const PaymentFormSettingsFields = ( {
 			if ( key === 'customer_email' ) {
 				reordered.accordion_payment = {
 					type: 'collapsible_section',
-					title: __( 'Payment Settings', 'cf7apps' ),
+					title: __( 'Payment Settings', 'contact-form-7-honeypot' ),
 					collapsible: true,
 					default_open: true,
 					child_keys: paymentChildKeys,
@@ -499,8 +499,8 @@ const PaymentFormSettingsFields = ( {
 					{ hasFieldError && isRedirectUrlField ? (
 						<p className="cf7apps-payment-field__error">
 							{ fieldKey === 'success_url'
-								? __( 'Success URL is required.', 'cf7apps' )
-								: __( 'Failure URL is required.', 'cf7apps' ) }
+								? __( 'Success URL is required.', 'contact-form-7-honeypot' )
+								: __( 'Failure URL is required.', 'contact-form-7-honeypot' ) }
 						</p>
 					) : null }
 				</div>
@@ -747,7 +747,7 @@ const PaymentFormSettingsFields = ( {
 							/* translators: %s: payment gateway name (Stripe, PayPal, Square) */
 							__(
 								'%s is already enabled for this form. Only one payment gateway can be active per form. Enable this gateway and save to switch.',
-								'cf7apps'
+								'contact-form-7-honeypot'
 							),
 							otherGatewayLabel
 						) }
@@ -761,7 +761,7 @@ const PaymentFormSettingsFields = ( {
 							/* translators: %s: payment gateway name (Stripe, PayPal, Square) */
 							__(
 								'Saving will disable %s and enable this gateway for this form.',
-								'cf7apps'
+								'contact-form-7-honeypot'
 							),
 							otherGatewayLabel
 						) }

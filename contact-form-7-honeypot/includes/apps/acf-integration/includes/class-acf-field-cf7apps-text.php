@@ -6,6 +6,8 @@
  * @package Contact Form 7 Apps
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( 'ACF_Field_CF7Apps_Text' ) && class_exists( 'acf_field' ) ) {
 	class ACF_Field_CF7Apps_Text extends acf_field {
 
@@ -16,7 +18,7 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Text' ) && class_exists( 'acf_field' ) )
 		 */
 		function initialize() {
 			$this->name     = 'cf7apps_text';
-			$this->label    = __( 'CF7Apps Text', 'cf7apps' );
+			$this->label    = __( 'CF7Apps Text', 'contact-form-7-honeypot' );
 			$this->category = 'CF7Apps';
 			$this->defaults = array(
 				'default_value' => '',
@@ -38,8 +40,8 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Text' ) && class_exists( 'acf_field' ) )
 			acf_render_field_setting(
 				$field,
 				array(
-					'label'        => __( 'Default Value', 'acf' ),
-					'instructions' => __( 'Appears when creating a new post', 'acf' ),
+					'label'        => __( 'Default Value', 'contact-form-7-honeypot' ),
+					'instructions' => __( 'Appears when creating a new post', 'contact-form-7-honeypot' ),
 					'type'         => 'text',
 					'name'         => 'default_value',
 				)
@@ -49,8 +51,8 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Text' ) && class_exists( 'acf_field' ) )
 			acf_render_field_setting(
 				$field,
 				array(
-					'label'        => __( 'Placeholder Text', 'acf' ),
-					'instructions' => __( 'Appears within the input', 'acf' ),
+					'label'        => __( 'Placeholder Text', 'contact-form-7-honeypot' ),
+					'instructions' => __( 'Appears within the input', 'contact-form-7-honeypot' ),
 					'type'         => 'text',
 					'name'         => 'placeholder',
 				)
@@ -60,8 +62,8 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Text' ) && class_exists( 'acf_field' ) )
 			acf_render_field_setting(
 				$field,
 				array(
-					'label'        => __( 'Character Limit', 'acf' ),
-					'instructions' => __( 'Leave blank for no limit', 'acf' ),
+					'label'        => __( 'Character Limit', 'contact-form-7-honeypot' ),
+					'instructions' => __( 'Leave blank for no limit', 'contact-form-7-honeypot' ),
 					'type'         => 'number',
 					'name'         => 'maxlength',
 				)
@@ -71,8 +73,8 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Text' ) && class_exists( 'acf_field' ) )
 			acf_render_field_setting(
 				$field,
 				array(
-					'label'        => __( 'Prepend', 'acf' ),
-					'instructions' => __( 'Appears before the input', 'acf' ),
+					'label'        => __( 'Prepend', 'contact-form-7-honeypot' ),
+					'instructions' => __( 'Appears before the input', 'contact-form-7-honeypot' ),
 					'type'         => 'text',
 					'name'         => 'prepend',
 				)
@@ -82,8 +84,8 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Text' ) && class_exists( 'acf_field' ) )
 			acf_render_field_setting(
 				$field,
 				array(
-					'label'        => __( 'Append', 'acf' ),
-					'instructions' => __( 'Appears after the input', 'acf' ),
+					'label'        => __( 'Append', 'contact-form-7-honeypot' ),
+					'instructions' => __( 'Appears after the input', 'contact-form-7-honeypot' ),
 					'type'         => 'text',
 					'name'         => 'append',
 				)
@@ -112,14 +114,15 @@ if ( ! class_exists( 'ACF_Field_CF7Apps_Text' ) && class_exists( 'acf_field' ) )
 				$atts['maxlength'] = $field['maxlength'];
 			}
 
-			$prepend = $field['prepend'] ? '<div class="acf-input-prepend">' . esc_html( $field['prepend'] ) . '</div>' : '';
-			$append  = $field['append'] ? '<div class="acf-input-append">' . esc_html( $field['append'] ) . '</div>' : '';
-
 			?>
 			<div class="acf-input-wrap">
-				<?php echo $prepend; ?>
-				<input <?php echo acf_esc_attrs( $atts ); ?> />
-				<?php echo $append; ?>
+				<?php if ( ! empty( $field['prepend'] ) ) : ?>
+					<div class="acf-input-prepend"><?php echo esc_html( $field['prepend'] ); ?></div>
+				<?php endif; ?>
+				<input <?php echo acf_esc_attrs( $atts ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by acf_esc_attrs(). ?> />
+				<?php if ( ! empty( $field['append'] ) ) : ?>
+					<div class="acf-input-append"><?php echo esc_html( $field['append'] ); ?></div>
+				<?php endif; ?>
 			</div>
 			<?php
 		}

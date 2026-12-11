@@ -12,6 +12,7 @@ import { getCF7AppsAssetsURL } from '../../utils/appCardTheme';
 import { toast } from 'react-toastify';
 import { DeleteOutlined, VisibilityOutlined, CalendarMonthOutlined } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
+import { highlightCf7EntriesSubmenu } from '../../utils/highlightCf7EntriesSubmenu';
 
 const getCf7AppsAdminUrl = () => {
 	if ( typeof CF7Apps !== 'undefined' && CF7Apps.appIndexURL ) {
@@ -95,14 +96,14 @@ const getPaymentDashboardLink = ( payment ) => {
     }
 
     const labels = {
-        stripe: __( 'Visit in Stripe Dashboard', 'cf7apps' ),
-        paypal: __( 'Visit in PayPal Dashboard', 'cf7apps' ),
-        square: __( 'Visit in Square Dashboard', 'cf7apps' ),
+        stripe: __( 'Visit in Stripe Dashboard', 'contact-form-7-honeypot' ),
+        paypal: __( 'Visit in PayPal Dashboard', 'contact-form-7-honeypot' ),
+        square: __( 'Visit in Square Dashboard', 'contact-form-7-honeypot' ),
     };
 
     return {
         url,
-        label: labels[ methodKey ] || __( 'Visit payment dashboard', 'cf7apps' ),
+        label: labels[ methodKey ] || __( 'Visit payment dashboard', 'contact-form-7-honeypot' ),
     };
 };
 
@@ -176,10 +177,10 @@ const Cf7PaymentLogs = () => {
     }
 
     const paymentMethodFilterOptions = {
-        all: __( 'Filter', 'cf7apps' ),
-        stripe: __( 'Stripe', 'cf7apps' ),
-        paypal: __( 'PayPal', 'cf7apps' ),
-        square: __( 'Square', 'cf7apps' ),
+        all: __( 'Filter', 'contact-form-7-honeypot' ),
+        stripe: __( 'Stripe', 'contact-form-7-honeypot' ),
+        paypal: __( 'PayPal', 'contact-form-7-honeypot' ),
+        square: __( 'Square', 'contact-form-7-honeypot' ),
     };
 
     const fetchPaymentLogs = async ( isInitial = false, page = 1, filters = searchParam ) => {
@@ -225,17 +226,7 @@ const Cf7PaymentLogs = () => {
         } else {
             fetchEntries( true );
         }
-        const urlParams = new URLSearchParams(window.location.search);
-
-        if ( urlParams.get('page') === 'cf7apps' && urlParams.get('tab') && urlParams.get('tab').startsWith('entries') ) {
-            const submenuItems = document.querySelectorAll('#toplevel_page_wpcf7 .wp-submenu li');
-            submenuItems.forEach(li => li.classList.remove('current'));
-            const entriesMenu = Array.from(document.querySelectorAll('#toplevel_page_wpcf7 .wp-submenu a'))
-                .find(link => link.textContent.trim() === 'Entries');
-            if (entriesMenu) {
-                entriesMenu.parentElement.classList.add('current');
-            }
-        }
+        highlightCf7EntriesSubmenu();
     }, [ isPaymentLogsTab, hasPro ]);
 
     if ( isPaymentLogsTab && ! hasPro ) {
@@ -250,7 +241,7 @@ const Cf7PaymentLogs = () => {
     let handleDeleteButton = ( e, id ) => {
         e.preventDefault();
 
-        if ( ! confirm( __( 'Are you sure you want to delete this entry?', 'cf7apps' ) ) ) {
+        if ( ! confirm( __( 'Are you sure you want to delete this entry?', 'contact-form-7-honeypot' ) ) ) {
             return;
         }
 
@@ -258,7 +249,7 @@ const Cf7PaymentLogs = () => {
         deleteRequest
             .then( ( response ) => {
                 if ( response ) {
-                    toast.success( isPaymentLogsTab ? __( 'Payment log deleted successfully', 'cf7apps' ) : __( 'Entry deleted successfully', 'cf7apps' ) );
+                    toast.success( isPaymentLogsTab ? __( 'Payment log deleted successfully', 'contact-form-7-honeypot' ) : __( 'Entry deleted successfully', 'contact-form-7-honeypot' ) );
                     if ( isPaymentLogsTab ) {
                         const logs = logsState.logs.filter( log => log.id !== id );
                         setLogsState( {
@@ -275,11 +266,11 @@ const Cf7PaymentLogs = () => {
                         }
                     }
                 } else {
-                    toast.error( isPaymentLogsTab ? __( 'Failed to delete payment log', 'cf7apps' ) : __( 'Failed to delete entry', 'cf7apps' ) );
+                    toast.error( isPaymentLogsTab ? __( 'Failed to delete payment log', 'contact-form-7-honeypot' ) : __( 'Failed to delete entry', 'contact-form-7-honeypot' ) );
                 }
             } )
             .catch( ( error ) => {
-                toast.error( isPaymentLogsTab ? __( 'An error occurred while deleting the payment log', 'cf7apps' ) : __( 'An error occurred while deleting the entry', 'cf7apps' ) );
+                toast.error( isPaymentLogsTab ? __( 'An error occurred while deleting the payment log', 'contact-form-7-honeypot' ) : __( 'An error occurred while deleting the entry', 'contact-form-7-honeypot' ) );
             } );
     }
 
@@ -292,7 +283,7 @@ const Cf7PaymentLogs = () => {
 
     let handleBulkAction = ( action, entries ) => {
         if ( 'null' === action ) {
-            toast.error( __( 'Please select an action', 'cf7apps' ) );
+            toast.error( __( 'Please select an action', 'contact-form-7-honeypot' ) );
             return;
         }
 
@@ -302,7 +293,7 @@ const Cf7PaymentLogs = () => {
         }
 
         if ( 'delete' === action ) {
-            if ( ! confirm( __( 'Are you sure you want to delete the selected entries?', 'cf7apps' ) ) ) {
+            if ( ! confirm( __( 'Are you sure you want to delete the selected entries?', 'contact-form-7-honeypot' ) ) ) {
                 return;
             }
 
@@ -310,7 +301,7 @@ const Cf7PaymentLogs = () => {
             bulkDeleteRequest
                 .then( ( response ) => {
                     if ( response ) {
-                        toast.success( isPaymentLogsTab ? __( 'Payment logs deleted successfully', 'cf7apps' ) : __( 'Entries deleted successfully', 'cf7apps' ) );
+                        toast.success( isPaymentLogsTab ? __( 'Payment logs deleted successfully', 'contact-form-7-honeypot' ) : __( 'Entries deleted successfully', 'contact-form-7-honeypot' ) );
                         if ( isPaymentLogsTab ) {
                             const newLogs = logsState.logs.filter( log => ! entries.includes( `${ log.id }` ) );
                             setLogsState( {
@@ -327,11 +318,11 @@ const Cf7PaymentLogs = () => {
                             }
                         }
                     } else {
-                        toast.error( isPaymentLogsTab ? __( 'Failed to delete payment logs', 'cf7apps' ) : __( 'Failed to delete entries', 'cf7apps' ) );
+                        toast.error( isPaymentLogsTab ? __( 'Failed to delete payment logs', 'contact-form-7-honeypot' ) : __( 'Failed to delete entries', 'contact-form-7-honeypot' ) );
                     }
                 } )
                 .catch( ( error ) => {
-                    toast.error( isPaymentLogsTab ? __( 'An error occurred while deleting payment logs', 'cf7apps' ) : __( 'An error occurred while deleting entries', 'cf7apps' ) );
+                    toast.error( isPaymentLogsTab ? __( 'An error occurred while deleting payment logs', 'contact-form-7-honeypot' ) : __( 'An error occurred while deleting entries', 'contact-form-7-honeypot' ) );
                 } );
         }
 
@@ -352,9 +343,9 @@ const Cf7PaymentLogs = () => {
         setIsExporting( false );
 
         if ( exported ) {
-            toast.success( __( 'CSV exported successfully.', 'cf7apps' ) );
+            toast.success( __( 'CSV exported successfully.', 'contact-form-7-honeypot' ) );
         } else {
-            toast.error( __( 'Failed to export CSV.', 'cf7apps' ) );
+            toast.error( __( 'Failed to export CSV.', 'contact-form-7-honeypot' ) );
         }
     };
 
@@ -524,7 +515,7 @@ const Cf7PaymentLogs = () => {
                 <div className={ `cf7apps-template-cf7-entries${ isPaymentLogsTab ? ' cf7apps-payment-logs-view' : '' }` }>
 
                     { showDetails && entryData && ! isPaymentLogsTab && (
-                            <CF7AppsPopup title={ __( 'Email Details', 'cf7apps' ) } onClose={ () => { setShowDetails( false ); setEntryData( false ); } }>
+                            <CF7AppsPopup title={ __( 'Email Details', 'contact-form-7-honeypot' ) } onClose={ () => { setShowDetails( false ); setEntryData( false ); } }>
                                 <p className={ 'cf7apps-entry-date' }>
                                     <CalendarMonthOutlined style={ { marginBottom: '-2px', marinRight: '5px', } } fontSize={ '14px' } />
                                     { entryData.date_time }
@@ -534,8 +525,8 @@ const Cf7PaymentLogs = () => {
                                     <table width={ '100%' }>
                                         <thead>
                                         <tr>
-                                            <th style={ { textAlign: 'left' } }>{ __( 'Fields', 'cf7apps' ) }</th>
-                                            <th style={ { textAlign: 'left' } }>{ __( 'Values', 'cf7apps' ) }</th>
+                                            <th style={ { textAlign: 'left' } }>{ __( 'Fields', 'contact-form-7-honeypot' ) }</th>
+                                            <th style={ { textAlign: 'left' } }>{ __( 'Values', 'contact-form-7-honeypot' ) }</th>
                                         </tr>
                                         </thead>
 
@@ -552,7 +543,7 @@ const Cf7PaymentLogs = () => {
                                                 } )
                                             ) : (
                                                 <tr>
-                                                    <td colSpan={ '2' }>{ __( 'No data found.', 'cf7apps' ) }</td>
+                                                    <td colSpan={ '2' }>{ __( 'No data found.', 'contact-form-7-honeypot' ) }</td>
                                                 </tr>
                                             )
                                         }
@@ -563,20 +554,20 @@ const Cf7PaymentLogs = () => {
                     ) }
 
                     { activePayment && (
-                        <CF7AppsPopup title={ __( 'Payment Details', 'cf7apps' ) } onClose={ () => setActivePayment( null ) }>
+                        <CF7AppsPopup title={ __( 'Payment Details', 'contact-form-7-honeypot' ) } onClose={ () => setActivePayment( null ) }>
                             <div className="cf7apps-template-cf7-entries cf7apps-payment-details-modal">
                                 <table width={ '100%' }>
                                     <tbody>
-                                        <tr><td>{ __( 'Transaction ID', 'cf7apps' ) }</td><td>{ activePayment.transaction_id || '-' }</td></tr>
-                                        <tr><td>{ __( 'Form', 'cf7apps' ) }</td><td>{ activePayment.form_name || '-' }</td></tr>
-                                        <tr><td>{ __( 'Environment', 'cf7apps' ) }</td><td>{ activePayment.environment || '-' }</td></tr>
-                                        <tr><td>{ __( 'Customer Email', 'cf7apps' ) }</td><td>{ activePayment.customer_email || '-' }</td></tr>
-                                        <tr><td>{ __( 'Payment Type', 'cf7apps' ) }</td><td>{ activePayment.payment_type || '-' }</td></tr>
-                                        <tr><td>{ __( 'Currency', 'cf7apps' ) }</td><td>{ activePayment.currency || '-' }</td></tr>
-                                        <tr><td>{ __( 'Amount', 'cf7apps' ) }</td><td>{ activePayment.currency ? `${ activePayment.currency } ${ activePayment.amount }` : activePayment.amount }</td></tr>
-                                        <tr><td>{ __( 'Status', 'cf7apps' ) }</td><td>{ activePayment.status || '-' }</td></tr>
-                                        <tr><td>{ __( 'HTTP Response', 'cf7apps' ) }</td><td>{ activePayment.http_response || '-' }</td></tr>
-                                        <tr><td>{ __( 'Timestamp', 'cf7apps' ) }</td><td>{ activePayment.transaction_date || '-' }</td></tr>
+                                        <tr><td>{ __( 'Transaction ID', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.transaction_id || '-' }</td></tr>
+                                        <tr><td>{ __( 'Form', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.form_name || '-' }</td></tr>
+                                        <tr><td>{ __( 'Environment', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.environment || '-' }</td></tr>
+                                        <tr><td>{ __( 'Customer Email', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.customer_email || '-' }</td></tr>
+                                        <tr><td>{ __( 'Payment Type', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.payment_type || '-' }</td></tr>
+                                        <tr><td>{ __( 'Currency', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.currency || '-' }</td></tr>
+                                        <tr><td>{ __( 'Amount', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.currency ? `${ activePayment.currency } ${ activePayment.amount }` : activePayment.amount }</td></tr>
+                                        <tr><td>{ __( 'Status', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.status || '-' }</td></tr>
+                                        <tr><td>{ __( 'HTTP Response', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.http_response || '-' }</td></tr>
+                                        <tr><td>{ __( 'Timestamp', 'contact-form-7-honeypot' ) }</td><td>{ activePayment.transaction_date || '-' }</td></tr>
                                     </tbody>
                                 </table>
                                 { ( () => {
@@ -600,7 +591,7 @@ const Cf7PaymentLogs = () => {
                     { isPaymentLogsTab && ! logsState.entries_on && (
                         <div className="cf7apps-notice cf7apps-notice-warning" style={ { marginBottom: '16px' } }>
                             <p>
-                                { __( 'Payment Logs require Entries to be enabled. Please enable it from Entries > Settings > General.', 'cf7apps' ) }
+                                { __( 'Payment Logs require Entries to be enabled. Please enable it from Entries > Settings > General.', 'contact-form-7-honeypot' ) }
                             </p>
                         </div>
                     ) }
@@ -618,8 +609,8 @@ const Cf7PaymentLogs = () => {
                                 onChange={ ( e ) => setBulkAction( e.target.value ) }
                                 options={ {
                                     'null'       : __( 'Bulk Actions' ),
-                                    'delete'     : __( 'Delete', 'cf7apps' ),
-                                    'export_csv' : __( 'Export CSV', 'cf7apps' ),
+                                    'delete'     : __( 'Delete', 'contact-form-7-honeypot' ),
+                                    'export_csv' : __( 'Export CSV', 'contact-form-7-honeypot' ),
                                 } }
                             />
                             </div>
@@ -629,7 +620,7 @@ const Cf7PaymentLogs = () => {
                                 onClick={ () => {
                                     const selectedEntries = document.querySelectorAll( '.cf7apps-entry-checkbox:checked' );
                                     if ( selectedEntries.length === 0 ) {
-                                        toast.error( __( 'Please select at least one entry', 'cf7apps' ) );
+                                        toast.error( __( 'Please select at least one entry', 'contact-form-7-honeypot' ) );
                                         return;
                                     }
 
@@ -641,7 +632,7 @@ const Cf7PaymentLogs = () => {
                                     handleBulkAction( bulkAction, entries );
                                     setBulkAction( 'null' );
                                 } }
-                            >{ __( 'Apply', 'cf7apps' ) }</Button>
+                            >{ __( 'Apply', 'contact-form-7-honeypot' ) }</Button>
 
                         </div>
                         ) : (
@@ -659,7 +650,7 @@ const Cf7PaymentLogs = () => {
                                     ) }
                                     <CF7AppsTextField
                                         className={ 'cf7apps-filter-text-field cf7apps-payment-logs-search__field' }
-                                        placeholder={ __( 'Search Form', 'cf7apps' ) }
+                                        placeholder={ __( 'Search Form', 'contact-form-7-honeypot' ) }
                                         onChange={ ( e ) => handleSearchFrom( 'text', e.target.value ) }
                                     />
                                 </div>
@@ -689,7 +680,7 @@ const Cf7PaymentLogs = () => {
                             <div className="cf7apps-entries-toolbar__field">
                             <CF7AppsTextField
                                 className={ 'cf7apps-filter-text-field' }
-                                placeholder={ __( 'Search', 'cf7apps' ) }
+                                placeholder={ __( 'Search', 'contact-form-7-honeypot' ) }
                                 onChange={ ( e ) => handleSearchFrom( 'text', e.target.value ) }
                             />
                             </div>
@@ -699,7 +690,7 @@ const Cf7PaymentLogs = () => {
                                 selectedDate={ selectedDate }
                                 selection={ [ dateRange ] }
                                 onSelect={ handleDateRangeSelect }
-                                placeHolder={ __( 'Select Date Range', 'cf7apps' ) }
+                                placeHolder={ __( 'Select Date Range', 'contact-form-7-honeypot' ) }
                             />
                             </div>
 
@@ -708,7 +699,7 @@ const Cf7PaymentLogs = () => {
                                 className={ 'cf7apps-btn tertiary-secondary cf7apps-entries-toolbar__export' }
                                 disabled={ isExporting }
                                 isBusy={ isExporting }
-                            >{ __( 'Export CSV', 'cf7apps' ) }</Button>
+                            >{ __( 'Export CSV', 'contact-form-7-honeypot' ) }</Button>
 
                             <Button
                                 onClick={ () => {
@@ -728,7 +719,7 @@ const Cf7PaymentLogs = () => {
                                         } );
                                 } }
                                 className={ 'cf7apps-btn tertiary-secondary cf7apps-entries-toolbar__clear' }
-                            >{ __( 'Clear Filter', 'cf7apps' ) }</Button>
+                            >{ __( 'Clear Filter', 'contact-form-7-honeypot' ) }</Button>
                         </div>
                         ) }
 
@@ -747,22 +738,22 @@ const Cf7PaymentLogs = () => {
                             ) }
                             { isPaymentLogsTab ? (
                                 <>
-                                    <th className="cf7apps-payment-logs-id">{ __( 'ID', 'cf7apps' ) }</th>
-                                    <th className="cf7apps-payment-logs-email">{ __( 'Customer Email', 'cf7apps' ) }</th>
-                                    <th className="cf7apps-payment-logs-type">{ __( 'Payment Type', 'cf7apps' ) }</th>
-                                    <th className="cf7apps-payment-logs-amount-col">{ __( 'Amount', 'cf7apps' ) }</th>
-                                    <th className="cf7apps-payment-logs-status-col">{ __( 'Status', 'cf7apps' ) }</th>
-                                    <th className="cf7apps-payment-logs-date">{ __( 'Date & Time', 'cf7apps' ) }</th>
+                                    <th className="cf7apps-payment-logs-id">{ __( 'ID', 'contact-form-7-honeypot' ) }</th>
+                                    <th className="cf7apps-payment-logs-email">{ __( 'Customer Email', 'contact-form-7-honeypot' ) }</th>
+                                    <th className="cf7apps-payment-logs-type">{ __( 'Payment Type', 'contact-form-7-honeypot' ) }</th>
+                                    <th className="cf7apps-payment-logs-amount-col">{ __( 'Amount', 'contact-form-7-honeypot' ) }</th>
+                                    <th className="cf7apps-payment-logs-status-col">{ __( 'Status', 'contact-form-7-honeypot' ) }</th>
+                                    <th className="cf7apps-payment-logs-date">{ __( 'Date & Time', 'contact-form-7-honeypot' ) }</th>
                                 </>
                             ) : (
                                 <>
-                                    <th className="cf7apps-entries-form-name">{ __( 'Form Name', 'cf7apps' ) }</th>
-                                    <th className="cf7apps-entries-email">{ __( 'Email', 'cf7apps' ) }</th>
-                                    <th>{ __( 'Date & Time', 'cf7apps' ) }</th>
-                                    <th>{ __( 'Payment Method', 'cf7apps' ) }</th>
+                                    <th className="cf7apps-entries-form-name">{ __( 'Form Name', 'contact-form-7-honeypot' ) }</th>
+                                    <th className="cf7apps-entries-email">{ __( 'Email', 'contact-form-7-honeypot' ) }</th>
+                                    <th>{ __( 'Date & Time', 'contact-form-7-honeypot' ) }</th>
+                                    <th>{ __( 'Payment Method', 'contact-form-7-honeypot' ) }</th>
                                 </>
                             ) }
-                            <th>{ __( 'Action', 'cf7apps' ) }</th>
+                            <th>{ __( 'Action', 'contact-form-7-honeypot' ) }</th>
                         </tr>
                         </thead>
 
@@ -833,7 +824,7 @@ const Cf7PaymentLogs = () => {
                                                             onClick={ e => { e.preventDefault(); isPaymentLogsTab ? setActivePayment( entry ) : handleViewButton( e, entry ) } }
                                                         >
                                                             <VisibilityOutlined fontSize={ '14px' } />
-                                                            { __( 'View', 'cf7apps' ) }
+                                                            { __( 'View', 'contact-form-7-honeypot' ) }
                                                         </button>
                                                         <button
                                                             type="button"
@@ -841,7 +832,7 @@ const Cf7PaymentLogs = () => {
                                                             onClick={ e => handleDeleteButton( e, entry.id ) }
                                                         >
                                                             <DeleteOutlined fontSize={ '14px' } />
-                                                            { __( 'Delete', 'cf7apps' ) }
+                                                            { __( 'Delete', 'contact-form-7-honeypot' ) }
                                                         </button>
                                                     </div>
                                                 </td>
@@ -852,7 +843,7 @@ const Cf7PaymentLogs = () => {
                             ) : (
                                 <tr>
                                     <td colSpan={ isPaymentLogsTab ? '7' : '6' }>
-                                        { isPaymentLogsTab ? __( 'No payment entry has been recorded so far.', 'cf7apps' ) : __( 'No records found.', 'cf7apps' ) }
+                                        { isPaymentLogsTab ? __( 'No payment entry has been recorded so far.', 'contact-form-7-honeypot' ) : __( 'No records found.', 'contact-form-7-honeypot' ) }
                                     </td>
                                 </tr>
                             )
@@ -864,7 +855,7 @@ const Cf7PaymentLogs = () => {
 
                         <div className="cf7apps-left">
                             <p className="cf7apps-datatable-count">
-                                { __( 'Showing', 'cf7apps' ) } <b>{ isPaymentLogsTab ? logsState.logs.length : ( cf7entries ? cf7entries.length : 0 ) }</b> of <b>{ isPaymentLogsTab ? logsState.total : totalEntries }</b> { __( 'entries', 'cf7apps' ) } | { __( 'Page', 'cf7apps' ) } <b>{ currentPage }</b>
+                                { __( 'Showing', 'contact-form-7-honeypot' ) } <b>{ isPaymentLogsTab ? logsState.logs.length : ( cf7entries ? cf7entries.length : 0 ) }</b> of <b>{ isPaymentLogsTab ? logsState.total : totalEntries }</b> { __( 'entries', 'contact-form-7-honeypot' ) } | { __( 'Page', 'contact-form-7-honeypot' ) } <b>{ currentPage }</b>
                             </p>
                         </div>
                         <div className="cf7apps-right">
@@ -880,7 +871,7 @@ const Cf7PaymentLogs = () => {
                                 className="cf7apps-btn cf7apps-payment-logs-unlock-btn"
                                 onClick={ handleUnlockPaymentLogs }
                             >
-                                { __( 'Enable Payment Gateways to Unlock Logs', 'cf7apps' ) }
+                                { __( 'Enable Payment Gateways to Unlock Logs', 'contact-form-7-honeypot' ) }
                             </Button>
                         </div>
                     ) }

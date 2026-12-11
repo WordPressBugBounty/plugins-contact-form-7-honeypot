@@ -22,7 +22,7 @@ const CF7AppsProBadge = ( { className = '' } ) => {
 					aria-hidden="true"
 				/>
 			) }
-			<span className="cf7apps-pro-badge__label">{ __( 'PRO', 'cf7apps' ) }</span>
+			<span className="cf7apps-pro-badge__label">{ __( 'PRO', 'contact-form-7-honeypot' ) }</span>
 		</span>
 	);
 };

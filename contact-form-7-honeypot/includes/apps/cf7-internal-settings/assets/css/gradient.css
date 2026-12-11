@@ -1,5 +1,7 @@
 [data-target="tag-generator-panel-honeypot"],
 [data-target="tag-generator-panel-acf_field"],
+[data-target="tag-generator-panel-multistep"],
+[data-target="tag-generator-panel-conditional"],
 [data-target*="cf7apps_"] {
     color: #0D2149;
     font-size: 14px;

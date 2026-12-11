@@ -21,7 +21,7 @@ const CF7AppsHelpText = (props) => {
                                         setShowMore(!showMore);
                                     }}
                                 >
-                                    {showMore ? ` ${__('Show Less', 'cf7apps')}` : ` ${__('Show More', 'cf7apps')}`}
+                                    {showMore ? ` ${__('Show Less', 'contact-form-7-honeypot')}` : ` ${__('Show More', 'contact-form-7-honeypot')}`}
                                 </a>
                             </>
                         ) : (

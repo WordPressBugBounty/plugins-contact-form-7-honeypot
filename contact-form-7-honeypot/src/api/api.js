@@ -13,26 +13,35 @@ function getRestHeaders() {
 
 
 function getCf7AppsRestUrl( endpoint ) {
+    const normalized = String( endpoint || '' )
+        .replace( /^\/+/, '' )
+        .split( '?' )[ 0 ]
+        .split( '#' )[ 0 ];
+
+    if (
+        '' === normalized ||
+        normalized.includes( '..' ) ||
+        ! /^[a-zA-Z0-9_\-\/]+$/.test( normalized )
+    ) {
+        throw new Error( 'Invalid CF7 Apps REST endpoint.' );
+    }
+
+    const restRoute = `/cf7apps/v1/${ normalized }`.replace( /\/+/g, '/' );
     let base = getCf7AppsRuntime().restURL || '';
     const isPlain = base.indexOf( 'rest_route=' ) !== -1;
 
     if ( isPlain ) {
-        const [prefix, restParam] = base.split( 'rest_route=' );
-        let route = restParam || '/';
-        if ( ! route.startsWith( '/' ) ) {
-            route = '/' + route;
-        }
-        if ( ! route.endsWith( '/' ) ) {
-            route += '/';
-        }
+        const prefix = base.split( 'rest_route=' )[ 0 ];
+        const params = new URLSearchParams();
+        params.set( 'rest_route', restRoute );
 
-        return `${prefix}rest_route=${route}cf7apps/v1/${endpoint}`;
+        return `${ prefix }${ params.toString() }`;
     }
 
     if ( ! base.endsWith( '/' ) ) {
         base += '/';
     }
-    return `${base}cf7apps/v1/${endpoint}`;
+    return `${ base }cf7apps/v1/${ normalized }`;
 }
 
 async function requestRecommendedEndpoint( endpoint, options ) {
@@ -108,9 +117,12 @@ export async function getMenu() {
  */
 export async function getApps( id = '' ) {
     // Use REST route with optional /id param, e.g. .../get-apps or .../get-apps/123
-    let url = `${getCf7AppsRuntime().restURL}cf7apps/v1/get-apps`;
-    if (id) {
-        url += `/${encodeURIComponent(id)}`;
+    let url = getCf7AppsRestUrl( 'get-apps' );
+    if ( id ) {
+        if ( typeof id !== 'string' || ! /^[a-z0-9-]+$/.test( id ) ) {
+            return false;
+        }
+        url = getCf7AppsRestUrl( `get-apps/${ id }` );
     }
 
     const response = await fetch(url, {

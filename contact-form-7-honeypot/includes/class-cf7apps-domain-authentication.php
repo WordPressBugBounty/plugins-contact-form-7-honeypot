@@ -80,22 +80,22 @@ class CF7Apps_Domain_Authentication {
 		return array(
 			array(
 				'id'     => 'smtp',
-				'label'  => __( 'SMTP Connection', 'cf7apps' ),
+				'label'  => __( 'SMTP Connection', 'contact-form-7-honeypot' ),
 				'status' => $smtp_status,
 			),
 			array(
 				'id'     => 'spf',
-				'label'  => __( 'SPF', 'cf7apps' ),
+				'label'  => __( 'SPF', 'contact-form-7-honeypot' ),
 				'status' => 'fail',
 			),
 			array(
 				'id'     => 'dkim',
-				'label'  => __( 'DKIM', 'cf7apps' ),
+				'label'  => __( 'DKIM', 'contact-form-7-honeypot' ),
 				'status' => 'fail',
 			),
 			array(
 				'id'     => 'dmarc',
-				'label'  => __( 'DMARC', 'cf7apps' ),
+				'label'  => __( 'DMARC', 'contact-form-7-honeypot' ),
 				'status' => 'fail',
 			),
 		);
@@ -205,22 +205,22 @@ class CF7Apps_Domain_Authentication {
 			return array(
 				array(
 					'id'     => 'smtp',
-					'label'  => __( 'SMTP Connection', 'cf7apps' ),
+					'label'  => __( 'SMTP Connection', 'contact-form-7-honeypot' ),
 					'status' => self::safe_bool_status( array( __CLASS__, 'check_smtp_connection' ) ),
 				),
 				array(
 					'id'     => 'spf',
-					'label'  => __( 'SPF', 'cf7apps' ),
+					'label'  => __( 'SPF', 'contact-form-7-honeypot' ),
 					'status' => 'fail',
 				),
 				array(
 					'id'     => 'dkim',
-					'label'  => __( 'DKIM', 'cf7apps' ),
+					'label'  => __( 'DKIM', 'contact-form-7-honeypot' ),
 					'status' => 'fail',
 				),
 				array(
 					'id'     => 'dmarc',
-					'label'  => __( 'DMARC', 'cf7apps' ),
+					'label'  => __( 'DMARC', 'contact-form-7-honeypot' ),
 					'status' => 'fail',
 				),
 			);
@@ -239,22 +239,22 @@ class CF7Apps_Domain_Authentication {
 		return array(
 			array(
 				'id'     => 'smtp',
-				'label'  => __( 'SMTP Connection', 'cf7apps' ),
+				'label'  => __( 'SMTP Connection', 'contact-form-7-honeypot' ),
 				'status' => self::safe_bool_status( array( __CLASS__, 'check_smtp_connection' ) ),
 			),
 			array(
 				'id'     => 'spf',
-				'label'  => __( 'SPF', 'cf7apps' ),
+				'label'  => __( 'SPF', 'contact-form-7-honeypot' ),
 				'status' => self::safe_resolve_status( 'spf', $mail_tester, $domain ),
 			),
 			array(
 				'id'     => 'dkim',
-				'label'  => __( 'DKIM', 'cf7apps' ),
+				'label'  => __( 'DKIM', 'contact-form-7-honeypot' ),
 				'status' => self::safe_resolve_status( 'dkim', $mail_tester, $domain ),
 			),
 			array(
 				'id'     => 'dmarc',
-				'label'  => __( 'DMARC', 'cf7apps' ),
+				'label'  => __( 'DMARC', 'contact-form-7-honeypot' ),
 				'status' => self::safe_resolve_status( 'dmarc', $mail_tester, $domain ),
 			),
 		);

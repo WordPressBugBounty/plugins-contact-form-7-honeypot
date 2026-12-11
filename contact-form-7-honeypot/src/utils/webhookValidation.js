@@ -20,7 +20,7 @@ export const validateWebhookUrls = ( formData ) => {
 		if ( missingUrl ) {
 			return {
 				valid: false,
-				message: __( 'Webhook URL cannot be empty.', 'cf7apps' ),
+				message: __( 'Webhook URL cannot be empty.', 'contact-form-7-honeypot' ),
 			};
 		}
 
@@ -35,7 +35,7 @@ export const validateWebhookUrls = ( formData ) => {
 				valid: false,
 				message: __(
 					'Webhook URL must start with http:// or https://',
-					'cf7apps'
+					'contact-form-7-honeypot'
 				),
 			};
 		}
@@ -59,7 +59,7 @@ export const validateWebhookUrls = ( formData ) => {
 				valid: false,
 				message: __(
 					'Duplicate webhooks found. Each webhook URL and method combination must be unique.',
-					'cf7apps'
+					'contact-form-7-honeypot'
 				),
 			};
 		}
@@ -74,7 +74,7 @@ export const validateWebhookUrls = ( formData ) => {
 	if ( webhookUrl === '' ) {
 		return {
 			valid: false,
-			message: __( 'Webhook URL cannot be empty.', 'cf7apps' ),
+			message: __( 'Webhook URL cannot be empty.', 'contact-form-7-honeypot' ),
 		};
 	}
 
@@ -86,7 +86,7 @@ export const validateWebhookUrls = ( formData ) => {
 			valid: false,
 			message: __(
 				'Webhook URL must start with http:// or https://',
-				'cf7apps'
+				'contact-form-7-honeypot'
 			),
 		};
 	}

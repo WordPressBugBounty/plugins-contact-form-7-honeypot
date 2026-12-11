@@ -55,9 +55,9 @@ if ( ! class_exists( 'CF7Apps_Weekly_Summary_App' ) && class_exists( 'CF7Apps_Ap
 
 			$this->priority           = 0;
 
-			$this->title              = __( 'Weekly Summary Report', 'cf7apps' );
+			$this->title              = __( 'Weekly Summary Report', 'contact-form-7-honeypot' );
 
-			$this->description        = __( 'Generate weekly summary reports of entries and email them to users to keep them informed.', 'cf7apps' );
+			$this->description        = __( 'Generate weekly summary reports of entries and email them to users to keep them informed.', 'contact-form-7-honeypot' );
 
 			$this->icon               = plugin_dir_url( __FILE__ ) . 'assets/images/logo.svg';
 
@@ -100,28 +100,28 @@ if ( ! class_exists( 'CF7Apps_Weekly_Summary_App' ) && class_exists( 'CF7Apps_Ap
 				'general' => array(
 					'fields' => array(
 						'is_enabled'            => array(
-							'title'   => __( 'Enable Email Summary Report', 'cf7apps' ),
+							'title'   => __( 'Enable Email Summary Report', 'contact-form-7-honeypot' ),
 							'type'    => 'checkbox',
 							'default' => false,
 							'help'    => __(
 								'Enable automated generation of weekly summary reports for Contact Form 7 entries, delivered directly to users.',
-								'cf7apps'
+								'contact-form-7-honeypot'
 							),
 						),
 						'additional_recipients' => array(
-							'title'       => __( 'Additional Recipients', 'cf7apps' ),
+							'title'       => __( 'Additional Recipients', 'contact-form-7-honeypot' ),
 							'type'        => 'text',
 							'default'     => '',
-							'placeholder' => __( 'email1@example.com, email2@example.com', 'cf7apps' ),
+							'placeholder' => __( 'email1@example.com, email2@example.com', 'contact-form-7-honeypot' ),
 							'class'       => '',
 							'description' => __(
 								'Optional. Comma-separated email addresses that will also receive the weekly summary report. The admin email is always included.',
-								'cf7apps'
+								'contact-form-7-honeypot'
 							),
 						),
 						'save_settings'         => array(
 							'type'  => 'save_button',
-							'text'  => __( 'Save Settings', 'cf7apps' ),
+							'text'  => __( 'Save Settings', 'contact-form-7-honeypot' ),
 							'class' => 'button-primary',
 						),
 					),
@@ -297,7 +297,7 @@ if ( ! class_exists( 'CF7Apps_Weekly_Summary_App' ) && class_exists( 'CF7Apps_Ap
 
 				/* translators: %s: reporting week range */
 
-				__( 'Your Weekly Contact Form 7 Summary Report — %s', 'cf7apps' ),
+				__( 'Your Weekly Contact Form 7 Summary Report — %s', 'contact-form-7-honeypot' ),
 
 				$week_range
 
@@ -684,7 +684,7 @@ if ( ! class_exists( 'CF7Apps_Weekly_Summary_App' ) && class_exists( 'CF7Apps_Ap
 		private function build_email_body( $stats ) {
 			$admin_email       = get_option( 'admin_email' );
 			$admin_user        = is_email( $admin_email ) ? get_user_by( 'email', $admin_email ) : false;
-			$user_name         = $admin_user ? $admin_user->display_name : __( 'there', 'cf7apps' );
+			$user_name         = $admin_user ? $admin_user->display_name : __( 'there', 'contact-form-7-honeypot' );
 			$logo_url          = $this->get_email_image_src( 'assets/images/email/cf7apps-logo.png', 'cf7apps-logo' );
 			$page_icon_url     = $this->get_email_image_src( 'assets/images/email/page-icon.png', 'cf7apps-page-icon' );
 			$spam_icon_url     = $this->get_email_image_src( 'assets/images/email/spam-icon.png', 'cf7apps-spam-icon' );

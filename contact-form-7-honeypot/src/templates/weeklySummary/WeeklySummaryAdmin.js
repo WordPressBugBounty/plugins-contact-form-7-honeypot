@@ -8,12 +8,12 @@ import { saveSettings } from '../../api/api';
 
 const HELP_TEXT = __(
 	'Enable automated generation of weekly summary reports for Contact Form 7 entries, delivered directly to users.',
-	'cf7apps'
+	'contact-form-7-honeypot'
 );
 
 const RECIPIENTS_HELP = __(
 	'Optional. Comma-separated email addresses that will also receive the weekly summary report. The admin email is always included.',
-	'cf7apps'
+	'contact-form-7-honeypot'
 );
 
 const WeeklySummaryAdmin = ( { formData } ) => {
@@ -44,11 +44,11 @@ const WeeklySummaryAdmin = ( { formData } ) => {
 		setIsSaving( false );
 
 		if ( saved ) {
-			toast.success( __( 'Settings saved successfully.', 'cf7apps' ) );
+			toast.success( __( 'Settings saved successfully.', 'contact-form-7-honeypot' ) );
 			return;
 		}
 
-		toast.error( __( 'Error! Something Went Wrong', 'cf7apps' ) );
+		toast.error( __( 'Error! Something Went Wrong', 'contact-form-7-honeypot' ) );
 	};
 
 	const saveIcon = window.CF7Apps?.assetsURL
@@ -58,17 +58,17 @@ const WeeklySummaryAdmin = ( { formData } ) => {
 	return (
 		<div className="cf7apps-weekly-summary-settings-stack">
 			<CF7AppsFormToggle
-				label={ __( 'Enable Email Summary Report', 'cf7apps' ) }
+				label={ __( 'Enable Email Summary Report', 'contact-form-7-honeypot' ) }
 				isSelected={ isEnabled }
 				onChange={ setIsEnabled }
 				help={ HELP_TEXT }
 			/>
 			<CF7AppsTextField
-				label={ __( 'Additional Recipients', 'cf7apps' ) }
+				label={ __( 'Additional Recipients', 'contact-form-7-honeypot' ) }
 				value={ additionalRecipients }
 				onChange={ ( event ) => setAdditionalRecipients( event.target.value ) }
 				name="additional_recipients"
-				placeholder={ __( 'email1@example.com, email2@example.com', 'cf7apps' ) }
+				placeholder={ __( 'email1@example.com, email2@example.com', 'contact-form-7-honeypot' ) }
 				description={ RECIPIENTS_HELP }
 				variant="app"
 			/>
@@ -87,7 +87,7 @@ const WeeklySummaryAdmin = ( { formData } ) => {
 							aria-hidden="true"
 						/>
 					) }
-					{ __( 'Save Settings', 'cf7apps' ) }
+					{ __( 'Save Settings', 'contact-form-7-honeypot' ) }
 				</Button>
 			</div>
 		</div>

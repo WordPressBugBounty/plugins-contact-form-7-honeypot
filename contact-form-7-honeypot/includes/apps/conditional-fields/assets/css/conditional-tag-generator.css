@@ -1,0 +1,233 @@
+/* Conditional fields tag generator — Figma 4822:25175 */
+
+#tag-generator-panel-conditional.tag-generator-dialog {
+	width: min(480px, calc(100vw - 32px)) !important;
+	height: fit-content !important;
+	min-height: 0 !important;
+	max-height: calc(100vh - 32px);
+	padding: 0 !important;
+	border: none !important;
+	border-radius: 4px;
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+	overflow: auto;
+}
+
+#tag-generator-panel-conditional.tag-generator-dialog:not([open]) {
+	display: none !important;
+}
+
+#tag-generator-panel-conditional.tag-generator-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+#tag-generator-panel-conditional.tag-generator-dialog:modal,
+#tag-generator-panel-conditional.tag-generator-dialog[open] {
+	position: fixed !important;
+	inset: 0 !important;
+	width: min(480px, calc(100vw - 32px)) !important;
+	height: fit-content !important;
+	max-height: calc(100vh - 32px);
+	margin: auto !important;
+	border: none !important;
+	transform: none !important;
+	z-index: 100001 !important;
+}
+
+#tag-generator-panel-conditional.tag-generator-dialog > .close-button {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 2;
+}
+
+#tag-generator-panel-conditional.tag-generator-dialog > form.tag-generator-panel[data-id="conditional"] {
+	display: flex;
+	flex-direction: column;
+	flex: 0 0 auto;
+	width: 100% !important;
+	height: fit-content !important;
+	min-height: 0 !important;
+	max-height: none;
+	margin: 0;
+}
+
+form.tag-generator-panel[data-id="conditional"][data-version="1"] {
+	height: fit-content !important;
+	min-height: 0 !important;
+	width: 100% !important;
+}
+
+form.tag-generator-panel[data-id="conditional"][data-version="1"] .control-box,
+form.tag-generator-panel[data-id="conditional"] .control-box.cf7apps-cf-tag-generator {
+	flex: 0 0 auto !important;
+	flex-grow: 0 !important;
+	min-height: 0 !important;
+	overflow: visible !important;
+}
+
+form.tag-generator-panel[data-id="conditional"][data-version="1"] .insert-box {
+	flex: 0 0 auto !important;
+	margin: 0 !important;
+	overflow: visible !important;
+}
+
+form.tag-generator-panel[data-id="conditional"] .description-box.cf7apps-cf-tag-generator__header {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 20px 10px;
+	border-bottom: 1px solid #d5d5d5;
+	background: #ffffff;
+}
+
+form.tag-generator-panel[data-id="conditional"] .description-box h3 {
+	margin: 0;
+	padding: 0 10px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: normal;
+	color: #000000;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 0 10px;
+	margin: 0;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__notice-icon {
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	margin-top: 1px;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__notice-text {
+	flex: 1 1 auto;
+	margin: 0;
+	font-size: 10px;
+	font-weight: 400;
+	line-height: normal;
+	color: #000000;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__notice-text strong {
+	font-weight: 700;
+}
+
+form.tag-generator-panel[data-id="conditional"] .control-box.cf7apps-cf-tag-generator {
+	display: flex;
+	flex: 0 0 auto;
+	flex-direction: column;
+	gap: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 20px 0;
+	overflow: visible;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 20px;
+	margin: 0;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__label {
+	flex: 0 0 auto;
+	width: 68px;
+	margin: 0;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: normal;
+	color: #000000;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0;
+	padding: 10px;
+	border: 0.6px solid #8a8a8a;
+	border-radius: 2px;
+	background: #ffffff;
+	color: #000000;
+	font-size: 10px;
+	line-height: normal;
+	box-shadow: none;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__input::placeholder {
+	color: #898989;
+}
+
+form.tag-generator-panel[data-id="conditional"] .insert-box {
+	position: relative;
+	z-index: 3;
+	flex: 0 0 auto;
+	margin: 0 !important;
+	padding: 20px;
+	border-top: 1px solid #d5d5d5;
+	background: #ffffff;
+	pointer-events: auto;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__footer-inner {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__preview {
+	flex: 1 1 auto;
+	min-width: 0;
+	width: auto !important;
+	max-width: none !important;
+	margin: 0;
+	padding: 10px;
+	border: 0.6px solid #8a8a8a;
+	border-radius: 2px;
+	background: #eeeeee !important;
+	color: #000000;
+	font-size: 10px;
+	line-height: normal;
+	box-shadow: none;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__insert {
+	position: relative;
+	z-index: 4;
+	flex: 0 0 auto;
+	width: auto;
+	min-width: 104px;
+	height: auto;
+	margin: 0;
+	padding: 10px 12px;
+	border: none !important;
+	border-radius: 2px;
+	background: #207bc4 !important;
+	color: #ffffff !important;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: normal;
+	text-align: center;
+	white-space: nowrap;
+	box-shadow: none !important;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__insert:hover,
+form.tag-generator-panel[data-id="conditional"] .cf7apps-cf-tag-generator__insert:focus {
+	background: #1a6aa8 !important;
+	color: #ffffff !important;
+	border: none !important;
+	box-shadow: none !important;
+}

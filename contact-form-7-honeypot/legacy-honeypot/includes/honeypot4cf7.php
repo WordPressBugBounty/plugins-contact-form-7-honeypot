@@ -99,14 +99,28 @@ function honeypot4cf7_get_daily_transient_name( $field_name ) {
 }
 
 /**
- * Invalidate the daily honeypot session for a field.
+ * Invalidate honeypot session state for a field.
  *
- * Used when time check fails so the same page cannot retry after waiting.
+ * In dynamic mode the daily transient is one blob of per-client sessions for
+ * the tag. When a client id is passed, only that client's entry is removed;
+ * other visitors keep working.
  *
- * @param string $field_name Honeypot field name.
+ * Without a client id this deletes the entire daily transient for the field.
+ * Do not call it that way from anonymous spam checks—that would break every
+ * open form for the tag. Spam rejection removes only the submitting client via
+ * honeypot4cf7_remove_client_session(). The signed time token still prevents
+ * the same page from retrying after waiting.
+ *
+ * @param string      $field_name Honeypot field name.
+ * @param string|null $client_id  Client session id for per-client removal only.
  * @return void
  */
-function honeypot4cf7_invalidate_daily_session( $field_name ) {
+function honeypot4cf7_invalidate_daily_session( $field_name, $client_id = null ) {
+	if ( null !== $client_id && '' !== $client_id && honeypot4cf7_uses_dynamic_mode() ) {
+		honeypot4cf7_remove_client_session( $field_name, $client_id );
+		return;
+	}
+
 	delete_transient( honeypot4cf7_get_daily_transient_name( $field_name ) );
 }
 
@@ -125,78 +139,21 @@ function honeypot4cf7_get_seconds_until_day_end() {
 }
 
 /**
- * Get or create the shared daily honeypot token for a field.
- *
- * @param string $field_name        Honeypot field name.
- * @param mixed  $timecheck_enabled Time-check enabled option.
- * @param mixed  $timecheck_value   Time-check seconds.
- * @return array{random_hash:string,field_name:string,transient_name:string,day_key:string}
- */
-function honeypot4cf7_get_or_create_daily_token( $field_name, $timecheck_enabled = null, $timecheck_value = null ) {
-	$honeypot4cf7_config = honeypot4cf7_get_config();
-
-	if ( null === $timecheck_enabled ) {
-		$timecheck_enabled = $honeypot4cf7_config['timecheck_enabled'];
-	}
-
-	if ( null === $timecheck_value ) {
-		$timecheck_value = $honeypot4cf7_config['timecheck_value'];
-	}
-
-	$day_key        = honeypot4cf7_get_day_key();
-	$transient_name = honeypot4cf7_get_daily_transient_name( $field_name );
-	$stored         = get_transient( $transient_name );
-
-	$time_check_stored = 0;
-
-	if ( honeypot4cf7_timecheck_is_enabled( $timecheck_enabled ) ) {
-		$time_check_stored = is_array( $timecheck_value )
-			? (int) reset( $timecheck_value )
-			: (int) $timecheck_value;
-	}
-
-	if (
-		is_array( $stored )
-		&& ! empty( $stored['expected_hp_name'] )
-		&& isset( $stored['day_key'] )
-		&& $stored['day_key'] === $day_key
-	) {
-		return array(
-			'random_hash'    => $day_key,
-			'field_name'     => sanitize_key( $stored['expected_hp_name'] ),
-			'transient_name' => $transient_name,
-			'day_key'        => $day_key,
-		);
-	}
-
-	$dynamic_honeypot_name = sanitize_key( wp_generate_password( 12, false, false ) );
-	$transient_attrs       = array(
-		'expected_hp_name' => $dynamic_honeypot_name,
-		'time_check'       => $time_check_stored,
-		'day_key'          => $day_key,
-	);
-
-	set_transient( $transient_name, $transient_attrs, honeypot4cf7_get_seconds_until_day_end() );
-
-	return array(
-		'random_hash'    => $day_key,
-		'field_name'     => $dynamic_honeypot_name,
-		'transient_name' => $transient_name,
-		'day_key'        => $day_key,
-	);
-}
-
-/**
  * Build the HMAC signature for a per-render time token.
  *
  * @param string $field_name       Honeypot field name.
  * @param string $day_key          Calendar day key.
  * @param string $expected_hp_name Dynamic honeypot input name.
  * @param int    $time_start       Unix timestamp.
+ * @param string $client_id        Client session id when per-client blob is enabled.
  * @return string
  */
-function honeypot4cf7_build_time_token_signature( $field_name, $day_key, $expected_hp_name, $time_start ) {
+function honeypot4cf7_build_time_token_signature( $field_name, $day_key, $expected_hp_name, $time_start, $client_id = '' ) {
 	$message = sanitize_key( $field_name ) . '|' . $day_key . '|' . sanitize_key( $expected_hp_name ) . '|' . (string) $time_start;
+
+	if ( '' !== $client_id ) {
+		$message .= '|' . sanitize_key( $client_id );
+	}
 
 	return hash_hmac( 'sha256', $message, wp_salt( 'cf7apps_honeypot' ) );
 }
@@ -207,11 +164,12 @@ function honeypot4cf7_build_time_token_signature( $field_name, $day_key, $expect
  * @param string $field_name       Honeypot field name.
  * @param string $day_key          Calendar day key.
  * @param string $expected_hp_name Dynamic honeypot input name.
+ * @param string $client_id        Client session id when per-client blob is enabled.
  * @return array{time_start:int,time_token:string}
  */
-function honeypot4cf7_create_time_token( $field_name, $day_key, $expected_hp_name ) {
+function honeypot4cf7_create_time_token( $field_name, $day_key, $expected_hp_name, $client_id = '' ) {
 	$time_start = time();
-	$signature  = honeypot4cf7_build_time_token_signature( $field_name, $day_key, $expected_hp_name, $time_start );
+	$signature  = honeypot4cf7_build_time_token_signature( $field_name, $day_key, $expected_hp_name, $time_start, $client_id );
 
 	return array(
 		'time_start' => $time_start,
@@ -226,9 +184,10 @@ function honeypot4cf7_create_time_token( $field_name, $day_key, $expected_hp_nam
  * @param string $day_key          Calendar day key.
  * @param string $expected_hp_name Dynamic honeypot input name.
  * @param string $time_token       Submitted time token.
+ * @param string $client_id        Client session id when per-client blob is enabled.
  * @return int|false Unix timestamp on success, false on failure.
  */
-function honeypot4cf7_verify_time_token( $field_name, $day_key, $expected_hp_name, $time_token ) {
+function honeypot4cf7_verify_time_token( $field_name, $day_key, $expected_hp_name, $time_token, $client_id = '' ) {
 	if ( ! is_string( $time_token ) || '' === $time_token ) {
 		return false;
 	}
@@ -245,8 +204,8 @@ function honeypot4cf7_verify_time_token( $field_name, $day_key, $expected_hp_nam
 		return false;
 	}
 
-	$time_start       = (int) $payload;
-	$expected_signature = honeypot4cf7_build_time_token_signature( $field_name, $day_key, $expected_hp_name, $time_start );
+	$time_start         = (int) $payload;
+	$expected_signature = honeypot4cf7_build_time_token_signature( $field_name, $day_key, $expected_hp_name, $time_start, $client_id );
 
 	if ( ! hash_equals( $expected_signature, $parts[1] ) ) {
 		return false;
@@ -261,11 +220,16 @@ function honeypot4cf7_verify_time_token( $field_name, $day_key, $expected_hp_nam
  * @param string $field_name         Honeypot field name.
  * @param mixed  $timecheck_enabled  Time-check enabled option.
  * @param mixed  $timecheck_value    Time-check seconds.
- * @return array{random_hash:string,field_name:string,transient_name:string,day_key:string,time_start:int,time_token:string}
+ * @param string|null $client_id         Existing client id or null to issue a new one.
+ * @return array{random_hash:string,field_name:string,transient_name:string,day_key:string,time_start:int,time_token:string,client_id?:string}
  */
-function honeypot4cf7_create_token( $field_name, $timecheck_enabled = null, $timecheck_value = null ) {
-	$token     = honeypot4cf7_get_or_create_daily_token( $field_name, $timecheck_enabled, $timecheck_value );
-	$time_data = honeypot4cf7_create_time_token( $field_name, $token['day_key'], $token['field_name'] );
+function honeypot4cf7_create_token( $field_name, $timecheck_enabled = null, $timecheck_value = null, $client_id = null ) {
+	if ( empty( $client_id ) ) {
+		$client_id = honeypot4cf7_generate_client_id();
+	}
+
+	$token     = honeypot4cf7_get_or_create_client_session( $field_name, $client_id, $timecheck_enabled, $timecheck_value );
+	$time_data = honeypot4cf7_create_time_token( $field_name, $token['day_key'], $token['field_name'], $token['client_id'] );
 
 	return array_merge( $token, $time_data );
 }
@@ -312,7 +276,7 @@ function honeypot4cf7_enqueue_refill_script() {
 		true
 	);
 
-	$force_refill = ( defined( 'WP_CACHE' ) && WP_CACHE ) || class_exists( 'Cache_Enabler', false );
+	$force_refill = true;
 
 	wp_localize_script(
 		'cf7apps-honeypot-refill',
@@ -515,6 +479,8 @@ function honeypot4cf7_form_tag_handler_dynamic( $tag ) {
 
 	$html .= '<input type="hidden" name="' . esc_attr( $atts['name'] ) . '-time-token" value="' . esc_attr( $token['time_token'] ) . '">';
 
+	$html .= '<input type="hidden" name="' . esc_attr( $atts['name'] ) . '-client-id" value="' . esc_attr( $token['client_id'] ) . '">';
+
 	if ( empty( $atts['nomessage'] ) || $atts['nomessage'][0] === 'false' ) {
 		$html .= '<label
 		    for="' . $input_id . '"
@@ -574,14 +540,19 @@ function honeypot4cf7_filter_posted_data( $posted_data ) {
 
 		unset( $posted_data[ $hpid . '-random-hash' ] );
 		unset( $posted_data[ $hpid . '-time-token' ] );
+		unset( $posted_data[ $hpid . '-client-id' ] );
 
 		$expected_hp_name = '';
 		$dynamic_value    = '';
 
-		$transient_data = get_transient( honeypot4cf7_get_daily_transient_name( $hpid ) );
+		$client_id = isset( $_POST[ $hpid . '-client-id' ] ) ? sanitize_key( wp_unslash( (string) $_POST[ $hpid . '-client-id' ] ) ) : '';
 
-		if ( is_array( $transient_data ) && ! empty( $transient_data['expected_hp_name'] ) ) {
-			$expected_hp_name = sanitize_key( $transient_data['expected_hp_name'] );
+		if ( honeypot4cf7_is_valid_client_id( $client_id ) ) {
+			$client_session = honeypot4cf7_get_client_session( $hpid, $client_id );
+
+			if ( is_array( $client_session ) && ! empty( $client_session['expected_hp_name'] ) ) {
+				$expected_hp_name = sanitize_key( $client_session['expected_hp_name'] );
+			}
 		}
 
 		if ( '' !== $expected_hp_name && isset( $posted_data[ $expected_hp_name ] ) ) {
@@ -726,6 +697,254 @@ function honeypot4cf7_spam_check_legacy( $spam, $submission = null ) {
 }
 
 /**
+ * Record honeypot spam and optionally remove a per-client session.
+ *
+ * @param WPCF7_Submission|null $submission            Submission instance.
+ * @param string                $hpid                  Honeypot field id.
+ * @param array                 $honeypot4cf7_config   Honeypot config.
+ * @param mixed                 $cf7apps_settings      CF7 Apps settings option.
+ * @param string                $reason                Spam log reason.
+ * @param string|null           $client_id             Client session id.
+ * @return bool Always true (mark as spam).
+ */
+function honeypot4cf7_dynamic_honeypot_reject( $submission, $hpid, $honeypot4cf7_config, $cf7apps_settings, $reason, $client_id = null ) {
+	if ( $submission ) {
+		$submission->add_spam_log(
+			array(
+				'agent'  => 'honeypot',
+				'reason' => $reason,
+			)
+		);
+	}
+
+	cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
+
+	if ( null !== $client_id && honeypot4cf7_is_valid_client_id( $client_id ) ) {
+		honeypot4cf7_remove_client_session( $hpid, $client_id );
+	}
+
+	return true;
+}
+
+/**
+ * Per-client blob spam validation for one honeypot tag.
+ *
+ * @param bool                  $spam       Current spam flag.
+ * @param WPCF7_Submission|null $submission Submission instance.
+ * @param string                $hpid       Honeypot field id.
+ * @param mixed                 $live_tag   Honeypot form tag.
+ * @return bool
+ */
+function honeypot4cf7_spam_check_dynamic_per_client( $spam, $submission, $hpid, $live_tag ) {
+	$honeypot4cf7_config = honeypot4cf7_get_config();
+	$cf7apps_settings      = get_option( 'cf7apps_settings' );
+	$day_key               = honeypot4cf7_get_day_key();
+	$client_id             = isset( $_POST[ $hpid . '-client-id' ] ) ? sanitize_key( wp_unslash( (string) $_POST[ $hpid . '-client-id' ] ) ) : '';
+
+	$random_hash = isset( $_POST[ $hpid . '-random-hash' ] ) ? $_POST[ $hpid . '-random-hash' ] : '';
+
+	if ( empty( $random_hash ) || ! preg_match( '/^\d{8,9}$/', $random_hash ) ) {
+		return honeypot4cf7_dynamic_honeypot_reject(
+			$submission,
+			$hpid,
+			$honeypot4cf7_config,
+			$cf7apps_settings,
+			sprintf(
+				/* translators: %s: honeypot field ID */
+				__( 'Honeypot detected invalid or missing random hash. Field ID = %s', 'contact-form-7-honeypot' ),
+				$hpid
+			),
+			$client_id
+		);
+	}
+
+	if ( (string) $random_hash !== $day_key ) {
+		return honeypot4cf7_dynamic_honeypot_reject(
+			$submission,
+			$hpid,
+			$honeypot4cf7_config,
+			$cf7apps_settings,
+			sprintf(
+				/* translators: %s: honeypot field ID */
+				__( 'Honeypot detected stale day hash (cached page). Field ID = %s', 'contact-form-7-honeypot' ),
+				$hpid
+			),
+			$client_id
+		);
+	}
+
+	if ( ! honeypot4cf7_is_valid_client_id( $client_id ) ) {
+		return honeypot4cf7_dynamic_honeypot_reject(
+			$submission,
+			$hpid,
+			$honeypot4cf7_config,
+			$cf7apps_settings,
+			sprintf(
+				/* translators: %s: honeypot field ID */
+				__( 'Honeypot detected invalid or missing client session id. Field ID = %s', 'contact-form-7-honeypot' ),
+				$hpid
+			)
+		);
+	}
+
+	$client_session = honeypot4cf7_get_client_session( $hpid, $client_id );
+
+	if ( ! is_array( $client_session ) || empty( $client_session['expected_hp_name'] ) ) {
+		return honeypot4cf7_dynamic_honeypot_reject(
+			$submission,
+			$hpid,
+			$honeypot4cf7_config,
+			$cf7apps_settings,
+			sprintf(
+				/* translators: %s: honeypot field ID */
+				__( 'Honeypot detected form submitted without valid client session. Field ID = %s', 'contact-form-7-honeypot' ),
+				$hpid
+			),
+			$client_id
+		);
+	}
+
+	$timecheck_value  = isset( $client_session['time_check'] ) ? (int) $client_session['time_check'] : 0;
+	$expected_hp_name = sanitize_key( $client_session['expected_hp_name'] );
+
+	if ( ! array_key_exists( $expected_hp_name, $_POST ) ) {
+		return honeypot4cf7_dynamic_honeypot_reject(
+			$submission,
+			$hpid,
+			$honeypot4cf7_config,
+			$cf7apps_settings,
+			sprintf(
+				/* translators: 1: honeypot field ID 2: expected dynamic field name */
+				__( 'Honeypot expected dynamic field "%2$s" was missing. Field ID = %1$s', 'contact-form-7-honeypot' ),
+				$hpid,
+				$expected_hp_name
+			),
+			$client_id
+		);
+	}
+
+	$value = isset( $_POST[ $expected_hp_name ] ) ? trim( wp_unslash( (string) $_POST[ $expected_hp_name ] ) ) : '';
+
+	if ( '' === $value && isset( $_POST[ $hpid ] ) ) {
+		$value = trim( wp_unslash( (string) $_POST[ $hpid ] ) );
+	}
+
+	if ( '' === $value && $submission ) {
+		$posted_data = $submission->get_posted_data();
+
+		if ( isset( $posted_data[ $expected_hp_name ] ) ) {
+			$value = trim( (string) $posted_data[ $expected_hp_name ] );
+		}
+
+		if ( '' === $value && isset( $posted_data[ $hpid ] ) ) {
+			$value = trim( (string) $posted_data[ $hpid ] );
+		}
+	}
+
+	$timecheck_active = isset( $client_session['time_check'] ) && (int) $client_session['time_check'] > 0;
+
+	if ( $timecheck_active && ! honeypot4cf7_is_timecheck_live_enabled( $live_tag ) ) {
+		$timecheck_active = false;
+	}
+
+	if ( $timecheck_active && $timecheck_value <= 0 ) {
+		$timecheck_value = isset( $honeypot4cf7_config['timecheck_value'] ) ? (int) $honeypot4cf7_config['timecheck_value'] : 4;
+	}
+
+	if ( $timecheck_active ) {
+		$time_token      = isset( $_POST[ $hpid . '-time-token' ] ) ? wp_unslash( (string) $_POST[ $hpid . '-time-token' ] ) : '';
+		$timecheck_start = honeypot4cf7_verify_time_token( $hpid, $day_key, $expected_hp_name, $time_token, $client_id );
+
+		if ( false === $timecheck_start ) {
+			return honeypot4cf7_dynamic_honeypot_reject(
+				$submission,
+				$hpid,
+				$honeypot4cf7_config,
+				$cf7apps_settings,
+				sprintf(
+					/* translators: %s: honeypot field ID */
+					__( 'Honeypot detected invalid or missing time token. Field ID = %s', 'contact-form-7-honeypot' ),
+					$hpid
+				),
+				$client_id
+			);
+		}
+
+		$submission_time     = time();
+		$submission_interval = $submission_time - $timecheck_start;
+
+		if ( $timecheck_start > $submission_time ) {
+			return honeypot4cf7_dynamic_honeypot_reject(
+				$submission,
+				$hpid,
+				$honeypot4cf7_config,
+				$cf7apps_settings,
+				sprintf(
+					/* translators: 1: honeypot field ID 2: future timestamp */
+					__( 'Honeypot detected future timestamp (timestamp: %2$s). Field ID = %1$s', 'contact-form-7-honeypot' ),
+					$hpid,
+					date( 'Y-m-d H:i:s', $timecheck_start )
+				),
+				$client_id
+			);
+		}
+
+		$max_age = 60 * 60 * 2;
+
+		if ( $submission_interval > $max_age ) {
+			return honeypot4cf7_dynamic_honeypot_reject(
+				$submission,
+				$hpid,
+				$honeypot4cf7_config,
+				$cf7apps_settings,
+				sprintf(
+					/* translators: 1: honeypot field ID 2: age in hours */
+					__( 'Honeypot detected stale timestamp (replay attack, age: %2$.1f hours). Field ID = %1$s', 'contact-form-7-honeypot' ),
+					$hpid,
+					$submission_interval / 3600
+				),
+				$client_id
+			);
+		}
+
+		if ( $submission_interval < $timecheck_value ) {
+			return honeypot4cf7_dynamic_honeypot_reject(
+				$submission,
+				$hpid,
+				$honeypot4cf7_config,
+				$cf7apps_settings,
+				sprintf(
+					/* translators: 1: submission interval integer 2: honeypot field ID 3: required time */
+					__( 'Honeypot detected form submitted too fast (%1$s seconds, required: %3$s seconds). Field ID = %2$s', 'contact-form-7-honeypot' ),
+					$submission_interval,
+					$hpid,
+					$timecheck_value
+				),
+				$client_id
+			);
+		}
+	}
+
+	if ( '' !== $value ) {
+		return honeypot4cf7_dynamic_honeypot_reject(
+			$submission,
+			$hpid,
+			$honeypot4cf7_config,
+			$cf7apps_settings,
+			sprintf(
+				/* translators: 1: honeypot field ID 2: dynamic field name */
+				__( 'Something is stuck in the honey. Field ID = %1$s (dynamic field: %2$s)', 'contact-form-7-honeypot' ),
+				$hpid,
+				$expected_hp_name
+			),
+			$client_id
+		);
+	}
+
+	return $spam;
+}
+
+/**
  * Dynamic transient-based honeypot spam validation.
  *
  * @param bool                    $spam       Current spam flag.
@@ -745,269 +964,17 @@ function honeypot4cf7_spam_check_dynamic( $spam, $submission = null ) {
 		}
 	}
 
-	// Check if form has Honeypot fields, if not, exit
 	if ( empty( $hp_ids ) ) {
 		return $spam;
 	}
 
 	foreach ( $hp_ids as $hpid ) {
-		$honeypot4cf7_config = honeypot4cf7_get_config();
-        $cf7apps_settings = get_option( 'cf7apps_settings' );
+		$live_tag = isset( $hp_tags[ $hpid ] ) ? $hp_tags[ $hpid ] : null;
+		$spam     = honeypot4cf7_spam_check_dynamic_per_client( $spam, $submission, $hpid, $live_tag );
 
-		$random_hash = isset( $_POST[ $hpid . '-random-hash' ] ) ? $_POST[ $hpid . '-random-hash' ] : '';
-		$day_key     = honeypot4cf7_get_day_key();
-		
-		// Validate random hash exists and matches expected format (8-9 digits).
-		if ( empty( $random_hash ) || ! preg_match( '/^\d{8,9}$/', $random_hash ) ) {
-			$spam = true;
-			if ( $submission ) {
-				$submission->add_spam_log( array(
-					'agent' => 'honeypot',
-					'reason' => sprintf(
-						/* translators: %s: honeypot field ID */
-						__( 'Honeypot detected invalid or missing random hash. Field ID = %s', 'contact-form-7-honeypot' ),
-						$hpid
-					),
-				) );
-			}
-
-			cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
+		if ( $spam ) {
 			return $spam;
 		}
-
-		if ( (string) $random_hash !== $day_key ) {
-			$spam = true;
-			if ( $submission ) {
-				$submission->add_spam_log( array(
-					'agent' => 'honeypot',
-					'reason' => sprintf(
-						/* translators: %s: honeypot field ID */
-						__( 'Honeypot detected stale day hash (cached page). Field ID = %s', 'contact-form-7-honeypot' ),
-						$hpid
-					),
-				) );
-			}
-
-			cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-			return $spam;
-		}
-		
-        $transient_data = get_transient( honeypot4cf7_get_daily_transient_name( $hpid ) );
-        
-        // Validate transient data exists and is valid array
-        if ( ! is_array( $transient_data ) || empty( $transient_data ) ) {
-            // No transient data found - likely spam or expired
-            $spam = true;
-            if ( $submission ) {
-                $submission->add_spam_log( array(
-                    'agent' => 'honeypot',
-                    'reason' => sprintf(
-                        /* translators: %s: honeypot field ID */
-                        __( 'Honeypot detected form submitted without valid time check data. Field ID = %s', 'contact-form-7-honeypot' ),
-                        $hpid
-                    ),
-                ) );
-            }
-
-			cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-            return $spam;
-        }
-
-        $timecheck_value = isset( $transient_data['time_check'] ) ? (int) $transient_data['time_check'] : 0;
-		$expected_hp_name = isset( $transient_data['expected_hp_name'] ) ? sanitize_key( $transient_data['expected_hp_name'] ) : '';
-
-		if ( empty( $expected_hp_name ) ) {
-			$spam = true;
-			if ( $submission ) {
-				$submission->add_spam_log( array(
-					'agent' => 'honeypot',
-					'reason' => sprintf(
-						/* translators: %s: honeypot field ID */
-						__( 'Honeypot missing dynamic field metadata. Field ID = %s', 'contact-form-7-honeypot' ),
-						$hpid
-					),
-				) );
-			}
-
-			cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-			return $spam;
-		}
-
-		if ( ! array_key_exists( $expected_hp_name, $_POST ) ) {
-			$spam = true;
-			if ( $submission ) {
-				$submission->add_spam_log( array(
-					'agent' => 'honeypot',
-					'reason' => sprintf(
-						/* translators: 1: honeypot field ID 2: expected dynamic field name */
-						__( 'Honeypot expected dynamic field "%2$s" was missing. Field ID = %1$s', 'contact-form-7-honeypot' ),
-						$hpid,
-						$expected_hp_name
-					),
-				) );
-			}
-
-			cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-			return $spam;
-		}
-
-		$value = isset( $_POST[ $expected_hp_name ] ) ? trim( wp_unslash( (string) $_POST[ $expected_hp_name ] ) ) : '';
-
-		if ( '' === $value && isset( $_POST[ $hpid ] ) ) {
-			$value = trim( wp_unslash( (string) $_POST[ $hpid ] ) );
-		}
-
-		if ( '' === $value && $submission ) {
-			$posted_data = $submission->get_posted_data();
-
-			if ( isset( $posted_data[ $expected_hp_name ] ) ) {
-				$value = trim( (string) $posted_data[ $expected_hp_name ] );
-			}
-
-			if ( '' === $value && isset( $posted_data[ $hpid ] ) ) {
-				$value = trim( (string) $posted_data[ $hpid ] );
-			}
-		}
-
-        // Time check only when live global/tag setting still allows it (not just stale transient).
-        $timecheck_active = isset( $transient_data['time_check'] ) && (int) $transient_data['time_check'] > 0;
-		$live_tag         = isset( $hp_tags[ $hpid ] ) ? $hp_tags[ $hpid ] : null;
-		if ( $timecheck_active && ! honeypot4cf7_is_timecheck_live_enabled( $live_tag ) ) {
-			$timecheck_active = false;
-		}
-
-        if ( $timecheck_active && $timecheck_value <= 0 ) {
-            $timecheck_value = isset( $honeypot4cf7_config['timecheck_value'] ) ? (int) $honeypot4cf7_config['timecheck_value'] : 4;
-        }
-
-        if ( $timecheck_active ) {
-			$time_token = isset( $_POST[ $hpid . '-time-token' ] ) ? wp_unslash( (string) $_POST[ $hpid . '-time-token' ] ) : '';
-			$timecheck_start = honeypot4cf7_verify_time_token( $hpid, $day_key, $expected_hp_name, $time_token );
-
-			if ( false === $timecheck_start ) {
-				$spam = true;
-
-				if ( $submission ) {
-					$submission->add_spam_log( array(
-						'agent' => 'honeypot',
-						'reason' => sprintf(
-							/* translators: %s: honeypot field ID */
-							__( 'Honeypot detected invalid or missing time token. Field ID = %s', 'contact-form-7-honeypot' ),
-							$hpid
-						),
-					) );
-				}
-
-				cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-				honeypot4cf7_invalidate_daily_session( $hpid );
-
-				return $spam;
-			}
-        
-            $submission_time = time();
-            $submission_interval = $submission_time - $timecheck_start;
-
-            // Validate timestamp is not in the future (bots submitting future timestamps)
-            if ( $timecheck_start > $submission_time ) {
-                $spam = true;
-                if ( $submission ) {
-                    $submission->add_spam_log( array(
-                        'agent' => 'honeypot',
-                        'reason' => sprintf(
-                            /* translators: 1: honeypot field ID 2: future timestamp */
-                            __( 'Honeypot detected future timestamp (timestamp: %2$s). Field ID = %1$s', 'contact-form-7-honeypot' ), 
-                            $hpid,
-                            date( 'Y-m-d H:i:s', $timecheck_start )
-                        ),
-                    ) );
-                }
-
-				cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-                honeypot4cf7_invalidate_daily_session( $hpid );
-
-                return $spam;
-            }
-
-            // Validate timestamp is not too old (prevent replay attacks - max 2 hours)
-            $max_age = 60 * 60 * 2; // 2 hours
-            if ( $submission_interval > $max_age ) {
-                $spam = true;
-                if ( $submission ) {
-                    $submission->add_spam_log( array(
-                        'agent' => 'honeypot',
-                        'reason' => sprintf(
-                            /* translators: 1: honeypot field ID 2: age in hours */
-                            __( 'Honeypot detected stale timestamp (replay attack, age: %2$.1f hours). Field ID = %1$s', 'contact-form-7-honeypot' ), 
-                            $hpid,
-                            $submission_interval / 3600
-                        ),
-                    ) );
-                }
-
-				cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-                honeypot4cf7_invalidate_daily_session( $hpid );
-
-                return $spam;
-            }
-
-            // Check if form was submitted too fast
-            if ( $timecheck_active && $submission_interval < $timecheck_value ) {
-                // Fast Bots!
-                $spam = true;
-
-                if ( $submission ) {
-                    $submission->add_spam_log( array(
-                        'agent' => 'honeypot',
-                        'reason' => sprintf(
-                            /* translators: 1: submission interval integer 2: honeypot field ID 3: required time */
-                            __( 'Honeypot detected form submitted too fast (%1$s seconds, required: %3$s seconds). Field ID = %2$s', 'contact-form-7-honeypot' ), 
-                            $submission_interval,
-                            $hpid,
-                            $timecheck_value
-                        ),
-                    ) );
-                }
-
-                cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-                honeypot4cf7_invalidate_daily_session( $hpid );
-
-                return $spam; // There's no need to go on, this is most likely a bot submission.
-            }
-        }
-
-		// SPAM CHECK #2: Now we check the honeypot!
-		if ( $value != '' ) {
-			// Chatty Bots!
-			$spam = true;
-			
-			if ( $submission ) {
-				$submission->add_spam_log( array(
-					'agent' => 'honeypot',
-					'reason' => sprintf(
-						/* translators: 1: honeypot field ID 2: dynamic field name */
-						__( 'Something is stuck in the honey. Field ID = %1$s (dynamic field: %2$s)', 'contact-form-7-honeypot' ), 
-						$hpid,
-						$expected_hp_name
-					),
-				) );
-			}
-
-			cf7apps_record_honeypot_spam_detection( $honeypot4cf7_config, (bool) $cf7apps_settings );
-
-                return $spam; // There's no need to go on, we've got flies in the honey
-			
-			return $spam; // There's no need to go on, we've got flies in the honey.
-		}
-
 	}
 
 	return $spam;
@@ -1033,6 +1000,7 @@ function honeypot4cf7_generate_form_tag() {
 
 function honeypot4cf7_form_tag_generator( $contact_form, $args = '' ) {
 	$args = wp_parse_args( $args, array() );
+	/* translators: %s: link to the Honeypot for CF7 plugin page */
 	$description = __( 'Generate a form-tag for a spam-stopping honeypot field. For more details, see %s.', 'contact-form-7-honeypot' );
 	$desc_link = '<a href="https://wordpress.org/plugins/contact-form-7-honeypot/" target="_blank">' . __( 'Honeypot for CF7', 'contact-form-7-honeypot' ) . '</a>';
 
@@ -1052,12 +1020,17 @@ function honeypot4cf7_form_tag_generator( $contact_form, $args = '' ) {
                 <legend>
                     <?php
                     // Point to the CF7 Apps Honeypot settings screen instead of the legacy page.
-                    $honeypotcf7_config_url = esc_url( admin_url( 'admin.php?page=cf7apps#/settings/honeypot' ) );
-                    $honeypotcf7_settings_link = "<a href='$honeypotcf7_config_url'>" . __( 'Honeypot Settings', 'contact-form-7-honeypot' ) . '</a>';
-                    printf(
-                        /* translators: %s: Link to Honeypot settings page */
-                        esc_html( __( 'Generate a form-tag for a spam-stopping honeypot field. Check out %s for more settings/info.', 'contact-form-7-honeypot' ) ),
-                        $honeypotcf7_settings_link
+                    echo wp_kses(
+                        sprintf(
+                            /* translators: %s: Link to Honeypot settings page */
+                            __( 'Generate a form-tag for a spam-stopping honeypot field. Check out %s for more settings/info.', 'contact-form-7-honeypot' ),
+                            '<a href="' . esc_url( admin_url( 'admin.php?page=cf7apps#/settings/honeypot' ) ) . '">' . esc_html__( 'Honeypot Settings', 'contact-form-7-honeypot' ) . '</a>'
+                        ),
+                        array(
+                            'a' => array(
+                                'href' => true,
+                            ),
+                        )
                     );
                     ?>
                 </legend>
@@ -1176,12 +1149,17 @@ function honeypot4cf7_form_tag_generator( $contact_form, $args = '' ) {
             <p>
 	            <?php
 	            // Point to the CF7 Apps Honeypot settings screen instead of the legacy page.
-	            $honeypotcf7_config_url = esc_url( admin_url( 'admin.php?page=cf7apps#/settings/honeypot' ) );
-	            $honeypotcf7_settings_link = "<a href='$honeypotcf7_config_url'>" . __( 'Honeypot Settings', 'contact-form-7-honeypot' ) . '</a>';
-	            printf(
-	            /* translators: %s: Link to Honeypot settings page */
-		            esc_html( __( 'Generate a form-tag for a spam-stopping honeypot field. Check out %s for more settings/info.', 'contact-form-7-honeypot' ) ),
-		            $honeypotcf7_settings_link
+	            echo wp_kses(
+		            sprintf(
+			            /* translators: %s: Link to Honeypot settings page */
+			            __( 'Generate a form-tag for a spam-stopping honeypot field. Check out %s for more settings/info.', 'contact-form-7-honeypot' ),
+			            '<a href="' . esc_url( admin_url( 'admin.php?page=cf7apps#/settings/honeypot' ) ) . '">' . esc_html__( 'Honeypot Settings', 'contact-form-7-honeypot' ) . '</a>'
+		            ),
+		            array(
+			            'a' => array(
+				            'href' => true,
+			            ),
+		            )
 	            );
 	            ?>
             </p>
@@ -1195,9 +1173,9 @@ function honeypot4cf7_form_tag_generator( $contact_form, $args = '' ) {
 	                <?php
 	                printf(
 		                '%s <a href="%s" target="_blank">%s</a>',
-		                esc_html__( 'Need help setting this up? Check out our', 'cf7apps' ),
+		                esc_html__( 'Need help setting this up? Check out our', 'contact-form-7-honeypot' ),
 		                esc_url( 'https://cf7apps.com/docs/spam-protection/contact-form-7-honeypot/' ),
-		                esc_html__( 'Documentation', 'cf7apps' )
+		                esc_html__( 'Documentation', 'contact-form-7-honeypot' )
 	                );
 	                ?>
                 </p>

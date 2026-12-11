@@ -29,13 +29,13 @@ export const getParentMenuLabel = ( menu ) => {
 	const slug = parentMenuToSlug( menu );
 
 	const labels = {
-		general: __( 'General', 'cf7apps' ),
-		'spam-protection': __( 'Spam Protection', 'cf7apps' ),
-		integration: __( 'Integrations', 'cf7apps' ),
-		integrations: __( 'Integrations', 'cf7apps' ),
-		payment: __( 'Payment', 'cf7apps' ),
-		payments: __( 'Payment', 'cf7apps' ),
-		'payment-gate': __( 'Payment', 'cf7apps' ),
+		general: __( 'General', 'contact-form-7-honeypot' ),
+		'spam-protection': __( 'Spam Protection', 'contact-form-7-honeypot' ),
+		integration: __( 'Integrations', 'contact-form-7-honeypot' ),
+		integrations: __( 'Integrations', 'contact-form-7-honeypot' ),
+		payment: __( 'Payment', 'contact-form-7-honeypot' ),
+		payments: __( 'Payment', 'contact-form-7-honeypot' ),
+		'payment-gate': __( 'Payment', 'contact-form-7-honeypot' ),
 	};
 
 	if ( labels[ slug ] ) {
@@ -43,7 +43,7 @@ export const getParentMenuLabel = ( menu ) => {
 	}
 
 	if ( isPaymentParentMenu( menu ) ) {
-		return __( 'Payment', 'cf7apps' );
+		return __( 'Payment', 'contact-form-7-honeypot' );
 	}
 
 	return menu;

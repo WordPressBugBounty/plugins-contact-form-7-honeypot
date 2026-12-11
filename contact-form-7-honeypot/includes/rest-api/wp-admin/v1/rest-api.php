@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
 
     /**
@@ -350,7 +352,7 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
             && in_array( $settings['id'], $teaser_app_ids, true )
         ) {
             wp_send_json_error(
-                __( 'Upgrade to CF7 Apps Pro to use payment gateways.', 'cf7apps' ),
+                __( 'Upgrade to CF7 Apps Pro to use payment gateways.', 'contact-form-7-honeypot' ),
                 403
             );
         }
@@ -378,7 +380,7 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
             $form_id = isset( $settings['form_id'] ) ? absint( $settings['form_id'] ) : 0;
             if ( $form_id <= 0 ) {
                 wp_send_json_error(
-                    __( 'Note: Save the Contact Form 7 form before configuring CF7 app settings. Settings can only be saved after the form has been created.', 'cf7apps' ),
+                    __( 'Note: Save the Contact Form 7 form before configuring CF7 app settings. Settings can only be saved after the form has been created.', 'contact-form-7-honeypot' ),
                     400
                 );
             }
@@ -386,6 +388,13 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
             $response = cf7apps_save_internal_app_settings( $settings['id'], $form_id, $settings['app_settings'] );
         } else {
             $response = cf7apps_save_app_settings( $settings['id'], $settings['app_settings'] );
+        }
+
+        if ( is_wp_error( $response ) ) {
+            wp_send_json_error(
+                $response->get_error_message(),
+                400
+            );
         }
 
         if ( 'cf7-entries' === ( $settings['id'] ?? '' ) ) {
@@ -457,7 +466,9 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
             $form = get_post_meta( $cf7_form->ID, '_form', true );
             $regx = '/\[honeypot [a-zA-Z]/i';
             preg_match_all( $regx, $form, $matches );
-            $is_honeypot_enabled = ! empty( $matches[0] ) ? __( 'Yes', 'cf7apps' ) : __( 'No', 'cf7apps' );
+            $is_honeypot_enabled = ! empty( $matches[0] ) ? __( 'Yes', 'contact-form-7-honeypot' ) : __( 'No', 'contact-form-7-honeypot' );
+
+            $edit_action_url = cf7apps_get_cf7_form_edit_url( $cf7_form->ID );
 
             $data[] = array(
                 'id'        => $cf7_form->ID,
@@ -465,7 +476,7 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
                 'shortcode' => '[contact-form-7 id="'.$hash.'" title="'.get_the_title( $cf7_form->ID ).'"]',
                 'honeypot'  => $is_honeypot_enabled,
                 'date'      => get_the_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $cf7_form->ID ),
-                'action'    => admin_url( 'post.php?page=wpcf7&post='.$cf7_form->ID.'&action=edit' )
+                'action'    => $edit_action_url,
             );
         }
 
@@ -607,7 +618,7 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
 		if ( ! $this->is_entries_enabled() ) {
 			return new WP_Error(
 				'cf7apps_entries_disabled',
-				__( 'Entries is not enabled.', 'cf7apps' ),
+				__( 'Entries is not enabled.', 'contact-form-7-honeypot' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -653,7 +664,7 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
 		if ( empty( $entries ) ) {
 			return new WP_Error(
 				'cf7apps_no_entries',
-				__( 'No entries found to export.', 'cf7apps' ),
+				__( 'No entries found to export.', 'contact-form-7-honeypot' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -735,11 +746,11 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
 	public function delete_payment_logs( $request ) {
 		$log_ids = $request->get_param( 'log_ids' );
 		if ( ! class_exists( 'CF7Apps_Pro_Payment_Logs' ) ) {
-			wp_send_json_success( __( 'Payment logs deleted successfully.', 'cf7apps' ) );
+			wp_send_json_success( __( 'Payment logs deleted successfully.', 'contact-form-7-honeypot' ) );
 		}
 
 		CF7Apps_Pro_Payment_Logs::delete_logs( $log_ids );
-		wp_send_json_success( __( 'Payment logs deleted successfully.', 'cf7apps' ) );
+		wp_send_json_success( __( 'Payment logs deleted successfully.', 'contact-form-7-honeypot' ) );
 	}
 
 	/**
@@ -831,7 +842,7 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
 		}
 
 		$cf7_forms = wp_list_pluck( $cf7_forms, 'post_title', 'ID' );
-		$cf7_forms[0] = __( 'All Forms', 'cf7apps' );
+		$cf7_forms[0] = __( 'All Forms', 'contact-form-7-honeypot' );
 
 		wp_send_json_success( $cf7_forms );
 	}
@@ -878,7 +889,7 @@ class CF7Apps_Rest_API_WP_Admin_V1 extends CF7Apps_Base_Rest_API {
         if ( ! class_exists( 'CF7Apps_Domain_Authentication' ) ) {
             return new WP_Error(
                 'cf7apps_missing_dependency',
-                __( 'Domain authentication module is unavailable.', 'cf7apps' ),
+                __( 'Domain authentication module is unavailable.', 'contact-form-7-honeypot' ),
                 array( 'status' => 500 )
             );
         }

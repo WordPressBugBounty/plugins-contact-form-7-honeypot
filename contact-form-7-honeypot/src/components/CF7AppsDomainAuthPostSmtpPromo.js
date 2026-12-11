@@ -20,8 +20,8 @@ const CF7AppsDomainAuthPostSmtpPromo = ( {
 
 	const buttonLabel =
 		plugin?.status === 'installed'
-			? plugin.button_label || __( 'Activate', 'cf7apps' )
-			: __( 'Install & Activate', 'cf7apps' );
+			? plugin.button_label || __( 'Activate', 'contact-form-7-honeypot' )
+			: __( 'Install & Activate', 'contact-form-7-honeypot' );
 
 	const isBusy = busySlug === POST_SMTP_SLUG;
 	const canInstall = plugin?.can_install !== false;
@@ -29,7 +29,7 @@ const CF7AppsDomainAuthPostSmtpPromo = ( {
 	return (
 		<article
 			className="cf7apps-domain-auth__promo"
-			aria-label={ __( 'Post SMTP promotion', 'cf7apps' ) }
+			aria-label={ __( 'Post SMTP promotion', 'contact-form-7-honeypot' ) }
 		>
 			<div className="cf7apps-domain-auth__promo-brand">
 				{ iconUrl ? (
@@ -42,13 +42,13 @@ const CF7AppsDomainAuthPostSmtpPromo = ( {
 					/>
 				) : null }
 				<h4 className="cf7apps-domain-auth__promo-title">
-					{ plugin?.title || __( 'Post SMTP', 'cf7apps' ) }
+					{ plugin?.title || __( 'Post SMTP', 'contact-form-7-honeypot' ) }
 				</h4>
 			</div>
 			<p className="cf7apps-domain-auth__promo-desc">
 				{ __(
 					'Fix Your WordPress Email Delivery Issues with Post SMTP',
-					'cf7apps'
+					'contact-form-7-honeypot'
 				) }
 			</p>
 			{ canInstall ? (
@@ -58,7 +58,7 @@ const CF7AppsDomainAuthPostSmtpPromo = ( {
 					disabled={ isBusy }
 					onClick={ onInstall }
 				>
-					{ isBusy ? __( 'Please wait…', 'cf7apps' ) : buttonLabel }
+					{ isBusy ? __( 'Please wait…', 'contact-form-7-honeypot' ) : buttonLabel }
 				</button>
 			) : (
 				<span className="cf7apps-domain-auth__promo-btn cf7apps-domain-auth__promo-btn--disabled">

@@ -26,11 +26,11 @@ const CF7AppsHeader = () => {
 				<div className="cf7apps-header cf7apps-form-editor-header">
 					<div className="cf7apps-header-inner">
 						<div className="cf7apps-header-left">
-							<span className="cf7apps-header-logo" title={ __( 'CF7 Apps', 'cf7apps' ) }>
+							<span className="cf7apps-header-logo" title={ __( 'CF7 Apps', 'contact-form-7-honeypot' ) }>
 								{ assetsBase ? (
 									<img
 										src={ `${ assetsBase }images/logo.png` }
-										alt={ __( 'CF7 Apps', 'cf7apps' ) }
+										alt={ __( 'CF7 Apps', 'contact-form-7-honeypot' ) }
 										className="cf7apps-header-logo-img"
 										height={ 36 }
 										decoding="async"
@@ -42,11 +42,11 @@ const CF7AppsHeader = () => {
 						</div>
 
 						<div className="cf7apps-header-right">
-							<Tooltip text={ __( 'View documentation', 'cf7apps' ) } position="bottom">
+							<Tooltip text={ __( 'View documentation', 'contact-form-7-honeypot' ) } position="bottom">
 								<button
 									type="button"
 									className="cf7apps-header-icon-button cf7apps-form-editor-header__doc"
-									aria-label={ __( 'View documentation', 'cf7apps' ) }
+									aria-label={ __( 'View documentation', 'contact-form-7-honeypot' ) }
 									onClick={ () =>
 										window.open(
 											'https://cf7apps.com/docs/?utm_source=plugin&utm_medium=header&utm_campaign=documentation',
@@ -56,7 +56,7 @@ const CF7AppsHeader = () => {
 								>
 									<img
 										src={ `${ assetsBase }images/book.svg` }
-										alt={ __( 'Documentation', 'cf7apps' ) }
+										alt={ __( 'Documentation', 'contact-form-7-honeypot' ) }
 										className="cf7apps-header-icon-img cf7apps-header-doc-icon"
 										width={ 20 }
 										height={ 17 }

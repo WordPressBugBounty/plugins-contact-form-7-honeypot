@@ -265,7 +265,16 @@
         ensurePreviewModal();
     }
 
-    if ( '1' === cf7appsWrapperObjects.cf7appsInternalSettingsEnabled || '1' === cf7appsWrapperObjects.cf7appsRedirectionEnabled || '1' === cf7appsWrapperObjects.cf7appsWebhookEnabled ) {
+    const cf7appsFlags = window.cf7appsWrapperObjects || {};
+    const cf7appsShowSettingsJump =
+        cf7appsFlags.cf7appsInternalSettingsEnabled
+        || cf7appsFlags.cf7appsRedirectionEnabled
+        || cf7appsFlags.cf7appsWebhookEnabled
+        || '1' === cf7appsFlags.cf7appsInternalSettingsEnabled
+        || '1' === cf7appsFlags.cf7appsRedirectionEnabled
+        || '1' === cf7appsFlags.cf7appsWebhookEnabled;
+
+    if ( cf7appsShowSettingsJump ) {
         $( '#form-panel' ).css( 'position', 'relative' ).append(
             `<a  id="cf7apps-target-btn" style="position:absolute; top: 20px;right: 20px;padding: 0 20px;" href="#cf7apps-root" class="components-button cf7apps-btn tertiary-primary">CF7 Apps Settings</a>`
         );

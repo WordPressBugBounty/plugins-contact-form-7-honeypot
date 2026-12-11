@@ -77,6 +77,25 @@
 				hashInput.value = token.random_hash;
 			}
 
+			const clientIdInput = form.querySelector(
+				'input[name="' + fieldName + '-client-id"]'
+			);
+
+			if ( clientIdInput && token.client_id ) {
+				clientIdInput.value = token.client_id;
+			} else if ( token.client_id ) {
+				const newClientInput = document.createElement( 'input' );
+				newClientInput.type = 'hidden';
+				newClientInput.name = fieldName + '-client-id';
+				newClientInput.value = token.client_id;
+
+				if ( wrapper ) {
+					wrapper.appendChild( newClientInput );
+				} else if ( hashInput && hashInput.parentNode ) {
+					hashInput.parentNode.appendChild( newClientInput );
+				}
+			}
+
 			const timeTokenInput = form.querySelector(
 				'input[name="' + fieldName + '-time-token"]'
 			);

@@ -142,7 +142,7 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 				{ webhooks.map( ( webhook, index ) => {
 					const dataTypeOptions = getWebhookDataTypeOptions(
 						webhook.method,
-						{ json: __( 'JSON', 'cf7apps' ), form: __( 'Form Data', 'cf7apps' ) }
+						{ json: __( 'JSON', 'contact-form-7-honeypot' ), form: __( 'Form Data', 'contact-form-7-honeypot' ) }
 					);
 
 					return (
@@ -153,12 +153,12 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 							<div className="cf7apps-webhook-multi__card-top">
 								<div className="cf7apps-webhook-multi__card-toggle-copy">
 									<strong>
-										{ __( 'Webhook', 'cf7apps' ) } - { index + 1 }
+										{ __( 'Webhook', 'contact-form-7-honeypot' ) } - { index + 1 }
 									</strong>
 									<span className="cf7apps-help-text">
 										{ __(
 											'This determines the basis for setting the condition.',
-											'cf7apps'
+											'contact-form-7-honeypot'
 										) }
 									</span>
 								</div>
@@ -167,7 +167,7 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 										type="button"
 										className="cf7apps-webhook-multi__delete"
 										disabled={ disabled }
-										aria-label={ __( 'Delete webhook', 'cf7apps' ) }
+										aria-label={ __( 'Delete webhook', 'contact-form-7-honeypot' ) }
 										onClick={ () => removeWebhook( index ) }
 									>
 										<DeleteOutlineIcon fontSize="small" />
@@ -177,9 +177,9 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 
 							<div className="cf7apps-webhook-multi__card-body">
 								<CF7AppsTextField
-									label={ __( 'Webhook URL', 'cf7apps' ) }
+									label={ __( 'Webhook URL', 'contact-form-7-honeypot' ) }
 									name={ `webhook_url_${ index }` }
-									placeholder={ __( 'Webhook URL', 'cf7apps' ) }
+									placeholder={ __( 'Webhook URL', 'contact-form-7-honeypot' ) }
 									value={ webhook.webhook_url || '' }
 									disabled={ disabled }
 									required={ true }
@@ -192,7 +192,7 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 
 								<div className="cf7apps-webhook-method-row">
 									<CF7AppsSelectField
-										label={ __( 'Method', 'cf7apps' ) }
+										label={ __( 'Method', 'contact-form-7-honeypot' ) }
 										name={ `method_${ index }` }
 										selected={ webhook.method || 'POST' }
 										options={ methodOptions }
@@ -212,7 +212,7 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 										className="inline-select xs"
 									/>
 									<CF7AppsSelectField
-										label={ __( 'Data Type', 'cf7apps' ) }
+										label={ __( 'Data Type', 'contact-form-7-honeypot' ) }
 										name={ `data_type_${ index }` }
 										selected={ webhook.data_type || 'json' }
 										options={ dataTypeOptions }
@@ -226,7 +226,7 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 								</div>
 
 								<CollapsibleSection
-									title={ __( 'Selective Webhook Data', 'cf7apps' ) }
+									title={ __( 'Selective Webhook Data', 'contact-form-7-honeypot' ) }
 								>
 									<Cf7WebhookFieldSelector
 										fieldOptions={ fieldOptions }
@@ -251,16 +251,16 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 									<p className="cf7apps-help-text">
 										{ __(
 											'No fields selected. All form data will be included from the payload.',
-											'cf7apps'
+											'contact-form-7-honeypot'
 										) }
 									</p>
 								</CollapsibleSection>
 
-								<CollapsibleSection title={ __( 'Request Headers', 'cf7apps' ) }>
+								<CollapsibleSection title={ __( 'Request Headers', 'contact-form-7-honeypot' ) }>
 									<p className="cf7apps-help-text">
 										{ __(
 											'When you need authentication/authorization. You can add HTTP Headers to your webhook request.',
-											'cf7apps'
+											'contact-form-7-honeypot'
 										) }
 									</p>
 									<textarea
@@ -275,27 +275,27 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 									<p className="cf7apps-help-text">
 										{ __(
 											'One header by line, separated by colon. Example: Authorization: Bearer 99999999999999999999',
-											'cf7apps'
+											'contact-form-7-honeypot'
 										) }
 									</p>
 								</CollapsibleSection>
 
-								<CollapsibleSection title={ __( 'Request Body', 'cf7apps' ) }>
+								<CollapsibleSection title={ __( 'Request Body', 'contact-form-7-honeypot' ) }>
 									<p className="cf7apps-help-text">
-										{ __( 'When you need customize your request.', 'cf7apps' ) }
+										{ __( 'When you need customize your request.', 'contact-form-7-honeypot' ) }
 									</p>
 									<p className="cf7apps-webhook-body-warning">
-										<strong>{ __( 'BE CAREFUL!', 'cf7apps' ) }</strong>{ ' ' }
+										<strong>{ __( 'BE CAREFUL!', 'contact-form-7-honeypot' ) }</strong>{ ' ' }
 										{ __(
 											'This can break your integration (check your quotes).',
-											'cf7apps'
+											'contact-form-7-honeypot'
 										) }
 									</p>
 									<p className="cf7apps-help-text">
-										<strong>{ __( 'REMEMBER:', 'cf7apps' ) }</strong>{ ' ' }
+										<strong>{ __( 'REMEMBER:', 'contact-form-7-honeypot' ) }</strong>{ ' ' }
 										{ __(
 											'You can change field name with webhook config: [email* your_email webhook:email]',
-											'cf7apps'
+											'contact-form-7-honeypot'
 										) }
 									</p>
 									<textarea
@@ -311,7 +311,7 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 									<p className="cf7apps-help-text">
 										{ __(
 											'This is just an example of field names and will not reflect actual data or customizations.',
-											'cf7apps'
+											'contact-form-7-honeypot'
 										) }
 									</p>
 								</CollapsibleSection>
@@ -327,7 +327,7 @@ const Cf7WebhookFormProSettings = ( { appSettings, formData = {}, setFormData } 
 					onClick={ addWebhook }
 				>
 					<AddIcon fontSize="small" />
-					{ __( 'Add Webhook', 'cf7apps' ) }
+					{ __( 'Add Webhook', 'contact-form-7-honeypot' ) }
 				</button>
 			</div>
 		</div>

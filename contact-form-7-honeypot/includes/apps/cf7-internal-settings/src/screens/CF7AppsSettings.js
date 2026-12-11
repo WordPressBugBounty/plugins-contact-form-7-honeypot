@@ -22,6 +22,7 @@ import CF7AppsAppSettingsHeader from '../../../../../src/components/CF7AppsAppSe
 import CF7AppsAppSettingsTabs from '../../../../../src/components/CF7AppsAppSettingsTabs';
 import CF7AppsTemplates, { getTemplate, hasTemplate } from '../../../../../src/templates/CF7AppsTemplates';
 import { validateWebhookUrls } from '../../../../../src/utils/webhookValidation';
+import { isValidAppSlug } from '../utils/appSlug';
 
 const PAYMENT_FORM_APPS = [ 'stripe', 'paypal', 'square' ];
 
@@ -30,6 +31,15 @@ const getPaymentFormSettingsFields = () =>
 	getTemplate( 'PaymentFormSettingsFields' ) ||
 	( typeof window !== 'undefined' ? window.CF7AppsPaymentFormSettingsFields : null );
 const REDIRECT_URL_APPS = [ 'stripe', 'paypal' ];
+
+/** Matches PHP cf7apps_is_internal_setting_truthy() for global app toggles. */
+const isGlobalAppEnabled = ( value ) => {
+	if ( value === true || value === 1 || value === '1' ) {
+		return true;
+	}
+
+	return typeof value === 'string' && value.toLowerCase() === 'true';
+};
 
 const validateRedirectUrls = ( app, formData ) => {
     if (
@@ -58,11 +68,11 @@ const validateRedirectUrls = ( app, formData ) => {
         return null;
     }
 
-    let message = __( 'Success URL and Failure URL are required.', 'cf7apps' );
+    let message = __( 'Success URL and Failure URL are required.', 'contact-form-7-honeypot' );
     if ( missing.length === 1 ) {
         message = missing[ 0 ] === 'success_url'
-            ? __( 'Success URL is required.', 'cf7apps' )
-            : __( 'Failure URL is required.', 'cf7apps' );
+            ? __( 'Success URL is required.', 'contact-form-7-honeypot' )
+            : __( 'Failure URL is required.', 'contact-form-7-honeypot' );
     }
 
     return { missing, message };
@@ -248,9 +258,9 @@ const buildPaymentSavePayload = ( app, appSettings, formData ) => {
 
 const getPaymentFormSettingsTitle = ( appId ) => {
 	const paymentTitles = {
-		stripe: __( 'Stripe Checkout Redirection', 'cf7apps' ),
-		paypal: __( 'PayPal Checkout Redirection', 'cf7apps' ),
-		square: __( 'Square Checkout Redirection', 'cf7apps' ),
+		stripe: __( 'Stripe Checkout Redirection', 'contact-form-7-honeypot' ),
+		paypal: __( 'PayPal Checkout Redirection', 'contact-form-7-honeypot' ),
+		square: __( 'Square Checkout Redirection', 'contact-form-7-honeypot' ),
 	};
 
 	return paymentTitles[ appId ] || '';
@@ -332,8 +342,8 @@ const FormSettingsHeader = ({ appSettings }) => {
         'payment-gate',
     ].includes(parentKey);
     const settingsTitle = isIntegrationLike
-        ? sprintf(__('%s Integration Settings', 'cf7apps'), appSettings.title)
-        : sprintf(__('%s Settings', 'cf7apps'), appSettings.title);
+        ? sprintf(__('%s Integration Settings', 'contact-form-7-honeypot'), appSettings.title)
+        : sprintf(__('%s Settings', 'contact-form-7-honeypot'), appSettings.title);
 
     return (
         <div className="cf7apps-form-settings-header">
@@ -444,8 +454,14 @@ const TextareaField = ({ fieldKey, field, className, description, disabled, open
 };
 
 const CF7AppsSettings = () => {
-    let { app } = useParams();
+    const { app: routeApp } = useParams();
     const location = useLocation();
+
+    const app =
+        routeApp === undefined
+            ? 'cf7-redirection'
+            : routeApp;
+    const appSlug = isValidAppSlug( app ) ? app : null;
 
     const [isLoading, setIsLoading] = useState(true);
     const [appSettings, setAppSettings] = useState(false);
@@ -457,8 +473,6 @@ const CF7AppsSettings = () => {
     const [hasTabs, setHasTabs] = useState(false);
     const [tabValue, setTabValue] = useState('1');
     const [, setProTemplateRevision] = useState(0);
-
-    app = app ? app : 'cf7-redirection';
 
     useEffect( () => {
         if ( typeof window === 'undefined' ) {
@@ -480,23 +494,34 @@ const CF7AppsSettings = () => {
         if (explodedHash.length > 3) {
             setTabValue(explodedHash[3]);
         }
-    }, [app, location.pathname]);
+    }, [ appSlug, location.pathname ] );
 
     useEffect(() => {
+        if ( ! appSlug ) {
+            setIsLoading( false );
+            setAppSettings( false );
+            return;
+        }
+
         setIsLoading(true);
-        getApps(app, CF7AppsInternalSettings.formID)
+        getApps(appSlug, CF7AppsInternalSettings.formID)
             .then((appSettings) => {
+                if (!appSettings || typeof appSettings !== 'object' || Array.isArray(appSettings)) {
+                    setIsLoading(false);
+                    return;
+                }
+
                 const tabsEnabled = Object.keys(appSettings.setting_tabs || {}).length > 0;
 
                 setHasTabs(tabsEnabled);
-                setFormData(buildFormStateFromSettings(appSettings, app));
-                setOpenMap(buildOpenMapFromSettings(appSettings, app));
+                setFormData(buildFormStateFromSettings(appSettings, appSlug));
+                setOpenMap(buildOpenMapFromSettings(appSettings, appSlug));
                 setAppSettings(appSettings);
                 setIsLoading(false);
             }).catch((error) => {
                 setIsLoading(false);
             });
-    }, [app, location.pathname]);
+    }, [ appSlug, location.pathname ]);
 
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -523,7 +548,7 @@ const CF7AppsSettings = () => {
         if ( ! CF7AppsInternalSettings?.formID || Number( CF7AppsInternalSettings.formID ) <= 0 ) {
             const unsavedFormMessage = __(
                 'Note: Save the Contact Form 7 form before configuring CF7 app settings. Settings can only be saved after the form has been created.',
-                'cf7apps'
+                'contact-form-7-honeypot'
             );
             toast.error(unsavedFormMessage);
             setIsSaving(false);
@@ -555,7 +580,7 @@ const CF7AppsSettings = () => {
                 if (field.required && (formData[fieldKey] === '' || formData[fieldKey] === undefined)) {
                     missingRequired = true;
                     missingFieldKey = fieldKey;
-                    requiredMessage = field.required_message || __('Please fill all required fields.', 'cf7apps');
+                    requiredMessage = field.required_message || __('Please fill all required fields.', 'contact-form-7-honeypot');
                     return true;
                 }
 
@@ -563,7 +588,7 @@ const CF7AppsSettings = () => {
                     if (field.sub_fields[formData[fieldKey]] && field.sub_fields[formData[fieldKey]].required && (formData[formData[fieldKey]] === '' || formData[formData[fieldKey]] === undefined)) {
                         missingRequired = true;
                         missingFieldKey = formData[fieldKey];
-                        requiredMessage = field.sub_fields[formData[fieldKey]].required_message || __('Please fill all required fields.', 'cf7apps');
+                        requiredMessage = field.sub_fields[formData[fieldKey]].required_message || __('Please fill all required fields.', 'contact-form-7-honeypot');
                         return true;
                     }
                 }
@@ -603,7 +628,7 @@ const CF7AppsSettings = () => {
 
         if (missingRequired) {
             failValidation(
-                requiredMessage || __( 'Error! Please fill all required fields.', 'cf7apps' ),
+                requiredMessage || __( 'Error! Please fill all required fields.', 'contact-form-7-honeypot' ),
                 missingFieldKey ? [ missingFieldKey ] : []
             );
             return;
@@ -620,7 +645,7 @@ const CF7AppsSettings = () => {
 
             if (emailMap === '') {
                 failValidation(
-                    __( 'Customer email field is required.', 'cf7apps' ),
+                    __( 'Customer email field is required.', 'contact-form-7-honeypot' ),
                     [ 'customer_email' ]
                 );
                 return;
@@ -632,7 +657,7 @@ const CF7AppsSettings = () => {
 
             if (app !== 'square' && currency === '') {
                 failValidation(
-                    __( 'Currency is required.', 'cf7apps' ),
+                    __( 'Currency is required.', 'contact-form-7-honeypot' ),
                     [ 'currency' ]
                 );
                 return;
@@ -646,7 +671,7 @@ const CF7AppsSettings = () => {
                 failValidation(
                     __(
                         'Amount field is required. Enter a fixed amount (e.g. 25) or a form tag (e.g. [amount]).',
-                        'cf7apps'
+                        'contact-form-7-honeypot'
                     ),
                     [ 'amount_field' ]
                 );
@@ -659,7 +684,7 @@ const CF7AppsSettings = () => {
 
             if (productNameField === '') {
                 failValidation(
-                    __( 'Product name field is required.', 'cf7apps' ),
+                    __( 'Product name field is required.', 'contact-form-7-honeypot' ),
                     [ 'product_name' ]
                 );
                 return;
@@ -700,6 +725,14 @@ const CF7AppsSettings = () => {
 
         saveSettings(app, payload, CF7AppsInternalSettings.formID)
             .then(response => {
+                if ( ! response?.success ) {
+                    const error = new Error(
+                        response?.message || __( 'Error! Something Went Wrong', 'contact-form-7-honeypot' )
+                    );
+                    error.saveFailed = true;
+                    throw error;
+                }
+
                 return getApps(app, CF7AppsInternalSettings.formID)
                     .then((freshSettings) => {
                         setAppSettings(freshSettings);
@@ -714,15 +747,17 @@ const CF7AppsSettings = () => {
                     toast.success(
                         __(
                             'Payment gateway updated. The previous gateway was disabled for this form.',
-                            'cf7apps'
+                            'contact-form-7-honeypot'
                         )
                     );
                 } else {
-                    toast.success(__('Great! Settings Saved Successfully', 'cf7apps'));
+                    toast.success(__('Great! Settings Saved Successfully', 'contact-form-7-honeypot'));
                 }
             }).catch(error => {
                 setIsSaving(false);
-                toast.error(__('Error! Something Went Wrong', 'cf7apps'));
+                toast.error(
+                    error?.message || __( 'Error! Something Went Wrong', 'contact-form-7-honeypot' )
+                );
             });
     };
 
@@ -731,9 +766,16 @@ const CF7AppsSettings = () => {
         const isRedirectionSettings = app === 'cf7-redirection';
         const isEntriesSettings = app === 'cf7-entries';
         const isWebhookSettings = app === 'webhook';
+        const isMultistepFormSettings = app === 'multistep-form';
+        const isConditionalFieldsSettings = app === 'conditional-fields';
         const isPaymentFormSettings = PAYMENT_FORM_APPS.includes(app);
         const appGloballyEnabled = appSettings.is_enabled === true;
-        const isAppSettingsShell = isRedirectionSettings || isEntriesSettings || isWebhookSettings;
+        const isAppSettingsShell =
+            isRedirectionSettings ||
+            isEntriesSettings ||
+            isWebhookSettings ||
+            isMultistepFormSettings ||
+            isConditionalFieldsSettings;
         const formClassName = [
             'cf7apps-form',
             isAppSettingsShell ? 'cf7apps-app-settings-form' : '',
@@ -1143,7 +1185,7 @@ const CF7AppsSettings = () => {
                             text={
                                 __(
                                     'Redirection will not work when a Payment Gateway is enabled for this form, as the Payment Gateway redirect takes priority.',
-                                    'cf7apps'
+                                    'contact-form-7-honeypot'
                                 )
                             }
                         />
@@ -1180,18 +1222,39 @@ const CF7AppsSettings = () => {
     const isEntriesSettings = app === 'cf7-entries';
     const isWebhookSettings = app === 'webhook';
     const isPaymentFormSettings = PAYMENT_FORM_APPS.includes(app);
-    const isAppSettingsShell = isRedirectionSettings || isEntriesSettings || isWebhookSettings;
+    const isMultistepFormSettings = app === 'multistep-form';
+    const isConditionalFieldsSettings = app === 'conditional-fields';
+    const isAppSettingsShell = isRedirectionSettings || isEntriesSettings || isWebhookSettings || isMultistepFormSettings || isConditionalFieldsSettings;
     const appSettingsPanelClass = isRedirectionSettings
         ? ' cf7apps-redirection-settings'
-        : (isEntriesSettings ? ' cf7apps-entries-settings' : (isWebhookSettings ? ' cf7apps-webhook-settings' : (isPaymentFormSettings ? ` cf7apps-payment-settings${app === 'square' ? ' cf7apps-square-settings' : ''}` : '')));
+        : (isEntriesSettings ? ' cf7apps-entries-settings' : (isWebhookSettings ? ' cf7apps-webhook-settings' : (isMultistepFormSettings ? ' cf7apps-multistep-form-settings' : (isConditionalFieldsSettings ? ' cf7apps-conditional-fields-settings' : (isPaymentFormSettings ? ` cf7apps-payment-settings${app === 'square' ? ' cf7apps-square-settings' : ''}` : '')))));
     const panelStyle =
         appSettings && appSettings.id === app && !isAppSettingsShell
             ? getFormEditorSettingsPanelStyle(appSettings, assetsBase)
             : undefined;
 
+    if ( ! appSlug ) {
+        return (
+            <div className="cf7apps-form-settings-view cf7apps-form-settings-view--invalid">
+                <CF7AppsFormNotice
+                    type="error"
+                    text={ __(
+                        'This settings screen could not be loaded.',
+                        'contact-form-7-honeypot'
+                    ) }
+                />
+            </div>
+        );
+    }
+
     const isUnsavedForm =
         ! CF7AppsInternalSettings?.formID ||
         Number( CF7AppsInternalSettings.formID ) <= 0;
+
+    const globalAppEnabled = isGlobalAppEnabled(
+        appSettings.global_is_enabled ?? appSettings.is_enabled
+    );
+    const canInteractWithSettings = globalAppEnabled;
 
     return (
         !isLoading && appSettings && appSettings.id === app
@@ -1212,7 +1275,7 @@ const CF7AppsSettings = () => {
                         }
                         subtitle={
                             isPaymentFormSettings
-                                ? __( 'Payment Form', 'cf7apps' )
+                                ? __( 'Payment Form', 'contact-form-7-honeypot' )
                                 : undefined
                         }
                         showDescription={!isPaymentFormSettings}
@@ -1227,21 +1290,28 @@ const CF7AppsSettings = () => {
                             type="warning"
                             text={__(
                                 'Note: Save the Contact Form 7 form before configuring CF7 app settings. Settings can only be saved after the form has been created.',
-                                'cf7apps'
+                                'contact-form-7-honeypot'
                             )}
                         />
                     )}
-                    <div
-                        className={
-                            isPaymentFormSettings && appSettings.is_enabled !== true
-                                ? 'cf7apps-settings-content-wrapper cf7apps-settings-content-wrapper--payment-disabled'
-                                : 'cf7apps-settings-content-wrapper'
-                        }
-                    >
-                        <div className={appSettings.is_enabled ? 'cf7apps-enabled-content' : 'cf7apps-disabled-content'}>
+                    {isPaymentFormSettings &&
+                    hasCf7AppsPro() &&
+                    ! globalAppEnabled ? (
+                        <div className="cf7apps-payment-activation-notice">
+                            <CF7AppsNotice
+                                type="warning"
+                                text={getPaymentGatewayActivationNoticeHtml(
+                                    appSettings.id,
+                                    appSettings.title
+                                )}
+                            />
+                        </div>
+                    ) : null}
+                    <div className="cf7apps-settings-content-wrapper">
+                        <div className={canInteractWithSettings ? 'cf7apps-enabled-content' : 'cf7apps-disabled-content'}>
                             {Settings()}
                         </div>
-                        {(appSettings.is_enabled !== true) && (
+                        {! canInteractWithSettings && (
                             <CF7AppsDisabledOverlay
                                 appId={appSettings.id}
                                 appTitle={appSettings.title}

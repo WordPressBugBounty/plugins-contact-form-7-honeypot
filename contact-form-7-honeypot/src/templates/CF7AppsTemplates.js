@@ -5,8 +5,16 @@
  * at runtime via window.CF7AppsRegisterTemplate (or registerTemplate export).
  */
 
-const CF7AppsTemplates =
-	( typeof window !== 'undefined' && window.CF7AppsTemplateRegistry ) || {};
+let CF7AppsTemplates = {};
+
+CF7AppsTemplates['HoneypotForms'] = require('./honeypot/HoneypotForms.js').default;
+CF7AppsTemplates['cf7Entries']    = require( './cf7Entries/cf7Entries.js' ).default;
+CF7AppsTemplates['StripeAdmin']   = require( './stripe/StripeAdmin.js' ).default;
+CF7AppsTemplates['PayPalAdmin']   = require( './paypal/PayPalAdmin.js' ).default;
+CF7AppsTemplates['SquareAdmin']  = require( './square/SquareAdmin.js' ).default;
+CF7AppsTemplates['weeklySummaryAdmin'] = require( './weeklySummary/WeeklySummaryAdmin.js' ).default;
+CF7AppsTemplates['MultistepFormAdmin'] = require( './multistepForm/MultistepFormAdmin.js' ).default;
+CF7AppsTemplates['ConditionalFieldsAdmin'] = require( './conditionalFields/ConditionalFieldsAdmin.js' ).default;
 
 if ( typeof window !== 'undefined' ) {
 	window.CF7AppsTemplateRegistry = CF7AppsTemplates;
@@ -51,5 +59,11 @@ registerTemplate( 'cf7Entries', require( './cf7Entries/cf7Entries.js' ).default 
 registerTemplate( 'cf7EntriesSettings', require( './cf7Entries/cf7EntriesSettings.js' ).default );
 registerTemplate( 'cf7EntriesTable', require( './cf7Entries/cf7EntriesTable.js' ).default );
 registerTemplate( 'weeklySummaryAdmin', require( './weeklySummary/WeeklySummaryAdmin.js' ).default );
+registerTemplate( 'MultistepFormAdmin', require( './multistepForm/MultistepFormAdmin.js' ).default );
+registerTemplate( 'ConditionalFieldsAdmin', require( './conditionalFields/ConditionalFieldsAdmin.js' ).default );
+registerTemplate(
+	'PaymentGatewayProTeaser',
+	require( './payment/PaymentGatewayProTeaser.js' ).default
+);
 
 export default CF7AppsTemplates;

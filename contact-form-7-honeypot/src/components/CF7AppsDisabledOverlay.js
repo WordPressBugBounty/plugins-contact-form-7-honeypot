@@ -18,7 +18,7 @@ const CF7AppsDisabledOverlay = ( {
 					<p>
 						{ __(
 							'CF7 Apps must be activated to access and use the payment gateway features.',
-							'cf7apps'
+							'contact-form-7-honeypot'
 						) }
 					</p>
 				) : null }
@@ -31,10 +31,10 @@ const CF7AppsDisabledOverlay = ( {
 					{ showActivationMessage
 						? sprintf(
 								/* translators: %s: app title (Stripe, PayPal, Square, etc.) */
-								__( 'Activate %s', 'cf7apps' ),
+								__( 'Activate %s', 'contact-form-7-honeypot' ),
 								appTitle
 						  )
-						: __( 'To Enable, Go to Settings', 'cf7apps' ) }
+						: __( 'To Enable, Go to Settings', 'contact-form-7-honeypot' ) }
 				</Button>
 			</div>
 		</div>

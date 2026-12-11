@@ -3,19 +3,19 @@ import { __ } from "@wordpress/i18n";
 const QUICK_LINKS = [
 	{
 		id: "support",
-		label: __( "Open Support Ticket", "cf7apps" ),
+		label: __( "Open Support Ticket", "contact-form-7-honeypot" ),
 		url: "https://objectsws.atlassian.net/servicedesk/customer/portal/272",
 		icon: "support.svg",
 	},
 	{
 		id: "help",
-		label: __( "Help Center", "cf7apps" ),
+		label: __( "Help Center", "contact-form-7-honeypot" ),
 		url: "https://cf7apps.com/docs/?utm_source=plugin&utm_medium=dashboard&utm_campaign=help",
 		icon: "help-center.svg",
 	},
 	{
 		id: "review",
-		label: __( "Leave Us a Review", "cf7apps" ),
+		label: __( "Leave Us a Review", "contact-form-7-honeypot" ),
 		url: "https://wordpress.org/support/plugin/contact-form-7-honeypot/reviews/#new-post",
 		icon: "review.svg",
 	},
@@ -29,9 +29,9 @@ const CF7AppsQuickAccess = () => {
 			: "";
 
 	return (
-		<section className="cf7apps-quick-access" aria-label={ __( "Quick Access", "cf7apps" ) }>
+		<section className="cf7apps-quick-access" aria-label={ __( "Quick Access", "contact-form-7-honeypot" ) }>
 			<h3 className="cf7apps-sidebar-block__title">
-				{ __( "Quick Access", "cf7apps" ) }
+				{ __( "Quick Access", "contact-form-7-honeypot" ) }
 			</h3>
 			<ul className="cf7apps-quick-access__list">
 				{ QUICK_LINKS.map( ( link ) => (

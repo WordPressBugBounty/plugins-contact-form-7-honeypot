@@ -80,7 +80,7 @@ if ( ! class_exists( 'Honeypot4cf7_Data_Table' ) && class_exists( 'WP_List_Table
 					);
 					return '<a href="' . esc_attr( $edit_url ) . '">' . __( 'Edit', 'contact-form-7-honeypot' ) . '</a>';
 				default:
-					return print_r( $item, true );
+					return '';
 			}
 		}
 	}

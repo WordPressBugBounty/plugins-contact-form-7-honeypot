@@ -34,13 +34,13 @@ const PaymentGatewayConnectionStatus = ( {
 		>
 			<DisconnectIcon />
 			<span className="cf7apps-stripe-admin__disconnect-label">
-				{ __( "Disconnect", "cf7apps" ) }
+				{ __( "Disconnect", "contact-form-7-honeypot" ) }
 			</span>
 		</button>
 		{ showTestConnectionSuccess && (
 			<span className="cf7apps-stripe-admin__connection-success">
 				<CheckCircleOutlineSharp aria-hidden="true" />
-				{ __( "Test Mode Activated Successfully", "cf7apps" ) }
+				{ __( "Test Mode Activated Successfully", "contact-form-7-honeypot" ) }
 			</span>
 		) }
 	</div>

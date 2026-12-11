@@ -1,0 +1,378 @@
+/* Multistep form frontend — Figma 4265:18506 / 4257:23353 */
+
+.wpcf7:has(> form.cf7apps-msf-enabled) {
+	width: 100%;
+	max-width: min(1200px, 100%);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.wpcf7 form.cf7apps-msf-enabled {
+	--cf7apps-msf-step-active: #0d2149;
+	--cf7apps-msf-step-inactive: #ffffff;
+	--cf7apps-msf-line-active: #0d2149;
+	--cf7apps-msf-line-inactive: #ffffff;
+	--cf7apps-msf-btn-padding-y: 8px;
+	--cf7apps-msf-btn-padding-x: 16px;
+	--cf7apps-msf-label-color: #0d2149;
+	--cf7apps-msf-field-border: #8a8a8a;
+	--cf7apps-msf-surface: #edfbfc;
+	--cf7apps-msf-next-bg: #0d2149;
+	--cf7apps-msf-back-bg: #ededed;
+	--cf7apps-msf-back-border: #a7aaad;
+	--cf7apps-msf-back-text: #717171;
+
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: 50px clamp(24px, 4vw, 64px);
+	border-radius: 20px;
+	background: linear-gradient(180deg, #ffffff 0%, var(--cf7apps-msf-surface) 100%);
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-step {
+	display: none;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-step.cf7apps-msf-step-active {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	width: 100%;
+}
+
+/* Field labels */
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-step label {
+	color: var(--cf7apps-msf-label-color);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: normal;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-step .wpcf7-form-control-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 100%;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-step input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-step select,
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-step textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-height: 36px;
+	padding: 10px;
+	border: 0.6px solid var(--cf7apps-msf-field-border);
+	border-radius: 6px;
+	background: #ffffff;
+	color: #303030;
+	font-size: 12px;
+	line-height: normal;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-step textarea {
+	min-height: 96px;
+}
+
+/* Progress bar shared */
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress {
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	overflow-x: auto;
+	overflow-y: visible;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	max-width: 100%;
+}
+
+/* Template 2 — title pills */
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--titles {
+	position: relative;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 0;
+	width: max-content;
+	min-width: 100%;
+	margin: 0 auto;
+	padding: 4px 0;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--titles .cf7apps-msf-progress__item:not(.cf7apps-msf-progress__item--connector) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	flex-shrink: 0;
+	min-width: 0;
+	position: relative;
+	z-index: 1;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--titles .cf7apps-msf-progress__item--connector {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 1 0 clamp(32px, 4vw, 72px);
+	min-width: 28px;
+	max-width: 104px;
+	padding: 0;
+	box-sizing: border-box;
+	position: relative;
+	z-index: 0;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(240px, 22vw);
+	min-height: 36px;
+	padding: 8px 16px;
+	border: 2px solid var(--cf7apps-msf-step-active);
+	border-radius: 8px;
+	background: var(--cf7apps-msf-step-inactive);
+	color: var(--cf7apps-msf-step-active);
+	font-size: clamp(12px, 2vw, 16px);
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__item.is-active .cf7apps-msf-progress__pill,
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__item.is-complete .cf7apps-msf-progress__pill {
+	background: var(--cf7apps-msf-step-active);
+	border-color: var(--cf7apps-msf-step-active);
+	color: #ffffff;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__connector {
+	display: block;
+	flex: 1 1 auto;
+	width: auto;
+	min-width: 8px;
+	height: 3px;
+	margin: 0 clamp(8px, 1.2vw, 12px);
+	border-radius: 2px;
+	background: var(--cf7apps-msf-line-inactive);
+	box-sizing: border-box;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__connector.is-line-active {
+	background: var(--cf7apps-msf-line-active);
+}
+
+/* Template 1 — numbered circles */
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--numbers {
+	justify-content: space-between;
+	gap: clamp(6px, 2vw, 12px);
+	width: 100%;
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--numbers .cf7apps-msf-progress__item {
+	flex: 1 1 0;
+	min-width: 0;
+	position: relative;
+	text-align: center;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--numbers .cf7apps-msf-progress__item::before {
+	content: "";
+	position: absolute;
+	top: 22px;
+	left: calc(-50% + 16px);
+	right: calc(50% + 28px);
+	height: 4px;
+	background: var(--cf7apps-msf-line-inactive);
+	z-index: 0;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--numbers .cf7apps-msf-progress__item:first-child::before {
+	display: none;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--numbers .cf7apps-msf-progress__item.is-line-active::before {
+	background: var(--cf7apps-msf-line-active);
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__circle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: var(--cf7apps-msf-step-inactive);
+	color: var(--cf7apps-msf-step-active);
+	font-size: 26px;
+	font-weight: 600;
+	line-height: 1;
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__item.is-active .cf7apps-msf-progress__circle,
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__item.is-complete .cf7apps-msf-progress__circle {
+	background: var(--cf7apps-msf-step-active);
+	color: #ffffff;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__label {
+	display: block;
+	margin-top: 10px;
+	padding: 0 2px;
+	font-size: clamp(11px, 2.2vw, 15px);
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: center;
+	color: var(--cf7apps-msf-step-active);
+	white-space: normal;
+	overflow-wrap: break-word;
+	word-break: normal;
+	hyphens: manual;
+}
+
+/* Navigation */
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 16px;
+	width: 100%;
+	margin: 0;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-back,
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-next,
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-original-submit {
+	box-sizing: border-box;
+	min-width: min(100px, 100%);
+	max-width: 100%;
+	flex: 0 1 auto;
+	padding: var(--cf7apps-msf-btn-padding-y) var(--cf7apps-msf-btn-padding-x);
+	border-radius: 6px;
+	font-size: clamp(14px, 2.5vw, 16px);
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: center;
+	white-space: normal;
+	overflow-wrap: break-word;
+	word-break: normal;
+	cursor: pointer;
+	transition: opacity 0.2s ease;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-back {
+	border: 1px solid var(--cf7apps-msf-back-border);
+	background: var(--cf7apps-msf-back-bg);
+	color: var(--cf7apps-msf-back-text);
+}
+
+.wpcf7 form.cf7apps-msf-enabled.is-first-step .cf7apps-msf-back {
+	display: none !important;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-next,
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-original-submit {
+	border: none;
+	background: var(--cf7apps-msf-next-bg);
+	color: #ffffff;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-next:hover,
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-original-submit:hover {
+	opacity: 0.92;
+}
+
+.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-original-submit {
+	display: none !important;
+}
+
+.wpcf7 form.cf7apps-msf-enabled.is-last-step .cf7apps-msf-original-submit {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+}
+
+.wpcf7 form.cf7apps-msf-enabled.is-last-step .cf7apps-msf-next {
+	display: none !important;
+}
+
+@media (max-width: 640px) {
+	.wpcf7 form.cf7apps-msf-enabled {
+		padding: 32px 20px;
+		gap: 32px;
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--titles {
+		justify-content: flex-start;
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__pill {
+		max-width: min(200px, 42vw);
+		padding: 8px 12px;
+		font-size: 13px;
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--titles .cf7apps-msf-progress__item--connector {
+		flex-basis: 24px;
+		min-width: 20px;
+		max-width: 40px;
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__connector {
+		margin: 0 6px;
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--numbers {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--numbers .cf7apps-msf-progress__item {
+		flex: 1 1 min(120px, 45%);
+		min-width: min(100px, 45%);
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-progress__list--numbers .cf7apps-msf-progress__item::before {
+		display: none;
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-nav {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-back,
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-next,
+	.wpcf7 form.cf7apps-msf-enabled .cf7apps-msf-original-submit {
+		width: 100%;
+		min-width: 0;
+	}
+}
+
